@@ -28,6 +28,12 @@ Legend: ☐ open · ◐ in progress · ✅ done · ➡ deferred by design (on-ta
 | D20 | 97:16–97:45 | If record/upload can't work on GitHub Pages, say how to do it — **issuing a separate Claude artifact linked from the Pages page is pre-approved** | ☐ (recorder ships as linked artifact if needed) |
 | D21 | 98:39 | FYI: multiple Turner tracks from the outage (mapped — see MACHINE_RUN.md). **Normalize voice levels in Riverside ahead of time this time** ("it was just literally just like magic audio") | ◐ |
 
+## Post-tape directives (Turner in chat, 2026-12-05)
+| # | Source | Directive | Status |
+|---|---|---|---|
+| D22 | chat | **"Session record → podcast publication date, accuracy check"** section on the round-2 report: 2-month timeline graphic — session circles (S-numbers; S05/S06 solid = in process, S07+ dotted = future), red **A** line and blue **B** line from each session to an **X** on its publish date labeled `5EA`-style — plus a yes/no ask and a comment box. Machine maintains the publication calendar as a tracked record (`publication_calendar.md` + issue #2); it accrues publish/verification details per episode and is the future trigger for automated publishing | ◐ |
+| D23 | chat | iMessage the round-2 report link to the Jeremy thread when it's live | ☐ |
+
 ## Non-directive trigger mentions (for the record)
 - 64:53 / 64:55 — declaration + Jeremy's laugh ("Tic tac. That's that's funny.")
 - 88:29 — "this isn't a direction for Kit Kat, but or tic tac" — explicitly excluded (D15).

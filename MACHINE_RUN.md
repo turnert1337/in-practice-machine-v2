@@ -30,21 +30,25 @@ A transformer blew ~50 min into the front half; Turner's mic fell to AirPods, he
 | 1 | Smoke-test Riverside, find session 6 | ✅ 2026-12-05 | Project + both recordings + both transcripts visible via MCP |
 | 2 | Map all tracks/assets before analysis | ✅ 2026-12-05 | See track map above |
 | 3 | Pull transcripts into repo | ✅ 2026-12-05 | `transcripts/` (raw; redaction scan before public push) |
-| 4 | Full transcript read + breakdown (sub-agents) | ⏳ | Front half + back-half conversation delegated; directive block read by orchestrator |
-| 5 | Tic-tac directive scan → compliance list | ⏳ | All directives live in back half ≥ line 1283 |
-| 6 | Redaction scan before pushing transcripts public | ⏳ | v1 precedent: money talk redacted |
-| 7 | Quality report + session breakdown | ⏳ | `reports/` |
-| 8 | Voice-level normalization (Magic Audio) on working edits | ⏳ | On-tape directive (~96:00): fix levels ahead of time this time |
-| 9 | Two ~20-min episode cut plans | ⏳ | Avoid AirPods-window Turner solos where possible |
-| 10 | Apply cuts in Riverside + preview links | ⏳ | |
-| 11 | Snippet slate (+ "clip that" markers if any) | ⏳ | |
-| 12 | VO scripts + record buttons on the page | ⏳ | Directive: every VO has a click-to-record button, read twice |
-| 13 | Round-2 report page section (deliverables + asks) | ⏳ | New button/section per directive |
-| 14 | Substack queue moves (incl. "sentient infrastructure") | ⏳ | Directive ~76:00: outline + canvas who else has covered each |
-| 15 | Jeremy music-upload section made explicit | ⏳ | Directive ~74:45 |
-| 16 | Session-5 close-out carried forward (eps out, A live Monday automated) | ⏳ | Directive ~67:00 |
-| 17 | Shorts pitches for Jeremy's machine (handoff contract) | ⏳ | Directive ~84:00 |
-| 18 | Commit + push (Turner's click for anything public-facing) | ⏳ | |
+| 4 | Full transcript read + breakdown (sub-agents) | ✅ 2026-12-05 | `reports/01` (front), `reports/02` (back, lines 1–1300); directive block read by orchestrator |
+| 5 | Tic-tac directive scan → compliance list | ✅ 2026-12-05 | `reports/03` — 21 on-tape directives + D22/D23 from chat |
+| 6 | Redaction scan + apply before pushing transcripts public | ✅ 2026-12-05 | 4 names masked, family-health passage removed; ledger in `reports/05`; reversible on Turner's word |
+| 7 | Quality report + session breakdown | ✅ 2026-12-05 | `reports/05` |
+| 8 | Voice-level normalization (Magic Audio) ALL tracks, working + cut edits | ✅ 2026-12-05 | On-tape directive 98:39 |
+| 9 | Two ~20-min episode cut plans | ✅ 2026-12-05 | `reports/04` — E06A 17:56, E06B 22:55; no AirPods audio in either |
+| 10 | Apply cuts in Riverside + preview links | ✅ 2026-12-05 | E06A `6b1441dbfab5a8fe3af30483` · E06B `6b1441dc7d1d6ee10b93cfa8` (+167/222 filler mutes) |
+| 11 | Snippet slate (+ "clip that" markers — none called) | ✅ 2026-12-05 | `snippets/s6_snippet_slate.md`; 2 pre-cut as edits |
+| 12 | VO scripts + record buttons on the page | ✅ 2026-12-05 | 17 takes (8 S5 + 9 S6), scripts in `scripts/s6_vo_scripts.md` |
+| 13 | Round-2 report page section (deliverables + asks) | ✅ 2026-12-05 | docs/index.html rebuilt: progress %, Turner/Jeremy checklists, rounds model |
+| 14 | Substack queue moves (incl. "sentient infrastructure") | ✅ 2026-12-05 | `reports/06` — 3 outlines + prior-art links + verdicts |
+| 15 | Jeremy music-upload section made explicit | ✅ 2026-12-05 | Page §music: repo `music/` or attach to issue #1 |
+| 16 | Session-5 close-out carried forward (5EA today, 5EB Mon) | ◐ | On Turner: listen/VO/music/publish — checklists on page |
+| 17 | Shorts pitches for Jeremy's machine (handoff contract) | ➡ round 3 | Unlocks when Jeremy links his 2 example shorts (page asks) |
+| 18 | Commit + push | ✅ 2026-12-05 | Round-2 page live |
+| 19 | Publication calendar record + accuracy-check graphic (D22, chat) | ✅ 2026-12-05 | `publication_calendar.md` + page §calendar + issue #2 yes/no |
+| 20 | iMessage round-2 link to the Jeremy thread (D23, chat) | ⏳ | After Pages verify |
+| 21 | Scheduling-automation section (D5) | ✅ 2026-12-05 | Page §scheduling: Substack native scheduling now; v3/v4 goal on record |
+| 22 | RSS + Apple Podcasts section for Turner (D18) | ✅ 2026-12-05 | Page §rss + `reports/06` |
 
 ## How to clone this for v3
 1. Copy the repo, empty `transcripts/`, `reports/`, `snippets/`, `scripts/recordings/`; keep `machinery/`, `music/`, `docs/` skeleton, this file's structure.

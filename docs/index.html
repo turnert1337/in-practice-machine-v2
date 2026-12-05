@@ -8,16 +8,19 @@
 :root{
   --bg:#f6f4ef; --panel:#ffffff; --fg:#23211c; --muted:#6f6a5e; --line:#e3dfd4;
   --accent:#2d6b8a; --accent-soft:#dcebf2; --green:#3d7a4e; --amber:#b58020; --idle:#9a958a;
+  --epa:#c0504a; --epb:#4e78c7;
   --mono:"SF Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#141619; --panel:#1d2126; --fg:#e8eaed; --muted:#949ba3; --line:#30363c;
   --accent:#5aa3c7; --accent-soft:#1f3340; --green:#6fb983; --amber:#d9a84e; --idle:#6b7178;
+  --epa:#e0796f; --epb:#7fa3e8;
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
   --bg:#141619; --panel:#1d2126; --fg:#e8eaed; --muted:#949ba3; --line:#30363c;
   --accent:#5aa3c7; --accent-soft:#1f3340; --green:#6fb983; --amber:#d9a84e; --idle:#6b7178;
+  --epa:#e0796f; --epb:#7fa3e8;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -27,7 +30,7 @@ header{padding:28px 0 10px}
 h1{font-size:1.7rem;margin:0;letter-spacing:.2px}
 h1 .v{color:var(--accent);font-family:var(--mono);font-size:.9rem;vertical-align:super}
 .sub{color:var(--muted);margin:4px 0 0;font-size:.95rem}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
 nav a{font-family:var(--mono);font-size:.78rem;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:5px 11px;background:var(--panel)}
 nav a:hover{border-color:var(--accent);color:var(--accent)}
 h2{font-size:1.15rem;margin:40px 0 12px;border-bottom:2px solid var(--accent);display:inline-block;padding-bottom:2px}
@@ -61,137 +64,299 @@ details.sec>summary h2{margin:0;display:inline;border-bottom:2px solid var(--acc
 details.sec>summary .hint{color:var(--muted);font-size:.78rem;font-family:var(--mono)}
 ol.check{padding-left:1.4em;margin:8px 0}
 ol.check li{margin:7px 0}
-ol.check b{font-variant-numeric:tabular-nums}
+ul.check{padding-left:1.2em;margin:8px 0}
+ul.check li{margin:7px 0}
 .who{font-family:var(--mono);font-size:.7rem;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--muted);white-space:nowrap}
 .comment{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;background:var(--bg)}
 .comment .meta{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-bottom:4px}
 .comment .body{white-space:pre-wrap;font-size:.92rem}
+.prog{margin:10px 0}
+.prog .row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.prog .lbl{font-family:var(--mono);font-size:.75rem;width:4.2em;flex:none}
+.prog .bar{flex:1;height:10px;border:1px solid var(--line);border-radius:99px;background:var(--panel);overflow:hidden}
+.prog .fill{height:100%;background:var(--accent)}
+.prog .pct{font-family:var(--mono);font-size:.72rem;color:var(--muted);width:11em;flex:none}
+.rec-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.rec-row .name{font-family:var(--mono);font-size:.8rem;min-width:9em}
+.rec-state{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+blockquote.vo{border-left:3px solid var(--accent);margin:6px 0 2px;padding:4px 14px;color:var(--fg);font-size:.95rem;background:var(--panel);border-radius:0 8px 8px 0}
+.epcard h3{margin-top:4px}
+.flagbox{border-left:3px solid var(--amber);padding:6px 12px;margin:8px 0;font-size:.88rem;background:var(--panel);border-radius:0 8px 8px 0}
+.yn{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
 footer{margin-top:60px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:.85rem}
 a{color:var(--accent)}
+svg text{font-family:var(--mono)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <h1>In Practice Machine <span class="v">v2</span></h1>
-  <p class="sub">Session day 2026-12-05 · Jeremy &amp; Turner · same machine, new tape — <a href="https://turnert1337.github.io/in-practice-machine-v1/" target="_blank" rel="noopener">v1 control room (session 5) lives here</a></p>
+  <p class="sub">Sessions 5 + 6 · Jeremy &amp; Turner · recorded 2026-12-05, machine run complete — <a href="https://turnert1337.github.io/in-practice-machine-v1/" target="_blank" rel="noopener">v1 control room (session 5)</a></p>
 </header>
 
 <nav>
-  <a href="#map">Map</a><a href="#closeout">Close out S5</a><a href="#callsheet">Today's call sheet</a>
-  <a href="#annotations">Annotations</a><a href="#pipeline">After the tape</a>
+  <a href="#progress">Progress</a><a href="#round2">Round 2 report</a><a href="#calendar">Calendar check</a>
+  <a href="#recorder">VO recorder</a><a href="#annotations">Annotations</a><a href="#round1">Round 1 (call sheet)</a>
 </nav>
 
-<section id="map">
+<!-- ============ PROGRESS (top, per directive: rounds model + percents + two checklists) ============ -->
+<section id="progress">
 <details class="sec" open>
-<summary><h2>Where things stand</h2><span class="hint">two tracks: close out session 5 · run session 6</span></summary>
-<div class="map">
-  <div class="stage"><b>S5 · Episode A</b><span class="pill wait">on Turner</span><div class="muted" style="font-size:.78rem;margin-top:5px">cut v1 21:27 — needs listen, VO ×4, music pick</div></div>
-  <div class="stage"><b>S5 · Episode B</b><span class="pill wait">queued</span><div class="muted" style="font-size:.78rem;margin-top:5px">cut v1 24:27 — ships a week after A</div></div>
-  <div class="stage"><b>S5 · Snippets</b><span class="pill wait">Jeremy</span><div class="muted" style="font-size:.78rem;margin-top:5px">14 cut in Riverside, 0 exported</div></div>
-  <div class="stage"><b>S6 · Call sheet</b><span class="pill wait">review</span><div class="muted" style="font-size:.78rem;margin-top:5px">below — annotate before tape</div></div>
-  <div class="stage"><b>S6 · Record</b><span class="pill todo">today</span><div class="muted" style="font-size:.78rem;margin-top:5px">Riverside Mac app, time per Jeremy's invite</div></div>
-  <div class="stage"><b>S6 · Machine run</b><span class="pill todo">auto</span><div class="muted" style="font-size:.78rem;margin-top:5px">transcript → reports → cuts → snippets</div></div>
-  <div class="stage"><b>Publish</b><span class="pill gate">gated</span><div class="muted" style="font-size:.78rem;margin-top:5px">Turner's click, always</div></div>
+<summary><h2>Progress — where every episode stands</h2><span class="hint">rounds of reports: round 1 = call sheet · round 2 = this report · round 3 = shorts pitches</span></summary>
+<p style="font-size:.92rem">This page works in <b>rounds of reports</b>. Round 1 (pre-tape call sheet) is below, collapsed. <b>Round 2 is live now</b>: the machine has cut both session-6 episodes, staged every deliverable, and lists exactly what it needs from each of you. Round 3 (shorts pitch list) unlocks when Jeremy links his example shorts. Stages per episode: recorded → cut → VO+music → prepped/scheduled → published+verified.</p>
+<div class="prog">
+  <div class="row"><span class="lbl">5EA</span><div class="bar"><div class="fill" style="width:40%"></div></div><span class="pct">40% · publish TODAY Dec 5</span></div>
+  <div class="row"><span class="lbl">5EB</span><div class="bar"><div class="fill" style="width:40%"></div></div><span class="pct">40% · Mon Dec 7</span></div>
+  <div class="row"><span class="lbl">6EA</span><div class="bar"><div class="fill" style="width:40%"></div></div><span class="pct">40% · Mon Dec 14</span></div>
+  <div class="row"><span class="lbl">6EB</span><div class="bar"><div class="fill" style="width:40%"></div></div><span class="pct">40% · Mon Dec 21</span></div>
+  <div class="row"><span class="lbl">S07</span><div class="bar"><div class="fill" style="width:5%"></div></div><span class="pct">planned · records Dec 19</span></div>
+</div>
+<div class="card">
+<h3>Things for Turner</h3>
+<ol class="check">
+  <li><b>Today:</b> listen to <a href="https://riverside.com/editor/fdeb3d50-6a2e-44c8-8e91-a4f9f5efdb2e/6b032e2af1809da34f455045/preview" target="_blank" rel="noopener">S5 Episode A</a> at 1.5× → flag trims → record the 4 A-takes (<a href="#recorder">recorder below</a>) → music call → <b>publish 5EA</b> (machine stages the packet on your flags).</li>
+  <li>Stage 5EB for Monday Dec 7 (same loop, B-takes).</li>
+  <li>Listen to the two <b>session-6 cuts</b> (round-2 section below) and flag trims; sign off the episode titles — the narrator reads them.</li>
+  <li>Record the 9 session-6 VO takes (each twice — your directive).</li>
+  <li><a href="#rss">RSS + Apple Podcasts section</a> — addressed to you.</li>
+  <li>Calendar accuracy check: <a href="#calendar">yes/no below</a>.</li>
+  <li>Review the three <a href="#substack">Substack outlines + prior-art links</a>.</li>
+</ol>
+</div>
+<div class="card">
+<h3>Things for Jeremy</h3>
+<ol class="check">
+  <li>Generate the new <b>Suno music batch</b> (voice removed), or bless Option 1 · Workbench as-is. Upload via the <a href="#music">music section</a>.</li>
+  <li>Paste links to your <b>two YouTube shorts</b> (agent-maturity + compounding-leverage) in the <a href="#annotations">annotation thread</a> — that unlocks the round-3 ranked shorts pitches.</li>
+  <li>Export the first <b>5 snippets from the S5 slate</b> (<a href="https://turnert1337.github.io/in-practice-machine-v1/#snippets" target="_blank" rel="noopener">v1 page</a>) to ride 5EA's release week.</li>
+  <li>Calendar accuracy check: <a href="#calendar">yes/no below</a>.</li>
+  <li>Confirm naming <b>"Thrive Consulting"</b> on tape is fine (it's kept in the 6EB cut at 60:09; say the word and the machine word-trims it).</li>
+</ol>
 </div>
 </details>
 </section>
 
-<section id="closeout">
+<!-- ============ ROUND 2 REPORT ============ -->
+<section id="round2">
 <details class="sec" open>
-<summary><h2>Closing out session 5 — the recommendation</h2><span class="hint">3 Turner items + 1 Jeremy item, then two publishes</span></summary>
-<p>Where we left it: both episodes are <b>cut and watchable</b>, nothing is published. Episode A (<i>An Army of PhD Interns</i>) sits at 21:27 chapter-level; Episode B (<i>Rocket Ship, Bubble, Playtime</i>) at 24:27. VO: 0 of 8 takes recorded. Intro music: 3 options, none picked. Snippets: all 14 cut, none exported. Everything actionable is on the <a href="https://turnert1337.github.io/in-practice-machine-v1/" target="_blank" rel="noopener">v1 control room</a>.</p>
-<div class="card">
-<h3>Recommended close-out order</h3>
-<ol class="check">
-  <li><span class="who">Turner · ~25 min</span> Listen to <a href="https://riverside.com/editor/fdeb3d50-6a2e-44c8-8e91-a4f9f5efdb2e/6b032e2af1809da34f455045/preview" target="_blank" rel="noopener">Episode A cut v1</a> at 1.5×; flag anything to trim via the v1 page buttons. Machine then trims to ~19:40.</li>
-  <li><span class="who">Turner · ~5 min</span> Record the four A-takes (A-1, A-2, A-3, A-4) with the browser recorder on the v1 page.</li>
-  <li><span class="who">Turner · ~2 min</span> Pick the intro music. <b>Machine's recommendation: Option 1 · Workbench</b> — warmest of the three and the one that sits under speech without fighting it. Decidable on tape today with the trigger word.</li>
-  <li><span class="who">machine</span> Splice VO + music, export, stage the publish packet → <b>Episode A live this week</b> on your click.</li>
-  <li><span class="who">machine + Turner</span> Episode B follows <b>one week later</b> — same loop (B-takes + reused music). That keeps the one-session-two-weeks cadence intact exactly as today's session enters the pipeline.</li>
-  <li><span class="who">Jeremy</span> Export the first ~5 snippets from the <a href="https://turnert1337.github.io/in-practice-machine-v1/#snippets" target="_blank" rel="noopener">v1 slate</a> to run on X alongside Episode A's release week.</li>
-</ol>
+<summary><h2>Round 2 — processing report</h2><span class="hint">session 6 cut · click and play · everything the machine needs from you is above</span></summary>
+
+<div class="card epcard">
+<h3>Episode 6A — "The Very Smart Intern" <span class="pill done">cut v1 · 17:56</span></h3>
+<p style="font-size:.92rem">Managing agents is managing people: Turner's mother-in-law runs her first intern, the agent-as-coach confession booth ("I don't need a twin of myself"), Jeremy's AI advisory board and review stack, and the resolution dial (480p → 720p). Filler-muted, Magic Audio on every track — <b>levels are normalized this time, ahead of your listen.</b></p>
+<p><a class="btn primary" href="https://riverside.com/editor/55cd4880-e558-413c-a9a3-e5e325f76155/6b1441dbfab5a8fe3af30483/preview" target="_blank" rel="noopener">▶ play Episode 6A (cut v1)</a>
+<a class="btn" href="https://github.com/turnert1337/in-practice-machine-v2/blob/main/reports/04_s6_two_episode_cut_plan.md" target="_blank" rel="noopener">chapter map + trims</a></p>
+<div class="flagbox"><b>Flags for your listen:</b> model-name chatter at the top of ch. 2 (word-trim at assembly) · the hobbit jab at 28:54 (Jeremy's call) · three "shit"s in ch. 2 (explicit tag or bleep) · title needs your sign-off.</div>
 </div>
-</details>
-</section>
 
-<section id="callsheet">
-<details class="sec" open>
-<summary><h2>Today's call sheet — the one-sheeter</h2><span class="hint">read before tape · annotate below</span></summary>
-
-<div class="card">
-<h3>Before the tape <span class="muted">(Turner, ~10 min before)</span></h3>
-<ol class="check">
-  <li>Open the <b>Riverside Mac app</b>, not the browser (a browser session already cost us one episode). Logi Tune running.</li>
-  <li>Quick hardware pass: Brio picture, RØDE levels. The machinery has a read-only probe — tell the agent "run the hardware check" if anything looks off.</li>
-  <li>Session time is whatever Jeremy's updated calendar invite says (he moved it Nov 30 — trust the invite, not memory).</li>
-  <li>Skim the weigh-in list below; drop anything you want added into the annotation box.</li>
-</ol>
+<div class="card epcard">
+<h3>Episode 6B — "The Agent That Calls You" <span class="pill done">cut v1 · 22:55</span></h3>
+<p style="font-size:.92rem">The agent that reaches you: the recording that almost died (yes, the transformer), an agent with a phone line and the AI manager who calls the sales team, context discipline (bathtub curve, hook-and-handoff vs pre-idled compaction), and naming the thing — "linear algebra run amok." Suggested trim to ~20: the Spotify-clone digression (−1:28), flagged in the chapter map.</p>
+<p><a class="btn primary" href="https://riverside.com/editor/c11cf63d-f0ac-40d8-8cb8-7984f9cf5765/6b1441dc7d1d6ee10b93cfa8/preview" target="_blank" rel="noopener">▶ play Episode 6B (cut v1)</a>
+<a class="btn" href="https://github.com/turnert1337/in-practice-machine-v2/blob/main/reports/04_s6_two_episode_cut_plan.md" target="_blank" rel="noopener">chapter map + trims</a></p>
+<div class="flagbox"><b>Flags for your listen:</b> Turner's wife's first name sits mid-paragraph inside the acronym punchline at 61:36 — keep or word-level mute at assembly, your call · "Thrive Consulting" at 60:09 (Jeremy's call) · the family-health passage is already cut · title needs sign-off.</div>
 </div>
 
 <div class="card">
-<h3>Top of the tape <span class="muted">(both, first 2 minutes — recorded)</span></h3>
-<ol class="check">
-  <li><b>Declare the trigger word out loud:</b> "today's trigger word is ___." The machine scans for whatever you declare at the top — that sentence <i>is</i> the config.</li>
-  <li>One sound-check sentence each, normal voice.</li>
-  <li>Optional but useful: talk through this call sheet on tape for a minute — weigh-in decisions made aloud with the trigger count as directives and get executed without any post-call typing.</li>
+<h3>Snippets — 2 cut, 14 more timestamped</h3>
+<p style="font-size:.92rem">★ <a href="https://riverside.com/editor/55cd4880-e558-413c-a9a3-e5e325f76155/6b1441dd7aa061dfd06d8f77/preview" target="_blank" rel="noopener">Resolution Dial — "give me those ideas in 480p"</a> (1:41) · ★ <a href="https://riverside.com/editor/c11cf63d-f0ac-40d8-8cb8-7984f9cf5765/6b1441dd7aa061dfd06d8f79/preview" target="_blank" rel="noopener">The AI manager calls the salesperson</a> (1:12). Full slate of 16 with timestamps and redaction notes: <a href="https://github.com/turnert1337/in-practice-machine-v2/blob/main/snippets/s6_snippet_slate.md" target="_blank" rel="noopener">snippets/s6_snippet_slate.md</a>. Handoff contract stands: the machine pitches, <b>Jeremy's machine owns everything after the pitch</b>.</p>
+</div>
+
+<div class="card" id="scheduling">
+<h3>Scheduling a podcast to go live automatically — how it works today, and the v3 goal</h3>
+<p style="font-size:.92rem"><b>Simplest path right now (no new infrastructure):</b> episodes publish as Substack posts, and Substack natively schedules posts. So: finish the packet (audio + show notes) → create the post in the Substack editor → drag in the MP3 → <b>Schedule</b> for Monday 9:00am → done. It publishes on the timestamp, the RSS feed updates itself, and Spotify picks it up from the feed. Nothing watches a timer but Substack.</p>
+<p style="font-size:.92rem"><b>The division of labor:</b> machine stages the draft and verifies after the timestamp (feed + Spotify checks logged in <a href="https://github.com/turnert1337/in-practice-machine-v2/blob/main/publication_calendar.md" target="_blank" rel="noopener">publication_calendar.md</a>); Turner clicks <i>Schedule</i> instead of <i>Publish</i>. That makes "6EA goes live Dec 14, automated" true this cycle. <b>v3/v4 signal, on the record:</b> the goal is machine-managed scheduling end-to-end — stage, schedule on the calendar's say-so, verify, and report — with the human click moving from "publish" to "approve the calendar." This page's calendar check below is that trigger's data source.</p>
+</div>
+
+<div class="card" id="rss">
+<h3>Getting into the RSS feed + Apple Podcasts — for Turner</h3>
+<ol class="check" style="font-size:.92rem">
+  <li>Substack dashboard → <b>Podcast tab → Settings</b> → copy the podcast <b>RSS URL</b>. Prefer the podcast-only feed if Settings offers one — the default <span class="mono">readlossy.substack.com/feed</span> mixes text posts in with episodes.</li>
+  <li>Sanity-check the feed: Apple Podcasts app → Library → <b>Follow a Show by URL</b> → paste it. If episodes play there, the feed is valid.</li>
+  <li><a href="https://podcastsconnect.apple.com" target="_blank" rel="noopener">Apple Podcasts Connect</a> → sign in with your Apple Account → <b>"Add a show with an RSS feed"</b> → paste the URL → resolve any validation warnings → confirm rights/contact → publish.</li>
+  <li>Have ready: <b>3000×3000 RGB JPG/PNG artwork</b> and a category. The show surfaces once at least one episode is live on the feed — so do this after 5EA publishes today.</li>
+  <li>Full write-up with sources and gotchas: <a href="https://github.com/turnert1337/in-practice-machine-v2/blob/main/reports/06_substack_queue_and_rss.md" target="_blank" rel="noopener">reports/06</a>. (Approval timing and owner-email verification couldn't be confirmed from Apple's own pages — expect possibly a short review delay.)</li>
 </ol>
 </div>
 
-<div class="card">
-<h3>During the recording</h3>
-<ol class="check">
-  <li>Trigger + a directive sentence = the machine does it. ("___, cut this exchange." / "___, that's a chapter title.")</li>
-  <li>Trigger + "clip that" = marks a snippet moment for the X slate.</li>
-  <li>The in-session <b>chat panel is invisible</b> to the machine — proven last session. Say it, don't type it.</li>
-  <li>If a feed drops: keep talking. Both sides record locally; reconnect seams get stitched (worked at 39:21 last time).</li>
-  <li>Soft cap in mind: one session = two episodes ≈ two weeks of feed. Natural halves help the cut plan.</li>
-</ol>
-</div>
-
-<div class="card">
-<h3>After the recording <span class="muted">(the machine's run, automatic)</span></h3>
-<ol class="check">
-  <li>Pull the full transcript; scan for every trigger directive; compliance list published.</li>
-  <li>Quality report (feeds, seams, frozen-video check) + 28-segment-style breakdown.</li>
-  <li>Two ~20-min episode cut plans, <b>applied in Riverside</b> with play links on this page.</li>
-  <li>Snippet slate with editable Riverside clips; VO scripts + in-browser recorder; progress map updated.</li>
-</ol>
-</div>
-
-<div class="card">
-<h3>Then the human loop <span class="muted">(same rhythm as session 5)</span></h3>
-<ol class="check">
-  <li><span class="who">Turner</span> Listen to cuts → flag trims → record VO takes → publish clicks.</li>
-  <li><span class="who">Jeremy</span> Snippet keep/drop, restyle + export from Riverside, post cadence on X.</li>
-  <li><span class="who">both</span> Anything structural → file an issue or drop it in the annotation thread; agents on both sides read them.</li>
-</ol>
-</div>
-
-<div class="card">
-<h3>Weigh-in list — decisions wanted today</h3>
-<p class="muted" style="font-size:.88rem">How to weigh in, pick any: say it on tape with the trigger · the annotation box below · text the agent. On-tape wins ties.</p>
+<div class="card" id="substack">
+<h3>Substack queue — three outlines, prior art canvassed</h3>
 <div class="tscroll"><table>
-<tr><th>#</th><th>Decision</th><th>Machine's take</th></tr>
-<tr><td>A</td><td><b>Trigger word: does "Tic-Tac" work?</b> (Jeremy floated replacing Kit Kat at 56:25 last session)</td><td>Acoustically yes — two crisp plosives, near-zero false-positive risk in normal talk, so it detects as reliably as Kit Kat did (8/8 caught). No technical reason to prefer either; continuity is the only argument for keeping Kit Kat. Pick one at the top of the tape, keep it the whole session, never switch mid-tape.</td></tr>
-<tr><td>B</td><td>Approve the session-5 close-out plan above (A this week, B a week later)?</td><td>Yes as written — it clears the backlog exactly as new tape arrives.</td></tr>
-<tr><td>C</td><td>Intro music: Workbench / Fieldnotes / Relay (<a href="https://turnert1337.github.io/in-practice-machine-v1/#music" target="_blank" rel="noopener">listen on v1</a> or below)</td><td>Option 1 · Workbench. Decidable on tape: "___, use option one."</td></tr>
-<tr><td>D</td><td>Snippet cadence: Jeremy exports the first 5 this week?</td><td>Yes — one per weekday rides Episode A's release.</td></tr>
-<tr><td>E</td><td>Anything to pre-seed today's cut plan (themes you already know you want kept)?</td><td>Open — name them on tape with the trigger and they become anchors.</td></tr>
+<tr><th>Post</th><th>Verdict</th><th>Status</th></tr>
+<tr><td><b>Complexity Gradients</b> — dialing information resolution up and down on demand</td><td>partially covered (semantic zoom, progressive disclosure exist; the deliberate-traversal angle is thin)</td><td>outlined · prior art linked</td></tr>
+<tr><td><b>Push versus Pull</b> — crossing the push-first Rubicon</td><td>well-trodden generally; the Rubicon framing + triage-burden angle look open</td><td>outlined · prior art linked</td></tr>
+<tr><td><b>Sentient Infrastructure</b> — infrastructure that notices and participates in its own operation</td><td>DevOps side well covered; the agent-team scaffold angle is open ground</td><td>outlined · prior art linked</td></tr>
 </table></div>
-<p style="margin-top:10px">
+<p style="font-size:.92rem">Outlines + every prior-art link for your read: <a href="https://github.com/turnert1337/in-practice-machine-v2/blob/main/reports/06_substack_queue_and_rss.md" target="_blank" rel="noopener">reports/06_substack_queue_and_rss.md</a>. Queued for handoff to the Substack-visible agent; episode 6A pairs with Complexity Gradients, 6B with Push versus Pull.</p>
+</div>
+
+<div class="card" id="music">
+<h3>Intro music — status + Jeremy's upload spot</h3>
+<p style="font-size:.92rem"><b>On tape today:</b> Options 2 and 3 are out ("option two is hurting me"). Option 1 · Workbench "could sound like our thing" and stands as the fallback. Jeremy generates a fresh <b>Suno batch with the voice removed</b> ("we can get sexy susie out of the intro") and may just take Option 1.</p>
+<p style="font-size:.92rem"><b>Where Jeremy's files land (explicit, per directive):</b> add MP3s to the repo's <span class="mono">music/</span> folder — you have collaborator push access, or direct your agent to commit them there. No-git path: attach the file to a comment on <a href="https://github.com/turnert1337/in-practice-machine-v2/issues/1" target="_blank" rel="noopener">issue #1</a> and the machine collects, renames, and stages it here for the listen test.</p>
+<p>
 <audio controls preload="none" src="music/option_1_workbench.mp3"></audio>
-<audio controls preload="none" src="music/option_2_fieldnotes.mp3"></audio>
-<audio controls preload="none" src="music/option_3_relay.mp3"></audio>
 </p>
 </div>
 </details>
 </section>
 
+<!-- ============ CALENDAR ACCURACY CHECK ============ -->
+<section id="calendar">
+<details class="sec" open>
+<summary><h2>Session record → podcast publication date, accuracy check</h2><span class="hint">the machine now maintains this calendar · future trigger for automated publishing</span></summary>
+<p style="font-size:.92rem">Locked on tape today (with Jeremy's one-week-buffer amendment): sessions record every other Saturday; that session's <span style="color:var(--epa)"><b>Episode A</b></span> goes live the Monday nine days later, <span style="color:var(--epb)"><b>Episode B</b></span> the Monday after that. Solid = in process (S05, S06) · dotted = future (S07+). ● = session recorded, ✕ = episode publishes. This record will accrue the publish/verify details per episode (what shipped, when, verified where) — the measurement layer that eventually triggers automatic publishing.</p>
+
+<div class="tscroll"><svg viewBox="0 0 840 250" style="min-width:760px;width:100%" role="img" aria-label="Timeline of session recording dates and episode publication dates, December 2026 through February 2027">
+  <!-- lanes -->
+  <text x="6" y="79" font-size="10" fill="var(--epa)">A</text>
+  <text x="6" y="169" font-size="10" fill="var(--epb)">B</text>
+  <!-- axis -->
+  <line x1="20" y1="122" x2="810" y2="122" stroke="var(--muted)" stroke-width="1.2"/>
+  <!-- month ticks -->
+  <line x1="170" y1="116" x2="170" y2="128" stroke="var(--muted)"/><text x="170" y="142" font-size="9" fill="var(--muted)" text-anchor="middle">Dec 1</text>
+  <line x1="480" y1="116" x2="480" y2="128" stroke="var(--muted)"/><text x="480" y="142" font-size="9" fill="var(--muted)" text-anchor="middle">Jan 1</text>
+  <line x1="790" y1="116" x2="790" y2="128" stroke="var(--muted)"/><text x="790" y="142" font-size="9" fill="var(--muted)" text-anchor="middle">Feb 1</text>
+  <!-- today -->
+  <line x1="210" y1="30" x2="210" y2="215" stroke="var(--amber)" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="210" y="24" font-size="9" fill="var(--amber)" text-anchor="middle">today · Sat Dec 5</text>
+
+  <!-- S05 (recorded Nov 21) : solid -->
+  <circle cx="70" cy="122" r="12" fill="var(--panel)" stroke="var(--fg)" stroke-width="1.6"/>
+  <text x="70" y="126" font-size="9" fill="var(--fg)" text-anchor="middle">S05</text>
+  <line x1="80" y1="115" x2="204" y2="82" stroke="var(--epa)" stroke-width="1.6"/>
+  <text x="210" y="80" font-size="11" fill="var(--epa)" text-anchor="middle">✕</text>
+  <text x="210" y="66" font-size="9" fill="var(--epa)" text-anchor="middle">5EA</text>
+  <text x="210" y="98" font-size="8" fill="var(--muted)" text-anchor="middle">Dec 5</text>
+  <line x1="80" y1="129" x2="224" y2="162" stroke="var(--epb)" stroke-width="1.6"/>
+  <text x="230" y="168" font-size="11" fill="var(--epb)" text-anchor="middle">✕</text>
+  <text x="230" y="184" font-size="9" fill="var(--epb)" text-anchor="middle">5EB</text>
+  <text x="230" y="196" font-size="8" fill="var(--muted)" text-anchor="middle">Mon Dec 7</text>
+
+  <!-- S06 (recorded Dec 5) : solid -->
+  <circle cx="210" cy="122" r="12" fill="var(--panel)" stroke="var(--fg)" stroke-width="1.6"/>
+  <text x="210" y="126" font-size="9" fill="var(--fg)" text-anchor="middle">S06</text>
+  <line x1="220" y1="115" x2="294" y2="82" stroke="var(--epa)" stroke-width="1.6"/>
+  <text x="300" y="80" font-size="11" fill="var(--epa)" text-anchor="middle">✕</text>
+  <text x="300" y="66" font-size="9" fill="var(--epa)" text-anchor="middle">6EA</text>
+  <text x="300" y="98" font-size="8" fill="var(--muted)" text-anchor="middle">Mon Dec 14</text>
+  <line x1="220" y1="129" x2="364" y2="162" stroke="var(--epb)" stroke-width="1.6"/>
+  <text x="370" y="168" font-size="11" fill="var(--epb)" text-anchor="middle">✕</text>
+  <text x="370" y="184" font-size="9" fill="var(--epb)" text-anchor="middle">6EB</text>
+  <text x="370" y="196" font-size="8" fill="var(--muted)" text-anchor="middle">Mon Dec 21</text>
+
+  <!-- S07 (records Dec 19) : dotted/future -->
+  <circle cx="350" cy="122" r="12" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <text x="350" y="126" font-size="9" fill="var(--muted)" text-anchor="middle">S07</text>
+  <line x1="360" y1="115" x2="434" y2="82" stroke="var(--epa)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="440" y="80" font-size="11" fill="var(--epa)" text-anchor="middle">✕</text>
+  <text x="440" y="66" font-size="9" fill="var(--epa)" text-anchor="middle">7EA</text>
+  <text x="440" y="98" font-size="8" fill="var(--muted)" text-anchor="middle">Dec 28</text>
+  <line x1="360" y1="129" x2="504" y2="162" stroke="var(--epb)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="510" y="168" font-size="11" fill="var(--epb)" text-anchor="middle">✕</text>
+  <text x="510" y="184" font-size="9" fill="var(--epb)" text-anchor="middle">7EB</text>
+  <text x="510" y="196" font-size="8" fill="var(--muted)" text-anchor="middle">Jan 4</text>
+
+  <!-- S08 (records Jan 2) : dotted/future -->
+  <circle cx="490" cy="122" r="12" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <text x="490" y="126" font-size="9" fill="var(--muted)" text-anchor="middle">S08</text>
+  <line x1="500" y1="115" x2="574" y2="82" stroke="var(--epa)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="580" y="80" font-size="11" fill="var(--epa)" text-anchor="middle">✕</text>
+  <text x="580" y="66" font-size="9" fill="var(--epa)" text-anchor="middle">8EA</text>
+  <text x="580" y="98" font-size="8" fill="var(--muted)" text-anchor="middle">Jan 11</text>
+  <line x1="500" y1="129" x2="644" y2="162" stroke="var(--epb)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="650" y="168" font-size="11" fill="var(--epb)" text-anchor="middle">✕</text>
+  <text x="650" y="184" font-size="9" fill="var(--epb)" text-anchor="middle">8EB</text>
+  <text x="650" y="196" font-size="8" fill="var(--muted)" text-anchor="middle">Jan 18</text>
+
+  <!-- S09 (records Jan 16) : dotted/future -->
+  <circle cx="630" cy="122" r="12" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <text x="630" y="126" font-size="9" fill="var(--muted)" text-anchor="middle">S09</text>
+  <line x1="640" y1="115" x2="714" y2="82" stroke="var(--epa)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="720" y="80" font-size="11" fill="var(--epa)" text-anchor="middle">✕</text>
+  <text x="720" y="66" font-size="9" fill="var(--epa)" text-anchor="middle">9EA</text>
+  <text x="720" y="98" font-size="8" fill="var(--muted)" text-anchor="middle">Jan 25</text>
+  <line x1="640" y1="129" x2="784" y2="162" stroke="var(--epb)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="790" y="168" font-size="11" fill="var(--epb)" text-anchor="middle">✕</text>
+  <text x="790" y="184" font-size="9" fill="var(--epb)" text-anchor="middle">9EB</text>
+  <text x="790" y="196" font-size="8" fill="var(--muted)" text-anchor="middle">Feb 1</text>
+
+  <!-- session record date labels -->
+  <text x="70" y="226" font-size="8" fill="var(--muted)" text-anchor="middle">rec Sat Nov 21</text>
+  <text x="210" y="238" font-size="8" fill="var(--muted)" text-anchor="middle">rec Sat Dec 5</text>
+  <text x="350" y="226" font-size="8" fill="var(--muted)" text-anchor="middle">rec Sat Dec 19</text>
+  <text x="490" y="226" font-size="8" fill="var(--muted)" text-anchor="middle">rec Sat Jan 2</text>
+  <text x="630" y="226" font-size="8" fill="var(--muted)" text-anchor="middle">rec Sat Jan 16</text>
+</svg></div>
+
+<p style="font-size:.95rem"><b>Is this correct?</b> One reply each. Date cross-checks already run: Dec 7 and Dec 21 are Mondays, matching what was said on tape; S05 recorded Nov 21.</p>
+<div class="yn">
+  <a class="btn primary" href="https://github.com/turnert1337/in-practice-machine-v2/issues/2" target="_blank" rel="noopener">✓ yes — reply "yes" on issue #2</a>
+  <a class="btn" href="https://github.com/turnert1337/in-practice-machine-v2/issues/2" target="_blank" rel="noopener">✗ no — reply with corrections</a>
+</div>
+<div id="calendar-comments"><p class="muted">Loading calendar replies…</p></div>
+<p class="muted" style="font-size:.85rem">Machine-maintained record (statuses, publish links, verification per episode): <a href="https://github.com/turnert1337/in-practice-machine-v2/blob/main/publication_calendar.md" target="_blank" rel="noopener">publication_calendar.md</a></p>
+</details>
+</section>
+
+<!-- ============ VO RECORDER ============ -->
+<section id="recorder">
+<details class="sec" open>
+<summary><h2>VO recorder — every take the machine needs from Turner</h2><span class="hint">17 takes · read each twice · files download named correctly</span></summary>
+<p style="font-size:.92rem">Hit <b>record</b>, read the block (twice through — your directive, so the machine can splice around a clutchy read), hit <b>stop</b>, listen back, then <b>save</b> — drop files in <span class="mono">scripts/recordings/</span> or just tell the agent. Recording works right here on this page (mic prompt is the browser's). Scripts: <a href="https://github.com/turnert1337/in-practice-machine-v2/blob/main/scripts/s6_vo_scripts.md" target="_blank" rel="noopener">session 6</a> · <a href="https://github.com/turnert1337/in-practice-machine-v1/tree/main/scripts" target="_blank" rel="noopener">session 5</a>.</p>
+
+<div class="card" id="recorder-takes">
+<h3>Session 5 · Episode A — publishes TODAY <span class="pill wait">4 takes</span></h3>
+<div class="rec-row"><span class="name">S5 A-1 · intro</span><button class="btn rec" data-take="S5_A-1_intro">● record</button><span class="rec-state"></span></div>
+<blockquote class="vo">This is In Practice, with Jeremy and Turner. Two guys who run small armies of AI agents, comparing notes every couple of weeks.<br><br>This episode: we hire a producer and name it like a dog. Jeremy staffs a human resources department where nobody's human. And I tell the story of the time I ran twelve thousand agents to reproduce a psychology study.<br><br>Also — we heard you on the intro music. It's been toned down. You're welcome.</blockquote>
+<div class="rec-row"><span class="name">S5 A-2 · bridge</span><button class="btn rec" data-take="S5_A-2_bridge">● record</button><span class="rec-state"></span></div>
+<blockquote class="vo">Last episode, somebody asked how you'd actually build an agent HR department. Jeremy went first, since he's got sixty-eight employees and none of them have a pulse.</blockquote>
+<div class="rec-row"><span class="name">S5 A-3 · bridge</span><button class="btn rec" data-take="S5_A-3_bridge">● record</button><span class="rec-state"></span></div>
+<blockquote class="vo">From one department to the whole org chart — why would anyone want hundreds of these things in the first place?</blockquote>
+<div class="rec-row"><span class="name">S5 A-4 · outro</span><button class="btn rec" data-take="S5_A-4_outro">● record</button><span class="rec-state"></span></div>
+<blockquote class="vo">That's the first half of this session — the second drops automatically next Saturday. Which is sort of the whole point of the machine we keep talking about.<br><br>If you want the longer written version of any of this, I write at Lossy on Substack, when I write.<br><br>In Practice, with Jeremy and Turner. I'm Turner.</blockquote>
+
+<h3>Session 5 · Episode B — Monday Dec 7 <span class="pill wait">4 takes</span></h3>
+<div class="rec-row"><span class="name">S5 B-1 · intro</span><button class="btn rec" data-take="S5_B-1_intro">● record</button><span class="rec-state"></span></div>
+<blockquote class="vo">This is In Practice, with Jeremy and Turner — second episode from the same Saturday morning, because one conversation turned out to be two weeks of podcast.<br><br>This one's about money and trust. Anthropic went public, and we both run businesses on their subscription, so: rocket ship or bubble? Then — why managing agents stops being coaching and turns into measurement. And what happened when Jeremy gave his agents recess.</blockquote>
+<div class="rec-row"><span class="name">S5 B-2 · bridge</span><button class="btn rec" data-take="S5_B-2_bridge">● record</button><span class="rec-state"></span></div>
+<blockquote class="vo">Okay, enough market talk. Back on the ground: how do you actually come to trust a system you didn't watch build itself?</blockquote>
+<div class="rec-row"><span class="name">S5 B-3 · bridge</span><button class="btn rec" data-take="S5_B-3_bridge">● record</button><span class="rec-state"></span></div>
+<blockquote class="vo">And then there's the part of the org chart nobody budgets for. Jeremy built a lab to study what his agents do when you tell them to go play.</blockquote>
+<div class="rec-row"><span class="name">S5 B-4 · outro</span><button class="btn rec" data-take="S5_B-4_outro">● record</button><span class="rec-state"></span></div>
+<blockquote class="vo">That's the session. We record again in two weeks, and the machine that cut this episode will cut that one too — slightly better, if it's doing its job.<br><br>Longer written versions live at Lossy on Substack. In Practice, with Jeremy and Turner. I'm Turner.</blockquote>
+
+<h3>Session 6 · Episode A — Monday Dec 14 <span class="pill todo">5 takes</span></h3>
+<div class="rec-row"><span class="name">S6 A-1 · intro</span><button class="btn rec" data-take="S6_A-1_intro">● record</button><span class="rec-state"></span></div>
+<blockquote class="vo">This is In Practice, with Jeremy and Turner. Two guys who run small armies of AI agents, comparing notes every couple of weeks.<br><br>This episode: my mother-in-law trains her first intern — it's a computer. I confess my project list to an agent and it tells me to icebox seventeen things. Jeremy reviews his year with an advisory board he built out of AI personas. And we end on the dial that turns information up and down like video resolution.</blockquote>
+<div class="rec-row"><span class="name">S6 A-2 · bridge</span><button class="btn rec" data-take="S6_A-2_bridge">● record</button><span class="rec-state"></span></div>
+<blockquote class="vo">That's the household version. Here's what it looks like when the intern starts coaching you back.</blockquote>
+<div class="rec-row"><span class="name">S6 A-3 · bridge</span><button class="btn rec" data-take="S6_A-3_bridge">● record</button><span class="rec-state"></span></div>
+<blockquote class="vo">I needed a coach. Jeremy went ahead and built the whole board — here's where that started.</blockquote>
+<div class="rec-row"><span class="name">S6 A-4 · bridge</span><button class="btn rec" data-take="S6_A-4_bridge">● record</button><span class="rec-state"></span></div>
+<blockquote class="vo">And underneath all that planning is one move: changing the resolution.</blockquote>
+<div class="rec-row"><span class="name">S6 A-5 · outro</span><button class="btn rec" data-take="S6_A-5_outro">● record</button><span class="rec-state"></span></div>
+<blockquote class="vo">That's the first half of this session — the second drops the Monday after this one. Longer written versions live at Lossy on Substack. In Practice, with Jeremy and Turner. I'm Turner.</blockquote>
+
+<h3>Session 6 · Episode B — Monday Dec 21 <span class="pill todo">4 takes</span></h3>
+<div class="rec-row"><span class="name">S6 B-1 · intro</span><button class="btn rec" data-take="S6_B-1_intro">● record</button><span class="rec-state"></span></div>
+<blockquote class="vo">This is In Practice, with Jeremy and Turner — second episode from the same Saturday, and this one almost didn't happen: a transformer blew outside my office halfway through the session. You'll hear us pick up right after.<br><br>This episode: why my next agent gets a phone line and calls me. Jeremy designs an AI manager that phones the sales team so nobody ever opens the CRM again. Context windows, and the bathtub curve that explains them. And at the end — we finally name the thing.</blockquote>
+<div class="rec-row"><span class="name">S6 B-2 · bridge</span><button class="btn rec" data-take="S6_B-2_bridge">● record</button><span class="rec-state"></span></div>
+<blockquote class="vo">So the agent can call you. Before that's useful, it has to remember things — and context is where that gets expensive.</blockquote>
+<div class="rec-row"><span class="name">S6 B-3 · bridge</span><button class="btn rec" data-take="S6_B-3_bridge">● record</button><span class="rec-state"></span></div>
+<blockquote class="vo">And once something can call you on the phone, it needs a name.</blockquote>
+<div class="rec-row"><span class="name">S6 B-4 · outro</span><button class="btn rec" data-take="S6_B-4_outro">● record</button><span class="rec-state"></span></div>
+<blockquote class="vo">That's the session. We record again in two weeks, and the machine that cut this episode will cut the next one too — a little better, if it's doing its job. Longer written versions live at Lossy on Substack. In Practice, with Jeremy and Turner. I'm Turner.</blockquote>
+</div>
+</details>
+</section>
+
+<!-- ============ ANNOTATIONS ============ -->
 <section id="annotations">
 <details class="sec" open>
-<summary><h2>Annotations — review this sheet together</h2><span class="hint">shared comment thread · lives in the repo</span></summary>
-<p>Comments land on the repo's annotation issue and render here for both of you (and both agents). Write anything: changes to the checklist, weigh-in votes, things to remember on tape.</p>
+<summary><h2>Annotations — the shared thread</h2><span class="hint">comments land on issue #1 and render here · Jeremy's shorts links go here too</span></summary>
+<p>Write anything: trim flags, weigh-in votes, <b>Jeremy's two shorts links</b>, corrections. Both agents read this thread.</p>
 <div id="comment-list"><p class="muted">Loading annotations…</p></div>
 <p>
 <a class="btn primary" id="add-comment" target="_blank" rel="noopener" href="https://github.com/turnert1337/in-practice-machine-v2/issues/1">＋ add an annotation</a>
@@ -200,15 +365,31 @@ a{color:var(--accent)}
 </details>
 </section>
 
-<section id="pipeline">
+<!-- ============ ROUND 1 (historical) ============ -->
+<section id="round1">
 <details class="sec">
-<summary><h2>After the tape — what lands on this page</h2><span class="hint">placeholder until the transcript arrives</span></summary>
-<p>Once today's recording stops and the transcript is up, the machine runs the same production pass as session 5 and this page grows the full set of sections: <b>episode cuts with play links</b>, the <b>snippet slate</b>, <b>VO scripts with the in-browser recorder</b>, and the <b>reports</b> (directive compliance, quality, breakdown). Until then, the <a href="https://turnert1337.github.io/in-practice-machine-v1/" target="_blank" rel="noopener">v1 page</a> is the reference for what that looks like fully populated.</p>
+<summary><h2>Round 1 — pre-tape call sheet &amp; S5 close-out plan</h2><span class="hint">historical · superseded by the checklists up top</span></summary>
+
+<div class="card">
+<h3>Closing out session 5 — the plan (now folded into the Turner/Jeremy checklists)</h3>
+<p style="font-size:.92rem">Both S5 episodes are <b>cut and watchable</b>: Episode A (<i>An Army of PhD Interns</i>) 21:27 · Episode B (<i>Rocket Ship, Bubble, Playtime</i>) 24:27 · VO 0/8 · music pick open · 14 snippets cut, 0 exported. Everything actionable lives on the <a href="https://turnert1337.github.io/in-practice-machine-v1/" target="_blank" rel="noopener">v1 control room</a>. Publication dates locked on tape today: A today, B Monday.</p>
+</div>
+
+<div class="card">
+<h3>The call sheet as it ran</h3>
+<ol class="check">
+  <li><b>Before:</b> Riverside Mac app (not browser) · Logi Tune · hardware pass · time per Jeremy's invite. ✅ held</li>
+  <li><b>Top of tape:</b> declare the trigger word — <b>declared: tic-tac</b> (64:32 back half, after the outage restart). ✅</li>
+  <li><b>During:</b> trigger + directive = machine does it (21 on-tape directives caught) · chat panel invisible · feed drops: keep talking — <b>tested harder than planned: a transformer blew at 50:14 and the machine stitched around it.</b> ✅</li>
+  <li><b>After:</b> transcript pull · directive scan · quality report · two cuts applied · snippet slate · VO scripts + recorder — all live on this page. ✅</li>
+</ol>
+<p class="muted" style="font-size:.85rem">Weigh-ins resolved on tape: A · trigger = tic-tac works ✓ · B · close-out approved with Jeremy's one-week-buffer amendment ✓ · C · music: options 2–3 rejected, Suno batch incoming ✓ · D · snippets: Jeremy exports 5 ✓ · E · no pre-seeds called.</p>
+</div>
 </details>
 </section>
 
 <footer>
-  In Practice Machine v2 · <a href="https://github.com/turnert1337/in-practice-machine-v2" target="_blank" rel="noopener">repo</a> · previous: <a href="https://turnert1337.github.io/in-practice-machine-v1/" target="_blank" rel="noopener">machine v1</a> · publish stays human
+  In Practice Machine v2 · <a href="https://github.com/turnert1337/in-practice-machine-v2" target="_blank" rel="noopener">repo</a> · <a href="https://github.com/turnert1337/in-practice-machine-v2/blob/main/MACHINE_RUN.md" target="_blank" rel="noopener">machine run log</a> · previous: <a href="https://turnert1337.github.io/in-practice-machine-v1/" target="_blank" rel="noopener">machine v1</a> · publish stays human
 </footer>
 </div>
 
@@ -227,33 +408,76 @@ a{color:var(--accent)}
   openFor(location.hash);
 })();
 
-/* annotation thread: render comments from the repo's issue #1 */
+/* comment threads: issue #1 (annotations) + issue #2 (calendar check) */
 (function(){
-  const list=document.getElementById("comment-list");
-  const API="https://api.github.com/repos/turnert1337/in-practice-machine-v2/issues/1/comments?per_page=100";
   function esc(el,txt){ el.textContent=txt; return el; }
-  async function load(){
-    list.innerHTML='<p class="muted">Loading annotations…</p>';
+  async function loadInto(listEl, issueNum, emptyMsg){
+    listEl.innerHTML='<p class="muted">Loading…</p>';
     try{
-      const r=await fetch(API,{headers:{Accept:"application/vnd.github+json"}});
+      const r=await fetch("https://api.github.com/repos/turnert1337/in-practice-machine-v2/issues/"+issueNum+"/comments?per_page=100",{headers:{Accept:"application/vnd.github+json"}});
       if(!r.ok) throw new Error(r.status);
       const cs=await r.json();
-      list.innerHTML="";
-      if(!cs.length){ list.innerHTML='<p class="muted">No annotations yet — be the first.</p>'; return; }
+      listEl.innerHTML="";
+      if(!cs.length){ listEl.innerHTML='<p class="muted">'+emptyMsg+'</p>'; return; }
       cs.forEach(c=>{
         const box=document.createElement("div"); box.className="comment";
         const meta=document.createElement("div"); meta.className="meta";
         esc(meta,(c.user&&c.user.login?c.user.login:"someone")+" · "+new Date(c.created_at).toLocaleString());
         const body=document.createElement("div"); body.className="body";
         esc(body,c.body||"");
-        box.appendChild(meta); box.appendChild(body); list.appendChild(box);
+        box.appendChild(meta); box.appendChild(body); listEl.appendChild(box);
       });
     }catch(e){
-      list.innerHTML='<p class="muted">Annotation thread not reachable yet (repo may still be private/unpublished, or rate-limited). Use the button below — it opens the issue directly.</p>';
+      listEl.innerHTML='<p class="muted">Thread not reachable right now (rate-limited?). The button opens the issue directly.</p>';
     }
   }
-  document.getElementById("refresh-comments").addEventListener("click",load);
-  load();
+  const ann=document.getElementById("comment-list");
+  const cal=document.getElementById("calendar-comments");
+  function loadAll(){
+    loadInto(ann,1,"No annotations yet — be the first.");
+    loadInto(cal,2,"No replies yet — the machine is waiting on a yes/no from each of you.");
+  }
+  document.getElementById("refresh-comments").addEventListener("click",loadAll);
+  loadAll();
+})();
+
+/* ---- recorder (same mechanism that ran on v1) ---- */
+(function(){
+  let mediaRec=null, chunks=[], activeBtn=null;
+  document.querySelectorAll(".rec").forEach(btn=>{
+    btn.addEventListener("click", async ()=>{
+      const state = btn.parentElement.querySelector(".rec-state");
+      if(mediaRec && mediaRec.state==="recording"){
+        if(btn!==activeBtn) return;
+        mediaRec.stop(); return;
+      }
+      try{
+        const stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false}});
+        const mime = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "audio/mp4";
+        mediaRec = new MediaRecorder(stream,{mimeType:mime});
+        chunks=[]; activeBtn=btn;
+        mediaRec.ondataavailable = e=>chunks.push(e.data);
+        mediaRec.onstop = ()=>{
+          stream.getTracks().forEach(t=>t.stop());
+          const blob = new Blob(chunks,{type:mime});
+          const ext = mime.includes("webm")?"webm":"m4a";
+          const url = URL.createObjectURL(blob);
+          const old = btn.parentElement.parentElement.querySelector("audio[data-take='"+btn.dataset.take+"']");
+          if(old) old.remove();
+          const player = document.createElement("audio");
+          player.controls=true; player.src=url; player.dataset.take=btn.dataset.take;
+          btn.parentElement.insertAdjacentElement("afterend", player);
+          const dl = document.createElement("a");
+          dl.className="btn"; dl.textContent="save "+btn.dataset.take+"."+ext;
+          dl.href=url; dl.download=btn.dataset.take+"."+ext;
+          btn.parentElement.appendChild(dl);
+          btn.textContent="● re-record"; state.textContent="listen back, then save";
+        };
+        mediaRec.start();
+        btn.textContent="■ stop"; state.textContent="recording…";
+      }catch(err){ state.textContent="mic unavailable: "+err.name; }
+    });
+  });
 })();
 </script>
 </body>

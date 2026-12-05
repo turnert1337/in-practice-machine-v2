@@ -1,0 +1,29 @@
+# Publication calendar — In Practice with Jeremy & Turner
+
+> **This file is the machine-maintained record.** Agreed on tape 2026-12-05 (back half 69:32–73:40: Jeremy's one-week-buffer amendment adopted). Pattern: sessions record every other Saturday; that session's Episode A goes live the Monday nine days later, Episode B the Monday after that. Each episode row accrues publication details and verification notes — this record is the future trigger for automated publishing (v3+), so its accuracy is checked by both hosts every round. Sign-off thread: [issue #2](https://github.com/turnert1337/in-practice-machine-v2/issues/2).
+
+## Episodes
+
+| Code | Session recorded | Publish date | Status | Published link | Verified |
+|---|---|---|---|---|---|
+| 5EA | S05 · Sat 2026-11-21 | **Sat 2026-12-05 (today)** | 🔴 awaiting Turner: listen → trims → VO → publish | — | — |
+| 5EB | S05 · Sat 2026-11-21 | **Mon 2026-12-07** | 🔴 staged after 5EA | — | — |
+| 6EA | S06 · Sat 2026-12-05 | **Mon 2026-12-14** | 🟡 cut v1 ready for review (17:56) | — | — |
+| 6EB | S06 · Sat 2026-12-05 | **Mon 2026-12-21** | 🟡 cut v1 ready for review (22:55) | — | — |
+| 7EA | S07 · Sat 2026-12-19 (planned) | Mon 2026-12-28 | ⚪ planned / not recorded | — | — |
+| 7EB | S07 · Sat 2026-12-19 (planned) | Mon 2027-01-04 | ⚪ planned / not recorded | — | — |
+| 8EA | S08 · Sat 2027-01-02 (planned) | Mon 2027-01-11 | ⚪ planned / not recorded | — | — |
+| 8EB | S08 · Sat 2027-01-02 (planned) | Mon 2027-01-18 | ⚪ planned / not recorded | — | — |
+| 9EA | S09 · Sat 2027-01-16 (planned) | Mon 2027-01-25 | ⚪ planned / not recorded | — | — |
+| 9EB | S09 · Sat 2027-01-16 (planned) | Mon 2027-02-01 | ⚪ planned / not recorded | — | — |
+
+Status key: 🔴 blocked on a human · 🟡 machine done, review pending · 🟢 prepped & scheduled · ✅ published+verified · ⚪ planned.
+
+## Verification protocol (per episode, filled as it happens)
+When an episode publishes, this file gets: the Substack post URL, the publish timestamp, feed propagation check (RSS shows it), Spotify check, and who clicked publish. That ledger is what earns the automation trigger.
+
+## Date cross-checks (the confusion we're papering over)
+- On tape Jeremy said "Monday the seventh" for 5EB — **Dec 7, 2026 is indeed a Monday** ✓.
+- "Session six B comes out the Monday after we record next" — next recording Sat Dec 19, following Monday is **Dec 21** ✓.
+- S05 recorded **Nov 21** (v1 repo: "Session recorded 2026-11-21"), not Nov 22.
+- Today Dec 5 is a Saturday ✓ (Turner said "Sat Saturday, September or December fifth" — December).
