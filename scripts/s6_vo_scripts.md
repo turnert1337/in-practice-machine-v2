@@ -41,3 +41,23 @@ Same drill as session 5: one take per block, read twice (your own directive — 
 
 ---
 *Pronunciation note for any machine-rendered fallback: the brand is written "readlossy" but spoken "reed-lossy." Turner reading live can ignore this.*
+
+
+---
+
+## Bridge scripts v2 — formal chapter transitions (SUPERSEDE the bridges above, 2026-12-05)
+
+Turner's direction after recording against v1: bridges work like the previous narrator's —
+a music sting signals end-of-chapter, one beat, then a formal "that sums up X; next, Y"
+bridge. Intros/outros above are unchanged. Canonical copy (with per-take position strips)
+lives on the VO report: `docs/tasks/t4_vo_takes.html`. Assembly order at every chapter
+boundary: chapter ends → sting (~2–3 s from the chosen theme) → bridge VO → next chapter.
+
+- **S6 A-2 v2:** That sums up chapter one — the first intern. Chapter two: the tables turn, and the agent starts coaching back.
+- **S6 A-3 v2:** That closes the confession booth — a coach, not a twin. Chapter three: Jeremy doesn't stop at one coach. He builds the whole advisory board.
+- **S6 A-4 v2:** And that's the board. Last chapter: the dial underneath all of it — resolution.
+- **S6 B-2 v2:** That sums up the phone line — push, not pull. Chapter three: context, and the discipline that makes an always-on agent possible.
+- **S6 B-3 v2:** That closes context — the bathtub curve and everything in it. One chapter left: the thing needs a name.
+
+S5 bridge v2 texts (v1 repo's scripts are superseded the same way) are on the VO report page.
+Formal chapter lists per episode (for ID3 + show notes): see the VO report §chapters.

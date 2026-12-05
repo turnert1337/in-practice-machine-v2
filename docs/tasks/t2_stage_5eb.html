@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stage 5EB — step-through</title>
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#ffffff; --fg:#23211c; --muted:#6f6a5e; --line:#e3dfd4;
+  --accent:#2d6b8a; --accent-soft:#dcebf2; --green:#3d7a4e; --amber:#b58020; --idle:#9a958a;
+  --mono:"SF Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141619; --panel:#1d2126; --fg:#e8eaed; --muted:#949ba3; --line:#30363c;
+  --accent:#5aa3c7; --accent-soft:#1f3340; --green:#6fb983; --amber:#d9a84e; --idle:#6b7178;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#141619; --panel:#1d2126; --fg:#e8eaed; --muted:#949ba3; --line:#30363c;
+  --accent:#5aa3c7; --accent-soft:#1f3340; --green:#6fb983; --amber:#d9a84e; --idle:#6b7178;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Charter,Georgia,serif;padding:0 16px 120px}
+.wrap{max-width:720px;margin:0 auto}
+header{padding:26px 0 8px}
+h1{font-size:1.45rem;margin:0}
+h2{font-size:1.05rem;margin:30px 0 4px;border-bottom:2px solid var(--accent);display:inline-block;padding-bottom:2px}
+.sub{color:var(--muted);margin:4px 0 0;font-size:.92rem}
+a{color:var(--accent)}
+.mono{font-family:var(--mono);font-size:.82rem}
+.muted{color:var(--muted)}
+.btn{display:inline-block;font-family:var(--mono);font-size:.78rem;border:1px solid var(--accent);color:var(--accent);background:none;border-radius:6px;padding:6px 12px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--accent-soft)}
+.btn.primary{background:var(--accent);color:#fff}
+.pill{font-family:var(--mono);font-size:.7rem;border-radius:99px;padding:2px 9px;white-space:nowrap;color:#fff}
+.pill.amber{background:var(--amber)} .pill.green{background:var(--green)} .pill.blue{background:var(--accent)} .pill.idle{background:var(--idle)}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.step .head{display:flex;gap:10px;align-items:flex-start}
+.step .head input[type=checkbox]{margin-top:5px;width:17px;height:17px;accent-color:var(--accent);flex:none}
+.step .head b{font-size:1rem}
+.step .num{font-family:var(--mono);font-size:.7rem;color:var(--muted);flex:none;margin-top:6px}
+.step .body{margin:8px 0 0 27px;font-size:.93rem}
+.step.done-step{opacity:.72}
+.step.done-step .head b{text-decoration:line-through}
+textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font:inherit;font-size:.9rem;padding:8px 10px}
+#tray{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--panel);border-top:2px solid var(--accent);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:none}
+#tray.on{display:block}
+#tray .in{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#tray .cnt{font-family:var(--mono);font-size:.78rem}
+.note{border-left:3px solid var(--accent);padding:3px 10px;margin:8px 0;font-size:.88rem;background:var(--panel);border-radius:0 6px 6px 0}
+.note .m{font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Stage 5EB — ready to fire <span class="pill amber" id="progress-pill">0/8 steps</span></h1>
+  <p class="sub">Session 5 · Episode B — <i>Rocket Ship, Bubble, Playtime</i> · 24:27 cut · <b>fires Mon Dec 7, 9:00 AM</b> via Substack's scheduler.
+  Two phases: <b>stage it now</b>, then <b>check it Monday</b> — the Monday phase stays ⏳ waiting until the clock flips it to 🔔 ready. A calendar reminder with the check links is set for Mon 9:15 AM.
+  <a href="../index.html">← back to the round 2 report</a></p>
+</header>
+
+<h2>Phase 1 — stage it <span class="pill blue">do now</span></h2>
+
+<div class="step" data-item="t2s1">
+  <div class="head"><input type="checkbox" data-item="t2s1"><span class="num">1</span><b>Listen to the cut</b></div>
+  <div class="body">
+    <p>Episode B plays from the <a href="https://turnert1337.github.io/in-practice-machine-v1/" target="_blank" rel="noopener">v1 control room</a> (the S5 episode players live there). 24:27 at 1.5× ≈ 16 minutes. Note anything that should go.</p>
+  </div>
+</div>
+
+<div class="step" data-item="t2s2">
+  <div class="head"><input type="checkbox" data-item="t2s2"><span class="num">2</span><b>Post your trim flags</b></div>
+  <div class="body">
+    <p><a class="btn primary" target="_blank" rel="noopener" data-note data-title="[note] Turner · 5EB trim flags" data-body="**Who:** Turner\n**Where:** 5EB trim flags (tasks/t2)\n**Note:**\n(timestamps + what to cut — or 'no trims, ship as cut')">post trim flags → GitHub</a> — <i>"no trims"</i> counts.</p>
+  </div>
+</div>
+
+<div class="step" data-item="t2s3">
+  <div class="head"><input type="checkbox" data-item="t2s3"><span class="num">3</span><b>Record the 4 B-takes</b></div>
+  <div class="body">
+    <p><a class="btn primary" href="t4_vo_takes.html" target="_blank" rel="noopener">open the VO takes report</a> — S5&nbsp;B-1 through B-4, each read twice. Same drop: <span class="mono">scripts/recordings/</span> or tell the agent.</p>
+  </div>
+</div>
+
+<div class="step" data-item="t2s4">
+  <div class="head"><input type="checkbox" data-item="t2s4"><span class="num">4</span><b>Tell the machine: “assemble 5EB”</b></div>
+  <div class="body">
+    <p>Trims applied word-level → VO + music spliced (whatever music call 5EA settled) → seams verified → MP3 exported → publish packet staged for your review.</p>
+  </div>
+</div>
+
+<div class="step" data-item="t2s5">
+  <div class="head"><input type="checkbox" data-item="t2s5"><span class="num">5</span><b>Schedule on Substack — not Publish</b></div>
+  <div class="body">
+    <p>From the packet: new post → drag the MP3 → cover → check metadata → <b>Schedule</b> for <b>Monday Dec 7, 9:00 AM</b>. Substack fires it on the timestamp; nothing else watches a timer. Ticking this step = <b>staged, ready to fire</b> — when it merges, the machine flips this task to ⏳ waiting on the main page.</p>
+  </div>
+</div>
+
+<h2>Phase 2 — check it fired <span class="pill amber" id="phase2-pill">⏳ waiting</span></h2>
+<p class="muted" style="font-size:.88rem" id="phase2-note">Unlocks automatically Mon Dec 7, 9:15 AM — this tag flips to 🔔 ready to check on its own. Your calendar reminder lands at the same moment with these links.</p>
+
+<div class="step" data-item="t2s6">
+  <div class="head"><input type="checkbox" data-item="t2s6"><span class="num">6</span><b>The post is live and plays</b></div>
+  <div class="body">
+    <p>Open <a href="https://readlossy.substack.com" target="_blank" rel="noopener">readlossy.substack.com</a> — 5EB is the top post, the player plays, the audio is the right episode (not 5EA again).</p>
+  </div>
+</div>
+
+<div class="step" data-item="t2s7">
+  <div class="head"><input type="checkbox" data-item="t2s7"><span class="num">7</span><b>The feed picked it up</b></div>
+  <div class="body">
+    <p><a href="https://readlossy.substack.com/feed" target="_blank" rel="noopener">readlossy.substack.com/feed</a> lists 5EB with an audio enclosure. Spotify follows the feed — check it there too; a few hours' lag is normal, no-show next morning is not.</p>
+  </div>
+</div>
+
+<div class="step" data-item="t2s8">
+  <div class="head"><input type="checkbox" data-item="t2s8"><span class="num">8</span><b>Report back — closes the task</b></div>
+  <div class="body">
+    <p>All good: tick + <b>Save</b>. Anything off: <a class="btn" target="_blank" rel="noopener" data-note data-title="[note] Turner · 5EB publish check — problem" data-body="**Who:** Turner\n**Where:** 5EB publish verification (tasks/t2)\n**Note:**\n(what's wrong — machine takes it from here)">report a problem →</a>. The machine logs the verification in <span class="mono">publication_calendar.md</span> and 5EB is closed out.</p>
+  </div>
+</div>
+
+<p style="margin-top:18px"><b>Note to the machine</b> (goes with your next Save):</p>
+<textarea id="page-note" placeholder="anything the steps didn't cover…"></textarea>
+
+<div id="merged-notes"></div>
+
+<footer>Part of <a href="../index.html">In Practice Machine v2 · round 2</a> · progress syncs via the <a href="https://github.com/turnert1337/in-practice-machine-v2/blob/main/machinery/report_interaction_protocol.md" target="_blank" rel="noopener">report interaction protocol</a> · publish stays human</footer>
+</div>
+
+<div id="tray"><div class="in">
+  <span class="cnt" id="tray-cnt"></span>
+  <a class="btn primary" id="tray-save" target="_blank" rel="noopener">save → opens GitHub, hit “Submit”</a>
+  <button class="btn" id="tray-discard">discard</button>
+  <span class="muted" style="font-size:.78rem">the machine merges it to main — then it shows ✓ for both of you</span>
+</div></div>
+
+<script>
+(function(){
+  const REPO="turnert1337/in-practice-machine-v2", TASK="t2", TOTAL=8;
+  const UNLOCK=Date.parse("2026-12-07T14:15:00Z"); /* Mon Dec 7, 9:15 AM ET */
+  let baseline={done:{},notes:{}};
+  const $=s=>document.querySelector(s);
+
+  function phase2(){
+    const ready=Date.now()>=UNLOCK, pill=$("#phase2-pill");
+    pill.textContent=ready?"🔔 ready to check":"⏳ waiting";
+    pill.className="pill "+(ready?"green":"amber");
+    if(ready) $("#phase2-note").textContent="5EB fired at 9:00 — run the three checks below and report back.";
+  }
+  phase2(); setInterval(phase2,60000);
+
+  document.querySelectorAll("a[data-note]").forEach(a=>{
+    a.href="https://github.com/"+REPO+"/issues/new?title="+encodeURIComponent(a.dataset.title)+
+      "&body="+encodeURIComponent(a.dataset.body.replace(/\\n/g,"\n"));
+  });
+
+  function styleStep(cb){ cb.closest(".step").classList.toggle("done-step",cb.checked); }
+  function progress(){
+    const cbs=[...document.querySelectorAll("input[data-item]")];
+    const d=cbs.filter(c=>c.checked).length;
+    const pill=$("#progress-pill"); pill.textContent=d+"/"+TOTAL+" steps";
+    pill.className="pill "+(d===TOTAL?"green":(d?"blue":"amber"));
+  }
+  function pending(){
+    const toggles=[];
+    document.querySelectorAll("input[data-item]").forEach(cb=>{
+      if(cb.checked!==!!baseline.done[cb.dataset.item])
+        toggles.push({id:cb.dataset.item,checked:cb.checked,label:cb.closest(".step").querySelector("b").textContent});
+    });
+    const note=$("#page-note").value.trim();
+    return {toggles,note,n:toggles.length+(note?1:0)};
+  }
+  function refreshTray(){
+    const p=pending(), tray=$("#tray");
+    tray.classList.toggle("on",p.n>0);
+    if(!p.n) return;
+    $("#tray-cnt").textContent=p.n+" staged change"+(p.n>1?"s":"");
+    let who="Turner";
+    try{ who=localStorage.getItem("ipm_who")||"Turner"; }catch(e){}
+    let body="<!-- ipm:v1 kind=sync round=2 -->\n**Who:** "+who+"\n\n";
+    if(p.toggles.length) body+="**Checklist:**\n"+p.toggles.map(t=>"- ["+(t.checked?"x":" ")+"] `"+t.id+"` "+t.label).join("\n")+"\n\n";
+    if(p.note) body+="**Item notes:**\n- `"+TASK+"`: "+p.note+"\n";
+    $("#tray-save").href="https://github.com/"+REPO+"/issues/new?title="+
+      encodeURIComponent("[sync] round 2 checklist — "+who+" ("+p.n+") · "+TASK+" steps")+
+      "&body="+encodeURIComponent(body);
+  }
+  document.querySelectorAll("input[data-item]").forEach(cb=>cb.addEventListener("change",()=>{styleStep(cb);progress();refreshTray();}));
+  $("#page-note").addEventListener("input",refreshTray);
+  $("#tray-discard").addEventListener("click",()=>{
+    document.querySelectorAll("input[data-item]").forEach(cb=>{cb.checked=!!baseline.done[cb.dataset.item];styleStep(cb);});
+    $("#page-note").value=""; progress(); refreshTray();
+  });
+
+  (async function(){
+    try{
+      const r=await fetch("../state/round2_state.json?v="+Date.now());
+      if(r.ok){ const st=await r.json(); baseline={done:st.done||{},notes:st.notes||{}}; }
+    }catch(e){}
+    document.querySelectorAll("input[data-item]").forEach(cb=>{cb.checked=!!baseline.done[cb.dataset.item];styleStep(cb);});
+    const box=$("#merged-notes");
+    (baseline.notes[TASK]||[]).forEach(n=>{
+      const d=document.createElement("div"); d.className="note";
+      const m=document.createElement("div"); m.className="m"; m.textContent=(n.who||"?")+" · "+(n.when||"");
+      const b=document.createElement("div"); b.textContent=n.text||"";
+      d.appendChild(m); d.appendChild(b); box.appendChild(d);
+    });
+    progress(); refreshTray();
+  })();
+})();
+</script>
+</body>
+</html>

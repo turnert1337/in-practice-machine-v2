@@ -75,7 +75,7 @@ ul.check li{margin:7px 0}
 .prog .lbl{font-family:var(--mono);font-size:.75rem;width:4.2em;flex:none}
 .prog .bar{flex:1;height:10px;border:1px solid var(--line);border-radius:99px;background:var(--panel);overflow:hidden}
 .prog .fill{height:100%;background:var(--accent)}
-.prog .pct{font-family:var(--mono);font-size:.72rem;color:var(--muted);width:11em;flex:none}
+.prog .pct{font-family:var(--mono);font-size:.72rem;color:var(--muted);width:14em;flex:none}
 .rec-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
 .rec-row .name{font-family:var(--mono);font-size:.8rem;min-width:9em}
 .rec-state{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
@@ -83,6 +83,61 @@ blockquote.vo{border-left:3px solid var(--accent);margin:6px 0 2px;padding:4px 1
 .epcard h3{margin-top:4px}
 .flagbox{border-left:3px solid var(--amber);padding:6px 12px;margin:8px 0;font-size:.88rem;background:var(--panel);border-radius:0 8px 8px 0}
 .yn{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+/* ---- round stepper ---- */
+.stepper{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:16px 0 2px}
+.rstep{border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:var(--panel)}
+.rstep .k{font-family:var(--mono);font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;display:block;margin-bottom:3px}
+.rstep b{font-size:.92rem}
+.rstep p{margin:4px 0 8px;font-size:.82rem;color:var(--muted)}
+.rstep.here{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.rstep.locked{opacity:.75}
+/* ---- side-by-side checklists ---- */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+@media(max-width:780px){.cols2{grid-template-columns:1fr}}
+ul.ck{list-style:none;padding:0;margin:8px 0}
+ul.ck li{border-top:1px solid var(--line);padding:8px 0}
+ul.ck li:first-child{border-top:0}
+.ck-row{display:flex;gap:9px;align-items:flex-start}
+.ck-row input[type=checkbox]{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.ck-row .lbl{flex:1;font-size:.9rem;min-width:0}
+.ck-row .lbl.done-lbl{text-decoration:line-through;color:var(--muted)}
+.exp{font-family:var(--mono);font-size:.68rem;border:1px solid var(--line);background:none;color:var(--muted);border-radius:99px;padding:2px 8px;cursor:pointer;flex:none}
+.exp:hover{border-color:var(--accent);color:var(--accent)}
+.ck-more{margin:8px 0 2px 25px}
+.ck-more textarea{width:100%;min-height:52px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:.88rem;padding:7px 9px}
+.ck-note{border-left:3px solid var(--accent);padding:3px 10px;margin:6px 0;font-size:.86rem;background:var(--bg);border-radius:0 6px 6px 0}
+.ck-note .m{font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+.nbadge{font-family:var(--mono);font-size:.66rem;color:var(--accent)}
+.subrep{font-family:var(--mono);font-size:.72rem}
+.waitpill{font-family:var(--mono);font-size:.66rem;border-radius:99px;padding:1px 8px;color:#fff;white-space:nowrap}
+/* ---- pending-changes tray ---- */
+#tray{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--panel);border-top:2px solid var(--accent);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:none}
+#tray.on{display:block}
+#tray .in{max-width:880px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#tray .cnt{font-family:var(--mono);font-size:.78rem}
+/* ---- comments rail ---- */
+#rail{position:fixed;top:0;right:0;bottom:0;width:334px;background:var(--panel);border-left:1px solid var(--line);padding:14px 14px calc(20px + env(safe-area-inset-bottom,0px));overflow-y:auto;z-index:55;display:none}
+#rail h2{margin:4px 0 10px;font-size:1rem;border-bottom:2px solid var(--accent);display:inline-block;padding-bottom:2px}
+#rail .railhint{font-size:.78rem;color:var(--muted);margin:0 0 10px}
+#rail.open{display:block;box-shadow:-6px 0 24px rgba(0,0,0,.18)}
+#rail-fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:54;font-family:var(--mono);font-size:.8rem;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:99px;padding:9px 14px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+@media(min-width:1290px){
+  body{padding-right:352px}
+  #rail{display:block}
+  #rail-close,#rail-fab{display:none}
+  #tray{right:352px}
+}
+.note-card{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0;background:var(--bg)}
+.note-card .m{font-family:var(--mono);font-size:.68rem;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:3px}
+.note-card .b{font-size:.86rem;white-space:pre-wrap;overflow-wrap:break-word}
+.qblock{border-left:3px solid var(--line);padding:1px 8px;margin:4px 0;color:var(--muted);font-size:.82rem;font-style:italic}
+.pend{background:var(--amber);color:#fff}
+.merged{background:var(--green);color:#fff}
+.whochip{font-family:var(--mono);font-size:.74rem;border:1px solid var(--line);border-radius:99px;background:none;color:var(--fg);padding:4px 11px;cursor:pointer}
+.whochip.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
+#composer{border:1px solid var(--accent);border-radius:10px;padding:10px;margin:10px 0;background:var(--bg)}
+#composer textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font:inherit;font-size:.88rem;padding:7px 9px;margin:6px 0}
+#selbtn{position:fixed;z-index:70;font-family:var(--mono);font-size:.75rem;border:none;background:var(--accent);color:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);display:none}
 footer{margin-top:60px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:.85rem}
 a{color:var(--accent)}
 svg text{font-family:var(--mono)}
@@ -95,9 +150,26 @@ svg text{font-family:var(--mono)}
   <p class="sub">Sessions 5 + 6 · Jeremy &amp; Turner · recorded 2026-12-05, machine run complete — <a href="https://turnert1337.github.io/in-practice-machine-v1/" target="_blank" rel="noopener">v1 control room (session 5)</a></p>
 </header>
 
+<div class="stepper">
+  <div class="rstep">
+    <span class="k">step 1 · done</span><b>Round 1 — call sheet &amp; close-out plan</b>
+    <p>What this session promised before tape rolled. Catching up? Start here.</p>
+    <a class="btn primary" href="#round1">open the round 1 report ↓</a>
+  </div>
+  <div class="rstep here">
+    <span class="k">step 2 · you are here</span><b>Round 2 — processing report</b>
+    <p>Session 6 is cut. Work top to bottom: tick the checklists, select any text to comment.</p>
+    <a class="btn" href="#progress">jump to the checklists ↓</a>
+  </div>
+  <div class="rstep locked">
+    <span class="k">step 3 · locked</span><b>Round 3 — shorts pitch list</b>
+    <p>Unlocks the moment Jeremy's two example shorts links land in his checklist.</p>
+  </div>
+</div>
+
 <nav>
   <a href="#progress">Progress</a><a href="#round2">Round 2 report</a><a href="#calendar">Calendar check</a>
-  <a href="#recorder">VO recorder</a><a href="#annotations">Annotations</a><a href="#round1">Round 1 (call sheet)</a>
+  <a href="#recorder">VO recorder</a><a href="#" id="nav-rail">Comments</a><a href="#annotations">Thread</a><a href="#round1">Round 1 (call sheet)</a>
 </nav>
 
 <!-- ============ PROGRESS (top, per directive: rounds model + percents + two checklists) ============ -->
@@ -106,33 +178,58 @@ svg text{font-family:var(--mono)}
 <summary><h2>Progress — where every episode stands</h2><span class="hint">rounds of reports: round 1 = call sheet · round 2 = this report · round 3 = shorts pitches</span></summary>
 <p style="font-size:.92rem">This page works in <b>rounds of reports</b>. Round 1 (pre-tape call sheet) is below, collapsed. <b>Round 2 is live now</b>: the machine has cut both session-6 episodes, staged every deliverable, and lists exactly what it needs from each of you. Round 3 (shorts pitch list) unlocks when Jeremy links his example shorts. Stages per episode: recorded → cut → VO+music → prepped/scheduled → published+verified.</p>
 <div class="prog">
-  <div class="row"><span class="lbl">5EA</span><div class="bar"><div class="fill" style="width:40%"></div></div><span class="pct">40% · publish TODAY Dec 5</span></div>
-  <div class="row"><span class="lbl">5EB</span><div class="bar"><div class="fill" style="width:40%"></div></div><span class="pct">40% · Mon Dec 7</span></div>
-  <div class="row"><span class="lbl">6EA</span><div class="bar"><div class="fill" style="width:40%"></div></div><span class="pct">40% · Mon Dec 14</span></div>
-  <div class="row"><span class="lbl">6EB</span><div class="bar"><div class="fill" style="width:40%"></div></div><span class="pct">40% · Mon Dec 21</span></div>
+  <div class="row"><span class="lbl">5EA</span><div class="bar"><div class="fill" style="width:45%"></div></div><span class="pct">45% · VO rolling · TODAY</span></div>
+  <div class="row"><span class="lbl">5EB</span><div class="bar"><div class="fill" style="width:45%"></div></div><span class="pct">45% · VO rolling · Mon Dec 7</span></div>
+  <div class="row"><span class="lbl">6EA</span><div class="bar"><div class="fill" style="width:45%"></div></div><span class="pct">45% · cut + VO rolling · Dec 14</span></div>
+  <div class="row"><span class="lbl">6EB</span><div class="bar"><div class="fill" style="width:45%"></div></div><span class="pct">45% · cut + VO rolling · Dec 21</span></div>
   <div class="row"><span class="lbl">S07</span><div class="bar"><div class="fill" style="width:5%"></div></div><span class="pct">planned · records Dec 19</span></div>
 </div>
+<p class="muted" style="font-size:.82rem">VO "rolling": Turner has started recording takes — bridge scripts just moved to the formal chapter-transition style (<a href="tasks/t4_vo_takes.html">VO report</a>), so bridges recorded against the old scripts get re-read.</p>
+<p class="muted" style="font-size:.85rem">These checklists are <b>live and shared</b>: tick a box or leave a note, then hit the <b>Save</b> bar that appears — it opens a prefilled GitHub issue, you hit Submit, and the machine merges it to <span class="mono">main</span> so the other of you sees it. <span class="pill done" style="font-size:.62rem">✓</span> states come from the repo. Tasks with <span class="subrep">↳ step-through</span> expand into their own walkthrough page.</p>
+
+<div class="cols2" id="checklists">
 <div class="card">
-<h3>Things for Turner</h3>
-<ol class="check">
-  <li><b>Today:</b> listen to <a href="https://riverside.com/editor/fdeb3d50-6a2e-44c8-8e91-a4f9f5efdb2e/6b032e2af1809da34f455045/preview" target="_blank" rel="noopener">S5 Episode A</a> at 1.5× → flag trims → record the 4 A-takes (<a href="#recorder">recorder below</a>) → music call → <b>publish 5EA</b> (machine stages the packet on your flags).</li>
-  <li>Stage 5EB for Monday Dec 7 (same loop, B-takes).</li>
-  <li>Listen to the two <b>session-6 cuts</b> (round-2 section below) and flag trims; sign off the episode titles — the narrator reads them.</li>
-  <li>Record the 9 session-6 VO takes (each twice — your directive).</li>
-  <li><a href="#rss">RSS + Apple Podcasts section</a> — addressed to you.</li>
-  <li>Calendar accuracy check: <a href="#calendar">yes/no below</a>.</li>
-  <li>Review the three <a href="#substack">Substack outlines + prior-art links</a>.</li>
+<h3>Things for Turner <span class="nbadge" id="cnt-turner"></span></h3>
+<ul class="ck">
+  <li data-item="t1"><div class="ck-row"><input type="checkbox" data-item="t1"><span class="lbl"><b>Today — ship 5EA:</b> listen to <a href="https://riverside.com/editor/fdeb3d50-6a2e-44c8-8e91-a4f9f5efdb2e/6b032e2af1809da34f455045/preview" target="_blank" rel="noopener">S5 Episode A</a>, flag trims, record the 4 A-takes, music call, publish. <a class="subrep" href="tasks/t1_ship_5ea.html">↳ step-through <span data-steps-of="t1" data-steps-total="7"></span></a></span><button class="exp" data-item="t1">▸ notes</button></div><div class="ck-more" hidden><div class="ck-notes"></div><textarea data-item="t1" placeholder="leave a note on this item — staged until you hit Save"></textarea></div></li>
+  <li data-item="t2"><div class="ck-row"><input type="checkbox" data-item="t2"><span class="lbl"><b>Stage 5EB</b> ready-to-fire for Monday Dec 7, then verify it fired. <a class="subrep" href="tasks/t2_stage_5eb.html">↳ step-through <span data-steps-of="t2" data-steps-total="8"></span></a></span><button class="exp" data-item="t2">▸ notes</button></div><div class="ck-more" hidden><div class="ck-notes"></div><textarea data-item="t2" placeholder="leave a note on this item — staged until you hit Save"></textarea></div></li>
+  <li data-item="t3"><div class="ck-row"><input type="checkbox" data-item="t3"><span class="lbl">Listen to the two <b>session-6 cuts</b> (<a href="#round2">below</a>), flag trims, sign off the episode titles — the narrator reads them.</span><button class="exp" data-item="t3">▸ notes</button></div><div class="ck-more" hidden><div class="ck-notes"></div><textarea data-item="t3" placeholder="leave a note on this item — staged until you hit Save"></textarea></div></li>
+  <li data-item="t4"><div class="ck-row"><input type="checkbox" data-item="t4"><span class="lbl">Record the <b>VO takes</b> — now a dedicated report with the new formal bridge scripts, chapter plan, and validation gates. <a class="subrep" href="tasks/t4_vo_takes.html">↳ VO takes report</a></span><button class="exp" data-item="t4">▸ notes</button></div><div class="ck-more" hidden><div class="ck-notes"></div><textarea data-item="t4" placeholder="leave a note on this item — staged until you hit Save"></textarea></div></li>
+  <li data-item="t5"><div class="ck-row"><input type="checkbox" data-item="t5"><span class="lbl"><a href="#rss">RSS + Apple Podcasts setup</a> — the section is addressed to you.</span><button class="exp" data-item="t5">▸ notes</button></div><div class="ck-more" hidden><div class="ck-notes"></div><textarea data-item="t5" placeholder="leave a note on this item — staged until you hit Save"></textarea></div></li>
+  <li data-item="t6"><div class="ck-row"><input type="checkbox" data-item="t6"><span class="lbl">Calendar accuracy check: <a href="#calendar">yes/no below</a>.</span><button class="exp" data-item="t6">▸ notes</button></div><div class="ck-more" hidden><div class="ck-notes"></div><textarea data-item="t6" placeholder="leave a note on this item — staged until you hit Save"></textarea></div></li>
+  <li data-item="t7"><div class="ck-row"><input type="checkbox" data-item="t7"><span class="lbl">Review the three <a href="#substack">Substack outlines + prior-art links</a>.</span><button class="exp" data-item="t7">▸ notes</button></div><div class="ck-more" hidden><div class="ck-notes"></div><textarea data-item="t7" placeholder="leave a note on this item — staged until you hit Save"></textarea></div></li>
+</ul>
+</div>
+<div class="card">
+<h3>Things for Jeremy <span class="nbadge" id="cnt-jeremy"></span></h3>
+<ul class="ck">
+  <li data-item="j1"><div class="ck-row"><input type="checkbox" data-item="j1"><span class="lbl">Generate the new <b>Suno music batch</b> (voice removed), or bless Option 1 · Workbench as-is. Upload via the <a href="#music">music section</a>.</span><button class="exp" data-item="j1">▸ notes</button></div><div class="ck-more" hidden><div class="ck-notes"></div><textarea data-item="j1" placeholder="leave a note on this item — staged until you hit Save"></textarea></div></li>
+  <li data-item="j2"><div class="ck-row"><input type="checkbox" data-item="j2"><span class="lbl">Paste links to your <b>two YouTube shorts</b> (agent-maturity + compounding-leverage) — a note here or the <a href="#annotations">thread</a> both work. <b>This unlocks round 3.</b></span><button class="exp" data-item="j2">▸ notes</button></div><div class="ck-more" hidden><div class="ck-notes"></div><textarea data-item="j2" placeholder="paste the links here, hit Save — that's the round-3 trigger"></textarea></div></li>
+  <li data-item="j3"><div class="ck-row"><input type="checkbox" data-item="j3"><span class="lbl">Export the first <b>5 snippets from the S5 slate</b> (<a href="https://turnert1337.github.io/in-practice-machine-v1/#snippets" target="_blank" rel="noopener">v1 page</a>) to ride 5EA's release week.</span><button class="exp" data-item="j3">▸ notes</button></div><div class="ck-more" hidden><div class="ck-notes"></div><textarea data-item="j3" placeholder="leave a note on this item — staged until you hit Save"></textarea></div></li>
+  <li data-item="j4"><div class="ck-row"><input type="checkbox" data-item="j4"><span class="lbl">Calendar accuracy check: <a href="#calendar">yes/no below</a>.</span><button class="exp" data-item="j4">▸ notes</button></div><div class="ck-more" hidden><div class="ck-notes"></div><textarea data-item="j4" placeholder="leave a note on this item — staged until you hit Save"></textarea></div></li>
+  <li data-item="j5"><div class="ck-row"><input type="checkbox" data-item="j5"><span class="lbl">Confirm naming <b>"Thrive Consulting"</b> on tape is fine (kept in the 6EB cut at 60:09; say the word and the machine word-trims it).</span><button class="exp" data-item="j5">▸ notes</button></div><div class="ck-more" hidden><div class="ck-notes"></div><textarea data-item="j5" placeholder="leave a note on this item — staged until you hit Save"></textarea></div></li>
+</ul>
+</div>
+</div>
+
+<h3 style="margin-top:22px">Next three — highest leverage first</h3>
+<div class="cols2">
+<div class="card">
+<h3 style="margin-top:2px">Turner</h3>
+<ol class="check" style="font-size:.92rem">
+  <li><b>Ship 5EA today</b> — <a href="tasks/t1_ship_5ea.html">step-through is loaded</a>: listen, flags, 4 takes, music call, publish. It's the hard date; this cycle keys off it.</li>
+  <li><b>Listen to both session-6 cuts + sign off titles.</b> Your flags are the gate on assembling 6EA (Dec 14) and 6EB (Dec 21) — nothing renders until this lands.</li>
+  <li><b>Batch the remaining 13 VO takes</b> (S5 B + all of session 6) in one mic sitting — the recorder is loaded, each read twice.</li>
 </ol>
 </div>
 <div class="card">
-<h3>Things for Jeremy</h3>
-<ol class="check">
-  <li>Generate the new <b>Suno music batch</b> (voice removed), or bless Option 1 · Workbench as-is. Upload via the <a href="#music">music section</a>.</li>
-  <li>Paste links to your <b>two YouTube shorts</b> (agent-maturity + compounding-leverage) in the <a href="#annotations">annotation thread</a> — that unlocks the round-3 ranked shorts pitches.</li>
-  <li>Export the first <b>5 snippets from the S5 slate</b> (<a href="https://turnert1337.github.io/in-practice-machine-v1/#snippets" target="_blank" rel="noopener">v1 page</a>) to ride 5EA's release week.</li>
-  <li>Calendar accuracy check: <a href="#calendar">yes/no below</a>.</li>
-  <li>Confirm naming <b>"Thrive Consulting"</b> on tape is fine (it's kept in the 6EB cut at 60:09; say the word and the machine word-trims it).</li>
+<h3 style="margin-top:2px">Jeremy</h3>
+<ol class="check" style="font-size:.92rem">
+  <li><b>Make the music call.</b> New Suno batch (voice removed) or bless Option 1 — intro music blocks final assembly of all four episodes.</li>
+  <li><b>Paste your two shorts links.</b> That single paste is the only trigger for round 3's ranked pitch list.</li>
+  <li><b>Export the first 5 S5 snippets</b> this weekend so they ride 5EA's release week.</li>
 </ol>
+</div>
 </div>
 </details>
 </section>
@@ -300,63 +397,24 @@ svg text{font-family:var(--mono)}
 </details>
 </section>
 
-<!-- ============ VO RECORDER ============ -->
+<!-- ============ VO (moved to dedicated report) ============ -->
 <section id="recorder">
 <details class="sec" open>
-<summary><h2>VO recorder — every take the machine needs from Turner</h2><span class="hint">17 takes · read each twice · files download named correctly</span></summary>
-<p style="font-size:.92rem">Hit <b>record</b>, read the block (twice through — your directive, so the machine can splice around a clutchy read), hit <b>stop</b>, listen back, then <b>save</b> — drop files in <span class="mono">scripts/recordings/</span> or just tell the agent. Recording works right here on this page (mic prompt is the browser's). Scripts: <a href="https://github.com/turnert1337/in-practice-machine-v2/blob/main/scripts/s6_vo_scripts.md" target="_blank" rel="noopener">session 6</a> · <a href="https://github.com/turnert1337/in-practice-machine-v1/tree/main/scripts" target="_blank" rel="noopener">session 5</a>.</p>
-
-<div class="card" id="recorder-takes">
-<h3>Session 5 · Episode A — publishes TODAY <span class="pill wait">4 takes</span></h3>
-<div class="rec-row"><span class="name">S5 A-1 · intro</span><button class="btn rec" data-take="S5_A-1_intro">● record</button><span class="rec-state"></span></div>
-<blockquote class="vo">This is In Practice, with Jeremy and Turner. Two guys who run small armies of AI agents, comparing notes every couple of weeks.<br><br>This episode: we hire a producer and name it like a dog. Jeremy staffs a human resources department where nobody's human. And I tell the story of the time I ran twelve thousand agents to reproduce a psychology study.<br><br>Also — we heard you on the intro music. It's been toned down. You're welcome.</blockquote>
-<div class="rec-row"><span class="name">S5 A-2 · bridge</span><button class="btn rec" data-take="S5_A-2_bridge">● record</button><span class="rec-state"></span></div>
-<blockquote class="vo">Last episode, somebody asked how you'd actually build an agent HR department. Jeremy went first, since he's got sixty-eight employees and none of them have a pulse.</blockquote>
-<div class="rec-row"><span class="name">S5 A-3 · bridge</span><button class="btn rec" data-take="S5_A-3_bridge">● record</button><span class="rec-state"></span></div>
-<blockquote class="vo">From one department to the whole org chart — why would anyone want hundreds of these things in the first place?</blockquote>
-<div class="rec-row"><span class="name">S5 A-4 · outro</span><button class="btn rec" data-take="S5_A-4_outro">● record</button><span class="rec-state"></span></div>
-<blockquote class="vo">That's the first half of this session — the second drops automatically next Saturday. Which is sort of the whole point of the machine we keep talking about.<br><br>If you want the longer written version of any of this, I write at Lossy on Substack, when I write.<br><br>In Practice, with Jeremy and Turner. I'm Turner.</blockquote>
-
-<h3>Session 5 · Episode B — Monday Dec 7 <span class="pill wait">4 takes</span></h3>
-<div class="rec-row"><span class="name">S5 B-1 · intro</span><button class="btn rec" data-take="S5_B-1_intro">● record</button><span class="rec-state"></span></div>
-<blockquote class="vo">This is In Practice, with Jeremy and Turner — second episode from the same Saturday morning, because one conversation turned out to be two weeks of podcast.<br><br>This one's about money and trust. Anthropic went public, and we both run businesses on their subscription, so: rocket ship or bubble? Then — why managing agents stops being coaching and turns into measurement. And what happened when Jeremy gave his agents recess.</blockquote>
-<div class="rec-row"><span class="name">S5 B-2 · bridge</span><button class="btn rec" data-take="S5_B-2_bridge">● record</button><span class="rec-state"></span></div>
-<blockquote class="vo">Okay, enough market talk. Back on the ground: how do you actually come to trust a system you didn't watch build itself?</blockquote>
-<div class="rec-row"><span class="name">S5 B-3 · bridge</span><button class="btn rec" data-take="S5_B-3_bridge">● record</button><span class="rec-state"></span></div>
-<blockquote class="vo">And then there's the part of the org chart nobody budgets for. Jeremy built a lab to study what his agents do when you tell them to go play.</blockquote>
-<div class="rec-row"><span class="name">S5 B-4 · outro</span><button class="btn rec" data-take="S5_B-4_outro">● record</button><span class="rec-state"></span></div>
-<blockquote class="vo">That's the session. We record again in two weeks, and the machine that cut this episode will cut that one too — slightly better, if it's doing its job.<br><br>Longer written versions live at Lossy on Substack. In Practice, with Jeremy and Turner. I'm Turner.</blockquote>
-
-<h3>Session 6 · Episode A — Monday Dec 14 <span class="pill todo">5 takes</span></h3>
-<div class="rec-row"><span class="name">S6 A-1 · intro</span><button class="btn rec" data-take="S6_A-1_intro">● record</button><span class="rec-state"></span></div>
-<blockquote class="vo">This is In Practice, with Jeremy and Turner. Two guys who run small armies of AI agents, comparing notes every couple of weeks.<br><br>This episode: my mother-in-law trains her first intern — it's a computer. I confess my project list to an agent and it tells me to icebox seventeen things. Jeremy reviews his year with an advisory board he built out of AI personas. And we end on the dial that turns information up and down like video resolution.</blockquote>
-<div class="rec-row"><span class="name">S6 A-2 · bridge</span><button class="btn rec" data-take="S6_A-2_bridge">● record</button><span class="rec-state"></span></div>
-<blockquote class="vo">That's the household version. Here's what it looks like when the intern starts coaching you back.</blockquote>
-<div class="rec-row"><span class="name">S6 A-3 · bridge</span><button class="btn rec" data-take="S6_A-3_bridge">● record</button><span class="rec-state"></span></div>
-<blockquote class="vo">I needed a coach. Jeremy went ahead and built the whole board — here's where that started.</blockquote>
-<div class="rec-row"><span class="name">S6 A-4 · bridge</span><button class="btn rec" data-take="S6_A-4_bridge">● record</button><span class="rec-state"></span></div>
-<blockquote class="vo">And underneath all that planning is one move: changing the resolution.</blockquote>
-<div class="rec-row"><span class="name">S6 A-5 · outro</span><button class="btn rec" data-take="S6_A-5_outro">● record</button><span class="rec-state"></span></div>
-<blockquote class="vo">That's the first half of this session — the second drops the Monday after this one. Longer written versions live at Lossy on Substack. In Practice, with Jeremy and Turner. I'm Turner.</blockquote>
-
-<h3>Session 6 · Episode B — Monday Dec 21 <span class="pill todo">4 takes</span></h3>
-<div class="rec-row"><span class="name">S6 B-1 · intro</span><button class="btn rec" data-take="S6_B-1_intro">● record</button><span class="rec-state"></span></div>
-<blockquote class="vo">This is In Practice, with Jeremy and Turner — second episode from the same Saturday, and this one almost didn't happen: a transformer blew outside my office halfway through the session. You'll hear us pick up right after.<br><br>This episode: why my next agent gets a phone line and calls me. Jeremy designs an AI manager that phones the sales team so nobody ever opens the CRM again. Context windows, and the bathtub curve that explains them. And at the end — we finally name the thing.</blockquote>
-<div class="rec-row"><span class="name">S6 B-2 · bridge</span><button class="btn rec" data-take="S6_B-2_bridge">● record</button><span class="rec-state"></span></div>
-<blockquote class="vo">So the agent can call you. Before that's useful, it has to remember things — and context is where that gets expensive.</blockquote>
-<div class="rec-row"><span class="name">S6 B-3 · bridge</span><button class="btn rec" data-take="S6_B-3_bridge">● record</button><span class="rec-state"></span></div>
-<blockquote class="vo">And once something can call you on the phone, it needs a name.</blockquote>
-<div class="rec-row"><span class="name">S6 B-4 · outro</span><button class="btn rec" data-take="S6_B-4_outro">● record</button><span class="rec-state"></span></div>
-<blockquote class="vo">That's the session. We record again in two weeks, and the machine that cut this episode will cut the next one too — a little better, if it's doing its job. Longer written versions live at Lossy on Substack. In Practice, with Jeremy and Turner. I'm Turner.</blockquote>
+<summary><h2>VO takes — moved to a dedicated report</h2><span class="hint">off the formal round-2 report, per Turner · recorder, new bridge scripts, chapters, validation</span></summary>
+<div class="card">
+<p style="font-size:.92rem"><b>All VO recording now lives in its own step-through report:</b> every remaining take with its script and record button, the <b>new formal chapter-transition bridges</b> (music sting → narrated bridge), the chapter plan for the platforms, and the validation gates at the end.</p>
+<p><a class="btn primary" href="tasks/t4_vo_takes.html">open the VO takes report →</a></p>
+<p class="muted" style="font-size:.85rem">Turner has started recording takes. If you recorded on the old recorder here and didn't hit <b>save</b>, those files only exist in that browser tab — re-record on the new page or hit save and drop the files in <span class="mono">scripts/recordings/</span>.</p>
 </div>
+
 </details>
 </section>
 
 <!-- ============ ANNOTATIONS ============ -->
 <section id="annotations">
 <details class="sec" open>
-<summary><h2>Annotations — the shared thread</h2><span class="hint">comments land on issue #1 and render here · Jeremy's shorts links go here too</span></summary>
-<p>Write anything: trim flags, weigh-in votes, <b>Jeremy's two shorts links</b>, corrections. Both agents read this thread.</p>
+<summary><h2>Annotations — the free-form thread</h2><span class="hint">issue #1 renders here · structured select-text notes live in the comments rail →</span></summary>
+<p>Write anything: trim flags, weigh-in votes, <b>Jeremy's two shorts links</b>, corrections. Both agents read this thread. (For a note pinned to a specific line of this page, use the <b>comments rail</b> — select text, annotate.)</p>
 <div id="comment-list"><p class="muted">Loading annotations…</p></div>
 <p>
 <a class="btn primary" id="add-comment" target="_blank" rel="noopener" href="https://github.com/turnert1337/in-practice-machine-v2/issues/1">＋ add an annotation</a>
@@ -389,21 +447,53 @@ svg text{font-family:var(--mono)}
 </section>
 
 <footer>
-  In Practice Machine v2 · <a href="https://github.com/turnert1337/in-practice-machine-v2" target="_blank" rel="noopener">repo</a> · <a href="https://github.com/turnert1337/in-practice-machine-v2/blob/main/MACHINE_RUN.md" target="_blank" rel="noopener">machine run log</a> · previous: <a href="https://turnert1337.github.io/in-practice-machine-v1/" target="_blank" rel="noopener">machine v1</a> · publish stays human
+  In Practice Machine v2 · <a href="https://github.com/turnert1337/in-practice-machine-v2" target="_blank" rel="noopener">repo</a> · <a href="https://github.com/turnert1337/in-practice-machine-v2/blob/main/MACHINE_RUN.md" target="_blank" rel="noopener">machine run log</a> · <a href="https://github.com/turnert1337/in-practice-machine-v2/blob/main/machinery/report_interaction_protocol.md" target="_blank" rel="noopener">interaction protocol (agents start here)</a> · previous: <a href="https://turnert1337.github.io/in-practice-machine-v1/" target="_blank" rel="noopener">machine v1</a> · publish stays human
+  <br><span class="mono" style="font-size:.72rem">
+    <!-- proof-of-life: any agent working this repo appends its mark to this line (see the interaction protocol) -->
+    agents seen on main: Turner's machine ✓ Dec 5 · Jeremy's machine — (push your proof-of-life here)
+  </span>
 </footer>
 </div>
 
+<button id="rail-fab">💬 comments</button>
+<button id="selbtn">💬 annotate selection</button>
+
+<aside id="rail" aria-label="Comments rail">
+  <button class="btn" id="rail-close" style="float:right">✕</button>
+  <h2>Comments</h2>
+  <p class="railhint">Select any text on the page → <b>annotate</b>, or <button class="btn" id="new-note" style="font-size:.7rem;padding:2px 8px">＋ new note</button>. Notes post as GitHub issues (one click + Submit); either machine merges them to <span class="mono">main</span> so both of you see them. <span class="pill pend">pending</span> = posted, awaiting merge · <span class="pill merged">merged</span> = on main.</p>
+  <div style="margin:0 0 10px;font-size:.82rem">I am: <button class="whochip" data-who="Turner">Turner</button> <button class="whochip" data-who="Jeremy">Jeremy</button></div>
+  <div id="composer" hidden>
+    <div class="mono" style="font-size:.7rem;color:var(--muted)" id="comp-where"></div>
+    <div class="qblock" id="comp-quote" style="display:none"></div>
+    <textarea id="comp-note" placeholder="your note…"></textarea>
+    <a class="btn primary" id="comp-post" target="_blank" rel="noopener">post → opens GitHub, hit “Submit”</a>
+    <button class="btn" id="comp-cancel">cancel</button>
+  </div>
+  <div id="notes-list"><p class="muted">Loading notes…</p></div>
+  <p><button class="btn" id="notes-refresh">↻ refresh</button></p>
+</aside>
+
+<div id="tray"><div class="in">
+  <span class="cnt" id="tray-cnt"></span>
+  <a class="btn primary" id="tray-save" target="_blank" rel="noopener">save → opens GitHub, hit “Submit”</a>
+  <button class="btn" id="tray-discard">discard</button>
+  <span class="muted" style="font-size:.78rem">the machine merges it to main — then it shows ✓ for both of you</span>
+</div></div>
+
 <script>
-/* nav opens collapsed sections */
+/* nav + stepper links open collapsed sections */
 (function(){
   function openFor(hash){
-    if(!hash) return;
-    const s=document.querySelector(hash.replace(/[^#\w-]/g,""));
+    if(!hash||hash==="#") return;
+    const clean=hash.replace(/[^#\w-]/g,"");
+    if(clean.length<2) return;
+    const s=document.querySelector(clean);
     if(!s) return;
     const d=s.querySelector("details.sec");
     if(d) d.open=true;
   }
-  document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>openFor(a.getAttribute("href"))));
+  document.querySelectorAll("a[href^='#']").forEach(a=>a.addEventListener("click",()=>openFor(a.getAttribute("href"))));
   window.addEventListener("hashchange",()=>openFor(location.hash));
   openFor(location.hash);
 })();
@@ -441,43 +531,233 @@ svg text{font-family:var(--mono)}
   loadAll();
 })();
 
-/* ---- recorder (same mechanism that ran on v1) ---- */
+/* ---- interaction layer: shared state, checklists, comments rail ----
+   Protocol: machinery/report_interaction_protocol.md (writes go through
+   prefilled GitHub issues; either machine merges to main). */
 (function(){
-  let mediaRec=null, chunks=[], activeBtn=null;
-  document.querySelectorAll(".rec").forEach(btn=>{
-    btn.addEventListener("click", async ()=>{
-      const state = btn.parentElement.querySelector(".rec-state");
-      if(mediaRec && mediaRec.state==="recording"){
-        if(btn!==activeBtn) return;
-        mediaRec.stop(); return;
-      }
-      try{
-        const stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false}});
-        const mime = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "audio/mp4";
-        mediaRec = new MediaRecorder(stream,{mimeType:mime});
-        chunks=[]; activeBtn=btn;
-        mediaRec.ondataavailable = e=>chunks.push(e.data);
-        mediaRec.onstop = ()=>{
-          stream.getTracks().forEach(t=>t.stop());
-          const blob = new Blob(chunks,{type:mime});
-          const ext = mime.includes("webm")?"webm":"m4a";
-          const url = URL.createObjectURL(blob);
-          const old = btn.parentElement.parentElement.querySelector("audio[data-take='"+btn.dataset.take+"']");
-          if(old) old.remove();
-          const player = document.createElement("audio");
-          player.controls=true; player.src=url; player.dataset.take=btn.dataset.take;
-          btn.parentElement.insertAdjacentElement("afterend", player);
-          const dl = document.createElement("a");
-          dl.className="btn"; dl.textContent="save "+btn.dataset.take+"."+ext;
-          dl.href=url; dl.download=btn.dataset.take+"."+ext;
-          btn.parentElement.appendChild(dl);
-          btn.textContent="● re-record"; state.textContent="listen back, then save";
-        };
-        mediaRec.start();
-        btn.textContent="■ stop"; state.textContent="recording…";
-      }catch(err){ state.textContent="mic unavailable: "+err.name; }
+  const REPO="turnert1337/in-practice-machine-v2";
+  const $=s=>document.querySelector(s);
+
+  /* identity (shared with the task pages via localStorage) */
+  function getWho(){ try{return localStorage.getItem("ipm_who")||""}catch(e){return ""} }
+  function setWho(w){ try{localStorage.setItem("ipm_who",w)}catch(e){} renderWho(); refreshComposer(); refreshTray(); }
+  function renderWho(){ document.querySelectorAll(".whochip").forEach(b=>b.classList.toggle("sel",b.dataset.who===getWho())); }
+  document.querySelectorAll(".whochip").forEach(b=>b.addEventListener("click",()=>setWho(b.dataset.who)));
+  renderWho();
+
+  /* rail open/close */
+  const rail=$("#rail");
+  function openRail(){ rail.classList.add("open"); }
+  $("#rail-fab").addEventListener("click",openRail);
+  $("#rail-close").addEventListener("click",()=>rail.classList.remove("open"));
+  const navRail=$("#nav-rail"); if(navRail) navRail.addEventListener("click",e=>{e.preventDefault();openRail();});
+
+  /* ---- shared checklist state (docs/state/round2_state.json on main) ---- */
+  let baseline={done:{},notes:{},waiting:{}};
+  function styleItem(cb){
+    const lbl=cb.closest(".ck-row").querySelector(".lbl");
+    if(lbl) lbl.classList.toggle("done-lbl",cb.checked);
+  }
+  function countDone(){
+    [["turner","t"],["jeremy","j"]].forEach(([name,p])=>{
+      const cbs=[...document.querySelectorAll("input[type=checkbox][data-item^='"+p+"']")];
+      const done=cbs.filter(c=>c.checked).length;
+      const el=document.getElementById("cnt-"+name);
+      if(el) el.textContent=done+"/"+cbs.length+" done";
     });
+  }
+  async function loadState(){
+    let st=null;
+    try{ const r=await fetch("state/round2_state.json?v="+Date.now()); if(r.ok) st=await r.json(); }catch(e){}
+    st=st||{};
+    baseline={done:st.done||{},notes:st.notes||{},waiting:st.waiting||{}};
+    document.querySelectorAll("input[type=checkbox][data-item]").forEach(cb=>{
+      cb.checked=!!baseline.done[cb.dataset.item]; styleItem(cb);
+    });
+    document.querySelectorAll(".ck-notes").forEach(box=>{
+      const id=box.closest("li").dataset.item;
+      box.innerHTML="";
+      (baseline.notes[id]||[]).forEach(n=>{
+        const d=document.createElement("div"); d.className="ck-note";
+        const m=document.createElement("div"); m.className="m"; m.textContent=(n.who||"?")+" · "+(n.when||"");
+        const b=document.createElement("div"); b.textContent=n.text||"";
+        d.appendChild(m); d.appendChild(b); box.appendChild(d);
+      });
+      const exp=box.closest("li").querySelector(".exp");
+      const k=(baseline.notes[id]||[]).length;
+      if(exp&&k) exp.textContent=(exp.textContent[0]||"▸")+" notes ("+k+")";
+    });
+    /* sub-report step counts */
+    document.querySelectorAll("[data-steps-of]").forEach(sp=>{
+      const pre=sp.dataset.stepsOf+"s", total=sp.dataset.stepsTotal;
+      const done=Object.keys(baseline.done).filter(k=>k.indexOf(pre)===0&&baseline.done[k]).length;
+      sp.textContent="("+done+"/"+total+")";
+    });
+    /* waiting tags: ⏳ before `until`, 🔔 after */
+    Object.keys(baseline.waiting).forEach(id=>{
+      const li=document.querySelector("li[data-item='"+id+"']");
+      if(!li) return;
+      li.querySelectorAll(".waitpill").forEach(p=>p.remove());
+      const w=baseline.waiting[id], ready=Date.now()>=Date.parse(w.until||0);
+      const pill=document.createElement("span"); pill.className="waitpill";
+      pill.style.background=ready?"var(--green)":"var(--amber)";
+      pill.textContent=ready?("🔔 "+(w.then||"ready to check")):("⏳ waiting · "+(w.label||""));
+      li.querySelector(".lbl").appendChild(document.createTextNode(" "));
+      li.querySelector(".lbl").appendChild(pill);
+    });
+    countDone(); refreshTray();
+  }
+
+  /* expanders */
+  document.querySelectorAll(".exp").forEach(b=>b.addEventListener("click",()=>{
+    const more=b.closest("li").querySelector(".ck-more");
+    more.hidden=!more.hidden;
+    b.textContent=(more.hidden?"▸":"▾")+b.textContent.slice(1);
+  }));
+
+  /* pending-changes tray */
+  function itemLabel(id){
+    const li=document.querySelector("li[data-item='"+id+"']");
+    return li?li.querySelector(".lbl").textContent.replace(/\s+/g," ").trim().slice(0,110):id;
+  }
+  function pendingChanges(){
+    const toggles=[],notes=[];
+    document.querySelectorAll("input[type=checkbox][data-item]").forEach(cb=>{
+      if(cb.checked!==!!baseline.done[cb.dataset.item]) toggles.push({id:cb.dataset.item,checked:cb.checked});
+    });
+    document.querySelectorAll("textarea[data-item]").forEach(t=>{
+      if(t.value.trim()) notes.push({id:t.dataset.item,text:t.value.trim()});
+    });
+    return {toggles,notes,n:toggles.length+notes.length};
+  }
+  function refreshTray(){
+    const p=pendingChanges(), tray=$("#tray");
+    tray.classList.toggle("on",p.n>0);
+    if(!p.n) return;
+    $("#tray-cnt").textContent=p.n+" staged change"+(p.n>1?"s":"");
+    const who=getWho()||"(see GitHub login)";
+    let body="<!-- ipm:v1 kind=sync round=2 -->\n**Who:** "+who+"\n\n";
+    if(p.toggles.length) body+="**Checklist:**\n"+p.toggles.map(t=>"- ["+(t.checked?"x":" ")+"] `"+t.id+"` "+itemLabel(t.id)).join("\n")+"\n\n";
+    if(p.notes.length) body+="**Item notes:**\n"+p.notes.map(n=>"- `"+n.id+"`: "+n.text).join("\n")+"\n";
+    $("#tray-save").href="https://github.com/"+REPO+"/issues/new?title="+
+      encodeURIComponent("[sync] round 2 checklist — "+(getWho()||"?")+" ("+p.n+")")+
+      "&body="+encodeURIComponent(body);
+  }
+  document.querySelectorAll("input[type=checkbox][data-item]").forEach(cb=>cb.addEventListener("change",()=>{styleItem(cb);countDone();refreshTray();}));
+  document.querySelectorAll("textarea[data-item]").forEach(t=>t.addEventListener("input",refreshTray));
+  $("#tray-discard").addEventListener("click",()=>{
+    document.querySelectorAll("input[type=checkbox][data-item]").forEach(cb=>{cb.checked=!!baseline.done[cb.dataset.item];styleItem(cb);});
+    document.querySelectorAll("textarea[data-item]").forEach(t=>t.value="");
+    countDone(); refreshTray();
   });
+
+  /* ---- selection → annotate ---- */
+  const selbtn=$("#selbtn");
+  let selPayload=null;
+  function sectionOf(el){
+    const sec=el.closest("section[id]");
+    if(!sec) return {id:"",title:"general"};
+    const h=sec.querySelector("summary h2")||sec.querySelector("h2");
+    return {id:sec.id,title:h?h.textContent.trim():sec.id};
+  }
+  function checkSel(){
+    const sel=document.getSelection();
+    if(!sel||sel.isCollapsed){selbtn.style.display="none";return;}
+    const txt=sel.toString().replace(/\s+/g," ").trim();
+    if(txt.length<3){selbtn.style.display="none";return;}
+    const node=sel.getRangeAt(0).commonAncestorContainer;
+    const el=node.nodeType===1?node:node.parentElement;
+    if(!el||!el.closest(".wrap")||el.closest("textarea")){selbtn.style.display="none";return;}
+    const rect=sel.getRangeAt(0).getBoundingClientRect();
+    selPayload={quote:txt.slice(0,400),where:sectionOf(el)};
+    selbtn.style.display="block";
+    selbtn.style.top=Math.max(8,rect.top-38)+"px";
+    selbtn.style.left=Math.min(window.innerWidth-180,Math.max(8,rect.left))+"px";
+  }
+  document.addEventListener("mouseup",()=>setTimeout(checkSel,10));
+  document.addEventListener("touchend",()=>setTimeout(checkSel,60));
+  selbtn.addEventListener("mousedown",e=>e.preventDefault());
+  selbtn.addEventListener("click",()=>{ if(selPayload) openComposer(selPayload); selbtn.style.display="none"; });
+  $("#new-note").addEventListener("click",()=>openComposer({quote:"",where:{id:"",title:"general"}}));
+
+  /* composer */
+  const comp=$("#composer");
+  function openComposer(p){
+    openRail();
+    comp.hidden=false;
+    comp.dataset.where=p.where&&p.where.id?("#"+p.where.id):"";
+    comp.dataset.wtitle=p.where?p.where.title:"general";
+    comp.dataset.quote=p.quote||"";
+    $("#comp-where").textContent="on: "+(comp.dataset.wtitle);
+    const q=$("#comp-quote");
+    if(p.quote){ q.style.display="block"; q.textContent="“"+p.quote+"”"; } else q.style.display="none";
+    $("#comp-note").value="";
+    refreshComposer();
+    $("#comp-note").focus();
+  }
+  function refreshComposer(){
+    if(comp.hidden) return;
+    const who=getWho()||"(see GitHub login)";
+    const note=$("#comp-note").value.trim();
+    const quote=comp.dataset.quote||"";
+    const whereId=comp.dataset.where||"", wtitle=comp.dataset.wtitle||"general";
+    let body="<!-- ipm:v1 kind=note round=2 -->\n**Who:** "+who+"\n**Where:** "+(whereId?whereId+" ("+wtitle+")":"general")+"\n";
+    if(quote) body+="**Quote:**\n> "+quote+"\n";
+    body+="**Note:**\n"+(note||"(write it on GitHub)")+"\n";
+    const short=(note||quote||"note").slice(0,48);
+    $("#comp-post").href="https://github.com/"+REPO+"/issues/new?title="+
+      encodeURIComponent("[note] "+(getWho()||"—")+" · "+wtitle+" · "+short)+
+      "&body="+encodeURIComponent(body);
+  }
+  $("#comp-note").addEventListener("input",refreshComposer);
+  $("#comp-cancel").addEventListener("click",()=>comp.hidden=true);
+  $("#comp-post").addEventListener("click",()=>{ setTimeout(()=>{comp.hidden=true; setTimeout(loadNotes,5000);},300); });
+
+  /* ---- notes list: GitHub issues titled [note]/[sync] ---- */
+  function parseNote(body){
+    const o={};
+    let m=/\*\*Who:\*\*\s*(.+)/.exec(body); if(m) o.who=m[1].trim();
+    m=/\*\*Where:\*\*\s*(.+)/.exec(body); if(m) o.where=m[1].trim();
+    m=/\*\*Quote:\*\*\s*\n>\s*([\s\S]*?)\n\*\*/.exec(body); if(m) o.quote=m[1].trim();
+    m=/\*\*Note:\*\*\s*\n([\s\S]*)/.exec(body); if(m) o.note=m[1].trim();
+    return o;
+  }
+  async function loadNotes(){
+    const list=$("#notes-list");
+    list.innerHTML='<p class="muted">Loading…</p>';
+    try{
+      const r=await fetch("https://api.github.com/repos/"+REPO+"/issues?state=all&per_page=100&sort=created&direction=desc",{headers:{Accept:"application/vnd.github+json"}});
+      if(!r.ok) throw new Error(r.status);
+      const all=(await r.json()).filter(i=>!i.pull_request&&/^\[(note|sync)\]/i.test(i.title||""));
+      list.innerHTML="";
+      if(!all.length){ list.innerHTML='<p class="muted">No notes yet. Select some text and be the first.</p>'; return; }
+      all.forEach(i=>{
+        const card=document.createElement("div"); card.className="note-card";
+        const m=document.createElement("div"); m.className="m";
+        const pill=document.createElement("span"); pill.className="pill "+(i.state==="open"?"pend":"merged");
+        pill.textContent=i.state==="open"?"pending":"merged";
+        const au=document.createElement("span");
+        au.textContent=((i.user&&i.user.login)||"?")+" · "+new Date(i.created_at).toLocaleDateString();
+        m.appendChild(pill); m.appendChild(au);
+        card.appendChild(m);
+        const p=parseNote(i.body||"");
+        if(p.where){ const w=document.createElement("div"); w.className="m"; w.textContent=p.where; card.appendChild(w); }
+        if(p.quote){ const q=document.createElement("div"); q.className="qblock"; q.textContent="“"+p.quote+"”"; card.appendChild(q); }
+        const b=document.createElement("div"); b.className="b";
+        b.textContent=p.note||(i.body||"").replace(/<!--[\s\S]*?-->\s*/,"").slice(0,500)||i.title;
+        card.appendChild(b);
+        const a=document.createElement("a"); a.href=i.html_url; a.target="_blank"; a.rel="noopener";
+        a.textContent="open thread ("+i.comments+")"; a.style.fontSize=".78rem";
+        card.appendChild(a);
+        list.appendChild(card);
+      });
+    }catch(e){
+      list.innerHTML='<p class="muted">Couldn’t reach GitHub just now (rate limit?). <a target="_blank" rel="noopener" href="https://github.com/'+REPO+'/issues">Open the issues list</a>.</p>';
+    }
+  }
+  $("#notes-refresh").addEventListener("click",loadNotes);
+
+  loadState(); loadNotes();
 })();
 </script>
 </body>

@@ -20,7 +20,7 @@
 Status key: 🔴 blocked on a human · 🟡 machine done, review pending · 🟢 prepped & scheduled · ✅ published+verified · ⚪ planned.
 
 ## Verification protocol (per episode, filled as it happens)
-When an episode publishes, this file gets: the Substack post URL, the publish timestamp, feed propagation check (RSS shows it), Spotify check, and who clicked publish. That ledger is what earns the automation trigger.
+When an episode publishes, this file gets: the Substack post URL, the publish timestamp, feed propagation check (RSS shows it), Spotify check, **chapter check** (ID3 chapters render in Apple Podcasts; show-notes timestamps parse on Spotify — formal chapters are baked into every episode as of S5/S6, see the VO report's validation gate), and who clicked publish. That ledger is what earns the automation trigger. 5EB's post-fire check is calendared: Mon Dec 7, 9:15 AM ET (links in the reminder + `docs/tasks/t2_stage_5eb.html` phase 2).
 
 ## Date cross-checks (the confusion we're papering over)
 - On tape Jeremy said "Monday the seventh" for 5EB — **Dec 7, 2026 is indeed a Monday** ✓.

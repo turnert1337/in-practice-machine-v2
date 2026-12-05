@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ship 5EA — step-through</title>
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#ffffff; --fg:#23211c; --muted:#6f6a5e; --line:#e3dfd4;
+  --accent:#2d6b8a; --accent-soft:#dcebf2; --green:#3d7a4e; --amber:#b58020; --idle:#9a958a;
+  --mono:"SF Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141619; --panel:#1d2126; --fg:#e8eaed; --muted:#949ba3; --line:#30363c;
+  --accent:#5aa3c7; --accent-soft:#1f3340; --green:#6fb983; --amber:#d9a84e; --idle:#6b7178;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#141619; --panel:#1d2126; --fg:#e8eaed; --muted:#949ba3; --line:#30363c;
+  --accent:#5aa3c7; --accent-soft:#1f3340; --green:#6fb983; --amber:#d9a84e; --idle:#6b7178;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Charter,Georgia,serif;padding:0 16px 120px}
+.wrap{max-width:720px;margin:0 auto}
+header{padding:26px 0 8px}
+h1{font-size:1.45rem;margin:0}
+.sub{color:var(--muted);margin:4px 0 0;font-size:.92rem}
+a{color:var(--accent)}
+.mono{font-family:var(--mono);font-size:.82rem}
+.muted{color:var(--muted)}
+.btn{display:inline-block;font-family:var(--mono);font-size:.78rem;border:1px solid var(--accent);color:var(--accent);background:none;border-radius:6px;padding:6px 12px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--accent-soft)}
+.btn.primary{background:var(--accent);color:#fff}
+.pill{font-family:var(--mono);font-size:.7rem;border-radius:99px;padding:2px 9px;white-space:nowrap;color:#fff}
+.pill.amber{background:var(--amber)} .pill.green{background:var(--green)} .pill.blue{background:var(--accent)}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.step .head{display:flex;gap:10px;align-items:flex-start}
+.step .head input[type=checkbox]{margin-top:5px;width:17px;height:17px;accent-color:var(--accent);flex:none}
+.step .head b{font-size:1rem}
+.step .num{font-family:var(--mono);font-size:.7rem;color:var(--muted);flex:none;margin-top:6px}
+.step .body{margin:8px 0 0 27px;font-size:.93rem}
+.step.done-step{opacity:.72}
+.step.done-step .head b{text-decoration:line-through}
+audio{width:100%;margin-top:8px}
+textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font:inherit;font-size:.9rem;padding:8px 10px}
+#tray{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--panel);border-top:2px solid var(--accent);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:none}
+#tray.on{display:block}
+#tray .in{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#tray .cnt{font-family:var(--mono);font-size:.78rem}
+.note{border-left:3px solid var(--accent);padding:3px 10px;margin:8px 0;font-size:.88rem;background:var(--panel);border-radius:0 6px 6px 0}
+.note .m{font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Ship 5EA today <span class="pill amber" id="progress-pill">0/7 steps</span></h1>
+  <p class="sub">Session 5 · Episode A — <i>An Army of PhD Interns</i> · 21:27 cut · publishes <b>today, Sat Dec 5</b>.
+  Step through top to bottom; tick each step as you finish — the <b>Save</b> bar pushes your progress to the repo so Jeremy and both agents see it.
+  <a href="../index.html">← back to the round 2 report</a></p>
+</header>
+
+<div class="step" data-item="t1s1">
+  <div class="head"><input type="checkbox" data-item="t1s1"><span class="num">1</span><b>Listen to the cut</b></div>
+  <div class="body">
+    <a class="btn primary" href="https://riverside.com/editor/fdeb3d50-6a2e-44c8-8e91-a4f9f5efdb2e/6b032e2af1809da34f455045/preview" target="_blank" rel="noopener">▶ play S5 Episode A (cut)</a>
+    <p>21:27 at 1.5× ≈ a 14-minute listen. Keep a note going of anything that should go — a tangent, a flub, a name. Rough timestamps are fine; the machine finds the exact words.</p>
+  </div>
+</div>
+
+<div class="step" data-item="t1s2">
+  <div class="head"><input type="checkbox" data-item="t1s2"><span class="num">2</span><b>Post your trim flags</b></div>
+  <div class="body">
+    <p><a class="btn primary" target="_blank" rel="noopener" data-note data-title="[note] Turner · 5EA trim flags" data-body="**Who:** Turner\n**Where:** 5EA trim flags (tasks/t1)\n**Note:**\n(timestamps + what to cut — or 'no trims, ship as cut')">post trim flags → GitHub</a> — even if the answer is <i>"no trims."</i> One click, type, Submit. The machine word-trims from this.</p>
+  </div>
+</div>
+
+<div class="step" data-item="t1s3">
+  <div class="head"><input type="checkbox" data-item="t1s3"><span class="num">3</span><b>Make the music call for today</b></div>
+  <div class="body">
+    <p>Jeremy's de-voiced Suno batch isn't in yet, and 5EA ships <b>today</b> — so the live question is: go with <b>Option 1 · Workbench</b> now, or ship 5EA without intro music and add the final theme from 5EB onward. Options 2 and 3 are already dead on tape.</p>
+    <audio controls preload="none" src="../music/option_1_workbench.mp3"></audio>
+    <p>Say the call in your trim-flags note or just tell the agent.</p>
+  </div>
+</div>
+
+<div class="step" data-item="t1s4">
+  <div class="head"><input type="checkbox" data-item="t1s4"><span class="num">4</span><b>Record the 4 A-takes</b></div>
+  <div class="body">
+    <p><a class="btn primary" href="t4_vo_takes.html" target="_blank" rel="noopener">open the VO takes report</a> — takes S5&nbsp;A-1 through A-4, <b>each read twice</b> (your directive — gives the machine splice room). Save the files and drop them in <span class="mono">scripts/recordings/</span>, or just download them and tell the agent where they landed.</p>
+  </div>
+</div>
+
+<div class="step" data-item="t1s5">
+  <div class="head"><input type="checkbox" data-item="t1s5"><span class="num">5</span><b>Tell the machine: “assemble 5EA”</b></div>
+  <div class="body">
+    <p>Chat or iMessage — that's the whole instruction. The machine then: applies your word-level trims → splices VO + music → verifies every seam word-level + the ending → exports the MP3 → stages the publish packet (show notes, title, cover notes) and hands you the link. You review the packet before anything moves.</p>
+  </div>
+</div>
+
+<div class="step" data-item="t1s6">
+  <div class="head"><input type="checkbox" data-item="t1s6"><span class="num">6</span><b>Publish on Substack — your click</b></div>
+  <div class="body">
+    <p>From the packet: new Substack post → <b>drag the MP3 in</b> (it's over the size the agent can push) → player cover art → re-check title/date against the packet → <b>Publish</b>. The publish click is yours by design; the machine stops at the review modal.</p>
+  </div>
+</div>
+
+<div class="step" data-item="t1s7">
+  <div class="head"><input type="checkbox" data-item="t1s7"><span class="num">7</span><b>Verify + report back</b></div>
+  <div class="body">
+    <p>Checks: the post plays on <a href="https://readlossy.substack.com" target="_blank" rel="noopener">readlossy.substack.com</a> · the episode shows in <a href="https://readlossy.substack.com/feed" target="_blank" rel="noopener">the feed</a> (Spotify follows the feed, can lag a few hours). Tick this step and hit <b>Save</b> — the machine logs the publication + verification in <span class="mono">publication_calendar.md</span> and 5EA is closed out.</p>
+  </div>
+</div>
+
+<p style="margin-top:18px"><b>Note to the machine</b> (goes with your next Save):</p>
+<textarea id="page-note" placeholder="anything the steps didn't cover…"></textarea>
+
+<div id="merged-notes"></div>
+
+<footer>Part of <a href="../index.html">In Practice Machine v2 · round 2</a> · progress syncs via the <a href="https://github.com/turnert1337/in-practice-machine-v2/blob/main/machinery/report_interaction_protocol.md" target="_blank" rel="noopener">report interaction protocol</a> · publish stays human</footer>
+</div>
+
+<div id="tray"><div class="in">
+  <span class="cnt" id="tray-cnt"></span>
+  <a class="btn primary" id="tray-save" target="_blank" rel="noopener">save → opens GitHub, hit “Submit”</a>
+  <button class="btn" id="tray-discard">discard</button>
+  <span class="muted" style="font-size:.78rem">the machine merges it to main — then it shows ✓ for both of you</span>
+</div></div>
+
+<script>
+(function(){
+  const REPO="turnert1337/in-practice-machine-v2", TASK="t1", TOTAL=7;
+  let baseline={done:{},notes:{}};
+  const $=s=>document.querySelector(s);
+
+  document.querySelectorAll("a[data-note]").forEach(a=>{
+    a.href="https://github.com/"+REPO+"/issues/new?title="+encodeURIComponent(a.dataset.title)+
+      "&body="+encodeURIComponent(a.dataset.body.replace(/\\n/g,"\n"));
+  });
+
+  function styleStep(cb){ cb.closest(".step").classList.toggle("done-step",cb.checked); }
+  function progress(){
+    const cbs=[...document.querySelectorAll("input[data-item]")];
+    const d=cbs.filter(c=>c.checked).length;
+    const pill=$("#progress-pill"); pill.textContent=d+"/"+TOTAL+" steps";
+    pill.className="pill "+(d===TOTAL?"green":(d?"blue":"amber"));
+  }
+  function pending(){
+    const toggles=[];
+    document.querySelectorAll("input[data-item]").forEach(cb=>{
+      if(cb.checked!==!!baseline.done[cb.dataset.item])
+        toggles.push({id:cb.dataset.item,checked:cb.checked,label:cb.closest(".step").querySelector("b").textContent});
+    });
+    const note=$("#page-note").value.trim();
+    return {toggles,note,n:toggles.length+(note?1:0)};
+  }
+  function refreshTray(){
+    const p=pending(), tray=$("#tray");
+    tray.classList.toggle("on",p.n>0);
+    if(!p.n) return;
+    $("#tray-cnt").textContent=p.n+" staged change"+(p.n>1?"s":"");
+    let who="Turner";
+    try{ who=localStorage.getItem("ipm_who")||"Turner"; }catch(e){}
+    let body="<!-- ipm:v1 kind=sync round=2 -->\n**Who:** "+who+"\n\n";
+    if(p.toggles.length) body+="**Checklist:**\n"+p.toggles.map(t=>"- ["+(t.checked?"x":" ")+"] `"+t.id+"` "+t.label).join("\n")+"\n\n";
+    if(p.note) body+="**Item notes:**\n- `"+TASK+"`: "+p.note+"\n";
+    $("#tray-save").href="https://github.com/"+REPO+"/issues/new?title="+
+      encodeURIComponent("[sync] round 2 checklist — "+who+" ("+p.n+") · "+TASK+" steps")+
+      "&body="+encodeURIComponent(body);
+  }
+  document.querySelectorAll("input[data-item]").forEach(cb=>cb.addEventListener("change",()=>{styleStep(cb);progress();refreshTray();}));
+  $("#page-note").addEventListener("input",refreshTray);
+  $("#tray-discard").addEventListener("click",()=>{
+    document.querySelectorAll("input[data-item]").forEach(cb=>{cb.checked=!!baseline.done[cb.dataset.item];styleStep(cb);});
+    $("#page-note").value=""; progress(); refreshTray();
+  });
+
+  (async function(){
+    try{
+      const r=await fetch("../state/round2_state.json?v="+Date.now());
+      if(r.ok){ const st=await r.json(); baseline={done:st.done||{},notes:st.notes||{}}; }
+    }catch(e){}
+    document.querySelectorAll("input[data-item]").forEach(cb=>{cb.checked=!!baseline.done[cb.dataset.item];styleStep(cb);});
+    const box=$("#merged-notes");
+    (baseline.notes[TASK]||[]).forEach(n=>{
+      const d=document.createElement("div"); d.className="note";
+      const m=document.createElement("div"); m.className="m"; m.textContent=(n.who||"?")+" · "+(n.when||"");
+      const b=document.createElement("div"); b.textContent=n.text||"";
+      d.appendChild(m); d.appendChild(b); box.appendChild(d);
+    });
+    progress(); refreshTray();
+  })();
+})();
+</script>
+</body>
+</html>

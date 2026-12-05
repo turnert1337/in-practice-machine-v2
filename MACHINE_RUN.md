@@ -49,9 +49,14 @@ A transformer blew ~50 min into the front half; Turner's mic fell to AirPods, he
 | 20 | iMessage round-2 link to the Jeremy thread (D23, chat) | ✅ 2026-12-05 11:09 | sent + verified in chat.db |
 | 21 | Scheduling-automation section (D5) | ✅ 2026-12-05 | Page §scheduling: Substack native scheduling now; v3/v4 goal on record |
 | 22 | RSS + Apple Podcasts section for Turner (D18) | ✅ 2026-12-05 | Page §rss + `reports/06` |
+| 23 | Interaction layer: comments rail (select-text → note), shared live checklists side-by-side, per-person top-3 priorities, round stepper w/ prominent round-1 button | ✅ 2026-12-05 | `machinery/report_interaction_protocol.md` + `docs/state/round2_state.json`; writes via `[note]`/`[sync]` issues, agents merge to main |
+| 24 | Task sub-reports: t1 ship-5EA + t2 stage-5EB step-throughs; t2 two-phase w/ ⏳→🔔 waiting tag + calendar reminder Mon Dec 7 9:15 ET | ✅ 2026-12-05 | `docs/tasks/t1_ship_5ea.html` · `t2_stage_5eb.html` |
+| 25 | VO moved off round 2 into dedicated report: flow strips, take-1/take-2 buttons, bridges v2 (formal sting+transition style), formal platform chapters, validation gate | ✅ 2026-12-05 | `docs/tasks/t4_vo_takes.html` + `scripts/s6_vo_scripts.md` v2 section; Turner's recorded takes not yet located — see page callout |
+| 26 | Agent interop installed for Jeremy's machine: operating manual, worktree/push rules, proof-of-life smoke test, task write-up convention; v3 UX notes file | ✅ 2026-12-05 | Protocol §"How to operate" + `machinery/v3_screen_notes.md` + README "agents start here" |
 
 ## How to clone this for v3
-1. Copy the repo, empty `transcripts/`, `reports/`, `snippets/`, `scripts/recordings/`; keep `machinery/`, `music/`, `docs/` skeleton, this file's structure.
+0. **Read `machinery/v3_screen_notes.md` and `machinery/report_interaction_protocol.md` first.** The interaction layer (comments rail, shared checklists, `[note]`/`[sync]` issue sync, task sub-reports, waiting tags, validation gates, proof-of-life) is a standing feature of every report round, and the screen notes are operator lessons v3 must inherit.
+1. Copy the repo, empty `transcripts/`, `reports/`, `snippets/`, `scripts/recordings/`; keep `machinery/`, `music/`, `docs/` skeleton, this file's structure. Seed a fresh `docs/state/roundN_state.json` per round.
 2. Pre-session: write the call sheet + close-out section (Round 1), publish via `publish_vN.sh` (operator runs it — agent is permission-blocked on repo-create, by design).
 3. Post-session: follow this checklist top to bottom. The trigger word is whatever is declared at the top of tape — scan for the declaration first, never assume.
 4. v3 should exist only to manage session 7; v2 carries sessions 5+6 to completion (on-tape directive ~72:00).

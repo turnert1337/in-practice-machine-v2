@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VO Takes &amp; Bridges</title>
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#ffffff; --fg:#23211c; --muted:#6f6a5e; --line:#e3dfd4;
+  --accent:#2d6b8a; --accent-soft:#dcebf2; --green:#3d7a4e; --amber:#b58020; --idle:#9a958a;
+  --mono:"SF Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141619; --panel:#1d2126; --fg:#e8eaed; --muted:#949ba3; --line:#30363c;
+  --accent:#5aa3c7; --accent-soft:#1f3340; --green:#6fb983; --amber:#d9a84e; --idle:#6b7178;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#141619; --panel:#1d2126; --fg:#e8eaed; --muted:#949ba3; --line:#30363c;
+  --accent:#5aa3c7; --accent-soft:#1f3340; --green:#6fb983; --amber:#d9a84e; --idle:#6b7178;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Charter,Georgia,serif;padding:0 16px 120px}
+.wrap{max-width:760px;margin:0 auto}
+header{padding:26px 0 8px}
+h1{font-size:1.45rem;margin:0}
+h2{font-size:1.08rem;margin:32px 0 8px;border-bottom:2px solid var(--accent);display:inline-block;padding-bottom:2px}
+h3{font-size:1rem;margin:20px 0 8px}
+.sub{color:var(--muted);margin:4px 0 0;font-size:.92rem}
+a{color:var(--accent)}
+.mono{font-family:var(--mono);font-size:.82rem}
+.muted{color:var(--muted)}
+.btn{display:inline-block;font-family:var(--mono);font-size:.78rem;border:1px solid var(--accent);color:var(--accent);background:none;border-radius:6px;padding:6px 12px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--accent-soft)}
+.btn.primary{background:var(--accent);color:#fff}
+.pill{font-family:var(--mono);font-size:.7rem;border-radius:99px;padding:2px 9px;white-space:nowrap;color:#fff}
+.pill.amber{background:var(--amber)} .pill.green{background:var(--green)} .pill.blue{background:var(--accent)} .pill.idle{background:var(--idle)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.callout{border-left:3px solid var(--amber);padding:8px 14px;margin:12px 0;background:var(--panel);border-radius:0 8px 8px 0;font-size:.92rem}
+.take{margin:22px 0;border-top:1px solid var(--line);padding-top:4px}
+.rec-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.rec-row .name{font-family:var(--mono);font-size:.8rem;min-width:8.5em}
+.rec-state{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.rec-row label{font-family:var(--mono);font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:5px;margin-left:auto}
+.rec-row input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}
+/* the "where does this VO go" strip */
+.strip{display:flex;gap:3px;margin:10px 0 6px;font-family:var(--mono);font-size:.62rem;line-height:1.3;align-items:stretch}
+.strip .seg{border:1px solid var(--line);border-radius:5px;padding:4px 7px;background:var(--panel);color:var(--muted);flex:1;min-width:0;text-align:center;overflow-wrap:break-word}
+.strip .seg b{display:block;color:var(--fg);font-weight:600}
+.strip .seg.vo{background:var(--accent);border-color:var(--accent);color:#fff;flex:1.15}
+.strip .seg.vo b{color:#fff}
+.strip .seg.music{background:var(--accent-soft);color:var(--fg);flex:none;width:5.2em}
+blockquote.vo{border-left:3px solid var(--accent);margin:6px 0 2px;padding:4px 14px;color:var(--fg);font-size:.95rem;background:var(--panel);border-radius:0 8px 8px 0}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tscroll{overflow-x:auto}
+td input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}
+audio{width:100%;margin-top:6px}
+textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font:inherit;font-size:.9rem;padding:8px 10px}
+#tray{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--panel);border-top:2px solid var(--accent);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:none}
+#tray.on{display:block}
+#tray .in{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#tray .cnt{font-family:var(--mono);font-size:.78rem}
+.note{border-left:3px solid var(--accent);padding:3px 10px;margin:8px 0;font-size:.88rem;background:var(--panel);border-radius:0 6px 6px 0}
+.note .m{font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>VO takes &amp; bridges <span class="pill amber" id="progress-pill">0/17 delivered</span></h1>
+  <p class="sub">Every narration take for sessions 5 + 6, moved off the formal round-2 report into this dedicated task report. Each take shows a <b>strip of where it lands in the episode</b> — glance at it, then hit <b>take 1</b>, read, hit <b>take 2</b>, read again. Save both files; the machine splices around a clutchy read. <a href="../index.html">← back to the round 2 report</a></p>
+</header>
+
+<div class="callout"><b>Where your recorded takes stand:</b> Turner reports takes are recorded — but no files have landed yet. The machine searched <span class="mono">scripts/recordings/</span>, Downloads, Desktop, the Riverside media library, and Voice Memos. If you recorded on the old recorder and didn't hit <b>save</b>, the audio only exists in that browser tab. <b>Hit save on each take</b> (downloads a named file), then drop the files in <span class="mono">scripts/recordings/</span> or just tell the agent where they are. Intros and outros recorded against the current scripts stay good. <b>Bridges have new scripts below (v2, formal)</b> — any bridge recorded against the old wording gets re-read.</div>
+
+<div class="card">
+<h3>The new bridge style — formal chapter transitions</h3>
+<p style="font-size:.92rem">Per Turner: bridges now work like the previous narrator's — a <b>music sting</b> signals end-of-chapter, then the narrated bridge: <i>"that sums up this idea; next, we look at this one."</i> Assembly order at every chapter boundary: <b>chapter ends → sting (~2–3 s, cut from the chosen theme) → bridge VO → next chapter</b>. The sting isn't read aloud — it's in the strip so you can hear it in your head; pause one beat, then start. This also feeds the formal <a href="#chapters">chapter markers</a> the platforms get.</p>
+</div>
+
+<h2>Session 5 · Episode A — publishes TODAY <span class="pill amber">4 takes</span></h2>
+
+<div class="take">
+<div class="rec-row"><span class="name">S5 A-1 · intro</span><button class="btn rec" data-take="S5_A-1_intro_t1">● take 1</button><button class="btn rec" data-take="S5_A-1_intro_t2">● take 2</button><span class="rec-state"></span><label><input type="checkbox" data-item="voS5A1"> delivered</label></div>
+<div class="strip"><span class="seg music">♪ intro music</span><span class="seg vo"><b>THIS VO</b>cold open</span><span class="seg"><b>Ch 1</b>the producer, hired &amp; named</span></div>
+<blockquote class="vo">This is In Practice, with Jeremy and Turner. Two guys who run small armies of AI agents, comparing notes every couple of weeks.<br><br>This episode: we hire a producer and name it like a dog. Jeremy staffs a human resources department where nobody's human. And I tell the story of the time I ran twelve thousand agents to reproduce a psychology study.<br><br>Also — we heard you on the intro music. It's been toned down. You're welcome.</blockquote>
+</div>
+
+<div class="take">
+<div class="rec-row"><span class="name">S5 A-2 · bridge v2</span><button class="btn rec" data-take="S5_A-2_bridge_t1">● take 1</button><button class="btn rec" data-take="S5_A-2_bridge_t2">● take 2</button><span class="rec-state"></span><label><input type="checkbox" data-item="voS5A2"> delivered</label></div>
+<div class="strip"><span class="seg"><b>Ch 1</b>the producer</span><span class="seg music">♪ sting</span><span class="seg vo"><b>THIS VO</b>bridge</span><span class="seg"><b>Ch 2</b>agent HR department</span></div>
+<blockquote class="vo">That sums up chapter one — the producer, hired and named. Chapter two: the question somebody asked last episode. How do you actually build an agent HR department? Jeremy went first — sixty-eight employees, none of them with a pulse.</blockquote>
+</div>
+
+<div class="take">
+<div class="rec-row"><span class="name">S5 A-3 · bridge v2</span><button class="btn rec" data-take="S5_A-3_bridge_t1">● take 1</button><button class="btn rec" data-take="S5_A-3_bridge_t2">● take 2</button><span class="rec-state"></span><label><input type="checkbox" data-item="voS5A3"> delivered</label></div>
+<div class="strip"><span class="seg"><b>Ch 2</b>HR department</span><span class="seg music">♪ sting</span><span class="seg vo"><b>THIS VO</b>bridge</span><span class="seg"><b>Ch 3</b>the whole org chart</span></div>
+<blockquote class="vo">And that's the HR department. Last chapter: the whole org chart — why would anyone want hundreds of these things in the first place?</blockquote>
+</div>
+
+<div class="take">
+<div class="rec-row"><span class="name">S5 A-4 · outro</span><button class="btn rec" data-take="S5_A-4_outro_t1">● take 1</button><button class="btn rec" data-take="S5_A-4_outro_t2">● take 2</button><span class="rec-state"></span><label><input type="checkbox" data-item="voS5A4"> delivered</label></div>
+<div class="strip"><span class="seg"><b>Ch 3</b>the whole org chart</span><span class="seg vo"><b>THIS VO</b>outro</span><span class="seg music">♪ outro music</span></div>
+<blockquote class="vo">That's the first half of this session — the second drops automatically next Saturday. Which is sort of the whole point of the machine we keep talking about.<br><br>If you want the longer written version of any of this, I write at Lossy on Substack, when I write.<br><br>In Practice, with Jeremy and Turner. I'm Turner.</blockquote>
+</div>
+
+<h2>Session 5 · Episode B — Monday Dec 7 <span class="pill amber">4 takes</span></h2>
+
+<div class="take">
+<div class="rec-row"><span class="name">S5 B-1 · intro</span><button class="btn rec" data-take="S5_B-1_intro_t1">● take 1</button><button class="btn rec" data-take="S5_B-1_intro_t2">● take 2</button><span class="rec-state"></span><label><input type="checkbox" data-item="voS5B1"> delivered</label></div>
+<div class="strip"><span class="seg music">♪ intro music</span><span class="seg vo"><b>THIS VO</b>cold open</span><span class="seg"><b>Ch 1</b>rocket ship or bubble</span></div>
+<blockquote class="vo">This is In Practice, with Jeremy and Turner — second episode from the same Saturday morning, because one conversation turned out to be two weeks of podcast.<br><br>This one's about money and trust. Anthropic went public, and we both run businesses on their subscription, so: rocket ship or bubble? Then — why managing agents stops being coaching and turns into measurement. And what happened when Jeremy gave his agents recess.</blockquote>
+</div>
+
+<div class="take">
+<div class="rec-row"><span class="name">S5 B-2 · bridge v2</span><button class="btn rec" data-take="S5_B-2_bridge_t1">● take 1</button><button class="btn rec" data-take="S5_B-2_bridge_t2">● take 2</button><span class="rec-state"></span><label><input type="checkbox" data-item="voS5B2"> delivered</label></div>
+<div class="strip"><span class="seg"><b>Ch 1</b>rocket ship or bubble</span><span class="seg music">♪ sting</span><span class="seg vo"><b>THIS VO</b>bridge</span><span class="seg"><b>Ch 2</b>trust → measurement</span></div>
+<blockquote class="vo">That closes the market chapter — rocket ship or bubble, hold your ticket. Chapter two: trust. How do you come to rely on a system you didn't watch build itself?</blockquote>
+</div>
+
+<div class="take">
+<div class="rec-row"><span class="name">S5 B-3 · bridge v2</span><button class="btn rec" data-take="S5_B-3_bridge_t1">● take 1</button><button class="btn rec" data-take="S5_B-3_bridge_t2">● take 2</button><span class="rec-state"></span><label><input type="checkbox" data-item="voS5B3"> delivered</label></div>
+<div class="strip"><span class="seg"><b>Ch 2</b>trust → measurement</span><span class="seg music">♪ sting</span><span class="seg vo"><b>THIS VO</b>bridge</span><span class="seg"><b>Ch 3</b>recess</span></div>
+<blockquote class="vo">That sums up trust — and trust ends in measurement. Last chapter: recess. Jeremy built a lab to study what his agents do when you tell them to go play.</blockquote>
+</div>
+
+<div class="take">
+<div class="rec-row"><span class="name">S5 B-4 · outro</span><button class="btn rec" data-take="S5_B-4_outro_t1">● take 1</button><button class="btn rec" data-take="S5_B-4_outro_t2">● take 2</button><span class="rec-state"></span><label><input type="checkbox" data-item="voS5B4"> delivered</label></div>
+<div class="strip"><span class="seg"><b>Ch 3</b>recess</span><span class="seg vo"><b>THIS VO</b>outro</span><span class="seg music">♪ outro music</span></div>
+<blockquote class="vo">That's the session. We record again in two weeks, and the machine that cut this episode will cut that one too — slightly better, if it's doing its job.<br><br>Longer written versions live at Lossy on Substack. In Practice, with Jeremy and Turner. I'm Turner.</blockquote>
+</div>
+
+<h2>Session 6 · Episode A — Monday Dec 14 <span class="pill idle">5 takes</span></h2>
+
+<div class="take">
+<div class="rec-row"><span class="name">S6 A-1 · intro</span><button class="btn rec" data-take="S6_A-1_intro_t1">● take 1</button><button class="btn rec" data-take="S6_A-1_intro_t2">● take 2</button><span class="rec-state"></span><label><input type="checkbox" data-item="voS6A1"> delivered</label></div>
+<div class="strip"><span class="seg music">♪ intro music</span><span class="seg vo"><b>THIS VO</b>cold open</span><span class="seg"><b>Ch 1</b>the first intern</span></div>
+<blockquote class="vo">This is In Practice, with Jeremy and Turner. Two guys who run small armies of AI agents, comparing notes every couple of weeks.<br><br>This episode: my mother-in-law trains her first intern — it's a computer. I confess my project list to an agent and it tells me to icebox seventeen things. Jeremy reviews his year with an advisory board he built out of AI personas. And we end on the dial that turns information up and down like video resolution.</blockquote>
+</div>
+
+<div class="take">
+<div class="rec-row"><span class="name">S6 A-2 · bridge v2</span><button class="btn rec" data-take="S6_A-2_bridge_t1">● take 1</button><button class="btn rec" data-take="S6_A-2_bridge_t2">● take 2</button><span class="rec-state"></span><label><input type="checkbox" data-item="voS6A2"> delivered</label></div>
+<div class="strip"><span class="seg"><b>Ch 1</b>the first intern</span><span class="seg music">♪ sting</span><span class="seg vo"><b>THIS VO</b>bridge</span><span class="seg"><b>Ch 2</b>the confession booth</span></div>
+<blockquote class="vo">That sums up chapter one — the first intern. Chapter two: the tables turn, and the agent starts coaching back.</blockquote>
+</div>
+
+<div class="take">
+<div class="rec-row"><span class="name">S6 A-3 · bridge v2</span><button class="btn rec" data-take="S6_A-3_bridge_t1">● take 1</button><button class="btn rec" data-take="S6_A-3_bridge_t2">● take 2</button><span class="rec-state"></span><label><input type="checkbox" data-item="voS6A3"> delivered</label></div>
+<div class="strip"><span class="seg"><b>Ch 2</b>the confession booth</span><span class="seg music">♪ sting</span><span class="seg vo"><b>THIS VO</b>bridge</span><span class="seg"><b>Ch 3</b>the advisory board</span></div>
+<blockquote class="vo">That closes the confession booth — a coach, not a twin. Chapter three: Jeremy doesn't stop at one coach. He builds the whole advisory board.</blockquote>
+</div>
+
+<div class="take">
+<div class="rec-row"><span class="name">S6 A-4 · bridge v2</span><button class="btn rec" data-take="S6_A-4_bridge_t1">● take 1</button><button class="btn rec" data-take="S6_A-4_bridge_t2">● take 2</button><span class="rec-state"></span><label><input type="checkbox" data-item="voS6A4"> delivered</label></div>
+<div class="strip"><span class="seg"><b>Ch 3</b>the advisory board</span><span class="seg music">♪ sting</span><span class="seg vo"><b>THIS VO</b>bridge</span><span class="seg"><b>Ch 4</b>the resolution dial</span></div>
+<blockquote class="vo">And that's the board. Last chapter: the dial underneath all of it — resolution.</blockquote>
+</div>
+
+<div class="take">
+<div class="rec-row"><span class="name">S6 A-5 · outro</span><button class="btn rec" data-take="S6_A-5_outro_t1">● take 1</button><button class="btn rec" data-take="S6_A-5_outro_t2">● take 2</button><span class="rec-state"></span><label><input type="checkbox" data-item="voS6A5"> delivered</label></div>
+<div class="strip"><span class="seg"><b>Ch 4</b>the resolution dial</span><span class="seg vo"><b>THIS VO</b>outro</span><span class="seg music">♪ outro music</span></div>
+<blockquote class="vo">That's the first half of this session — the second drops the Monday after this one. Longer written versions live at Lossy on Substack. In Practice, with Jeremy and Turner. I'm Turner.</blockquote>
+</div>
+
+<h2>Session 6 · Episode B — Monday Dec 21 <span class="pill idle">4 takes</span></h2>
+
+<div class="take">
+<div class="rec-row"><span class="name">S6 B-1 · intro</span><button class="btn rec" data-take="S6_B-1_intro_t1">● take 1</button><button class="btn rec" data-take="S6_B-1_intro_t2">● take 2</button><span class="rec-state"></span><label><input type="checkbox" data-item="voS6B1"> delivered</label></div>
+<div class="strip"><span class="seg music">♪ intro music</span><span class="seg vo"><b>THIS VO</b>cold open</span><span class="seg"><b>Ch 1</b>the recording that almost died</span></div>
+<blockquote class="vo">This is In Practice, with Jeremy and Turner — second episode from the same Saturday, and this one almost didn't happen: a transformer blew outside my office halfway through the session. You'll hear us pick up right after.<br><br>This episode: why my next agent gets a phone line and calls me. Jeremy designs an AI manager that phones the sales team so nobody ever opens the CRM again. Context windows, and the bathtub curve that explains them. And at the end — we finally name the thing.</blockquote>
+</div>
+
+<div class="take">
+<div class="rec-row"><span class="name">S6 B-2 · bridge v2</span><button class="btn rec" data-take="S6_B-2_bridge_t1">● take 1</button><button class="btn rec" data-take="S6_B-2_bridge_t2">● take 2</button><span class="rec-state"></span><label><input type="checkbox" data-item="voS6B2"> delivered</label></div>
+<div class="strip"><span class="seg"><b>Ch 2</b>an agent with a phone line</span><span class="seg music">♪ sting</span><span class="seg vo"><b>THIS VO</b>bridge</span><span class="seg"><b>Ch 3</b>context discipline</span></div>
+<blockquote class="vo">That sums up the phone line — push, not pull. Chapter three: context, and the discipline that makes an always-on agent possible.</blockquote>
+<p class="muted" style="font-size:.8rem;margin:4px 0 0">Chapters 1 → 2 run together on a hard cut (the transformer story hands straight into the phone line) — no bridge there by design.</p>
+</div>
+
+<div class="take">
+<div class="rec-row"><span class="name">S6 B-3 · bridge v2</span><button class="btn rec" data-take="S6_B-3_bridge_t1">● take 1</button><button class="btn rec" data-take="S6_B-3_bridge_t2">● take 2</button><span class="rec-state"></span><label><input type="checkbox" data-item="voS6B3"> delivered</label></div>
+<div class="strip"><span class="seg"><b>Ch 3</b>context discipline</span><span class="seg music">♪ sting</span><span class="seg vo"><b>THIS VO</b>bridge</span><span class="seg"><b>Ch 4</b>naming it</span></div>
+<blockquote class="vo">That closes context — the bathtub curve and everything in it. One chapter left: the thing needs a name.</blockquote>
+</div>
+
+<div class="take">
+<div class="rec-row"><span class="name">S6 B-4 · outro</span><button class="btn rec" data-take="S6_B-4_outro_t1">● take 1</button><button class="btn rec" data-take="S6_B-4_outro_t2">● take 2</button><span class="rec-state"></span><label><input type="checkbox" data-item="voS6B4"> delivered</label></div>
+<div class="strip"><span class="seg"><b>Ch 4</b>naming it</span><span class="seg vo"><b>THIS VO</b>outro</span><span class="seg music">♪ outro music</span></div>
+<blockquote class="vo">That's the session. We record again in two weeks, and the machine that cut this episode will cut the next one too — a little better, if it's doing its job. Longer written versions live at Lossy on Substack. In Practice, with Jeremy and Turner. I'm Turner.</blockquote>
+</div>
+
+<h2 id="chapters">Formal chapters — baked in for the platforms</h2>
+<div class="card">
+<p style="font-size:.92rem">Each episode ships with <b>formal chapter markers</b>: embedded in the MP3 at export (ID3 chapters — Apple Podcasts and most apps render them) <b>and</b> written as timestamps in the show notes (Spotify and everything else parse those). The sting + bridge above <i>is</i> the audible chapter boundary; these are the markers that make it official. Titles below are <b>proposals — sign off with the episode titles</b>; exact timestamps are set at assembly.</p>
+<div class="tscroll"><table>
+<tr><th>Episode</th><th>Proposed chapters</th></tr>
+<tr><td class="mono">5EA</td><td>1 · The producer, hired and named &nbsp;→&nbsp; 2 · The agent HR department &nbsp;→&nbsp; 3 · The whole org chart</td></tr>
+<tr><td class="mono">5EB</td><td>1 · Rocket ship or bubble &nbsp;→&nbsp; 2 · Trust, then measurement &nbsp;→&nbsp; 3 · Recess</td></tr>
+<tr><td class="mono">6EA</td><td>1 · The first intern &nbsp;→&nbsp; 2 · The confession booth &nbsp;→&nbsp; 3 · The advisory board &nbsp;→&nbsp; 4 · The resolution dial</td></tr>
+<tr><td class="mono">6EB</td><td>1 · The recording that almost died &nbsp;→&nbsp; 2 · An agent with a phone line &nbsp;→&nbsp; 3 · Context discipline &nbsp;→&nbsp; 4 · Naming it</td></tr>
+</table></div>
+</div>
+
+<h2 id="validate">Things to validate — the gate at the end</h2>
+<div class="card">
+<p style="font-size:.92rem">Per episode, before and after it ships. <b>Machine</b> rows run automatically at assembly/publish; <b>Turner</b> rows are ear-and-eyes checks; <b>either</b> means you or the machine/team — first one there ticks it. Ticks sync to the repo like every other checkbox (Save bar below).</p>
+<div class="tscroll"><table>
+<tr><th>✓</th><th>Check</th><th>Who</th></tr>
+<tr><td><input type="checkbox" data-item="t4v1"></td><td>VO seams verified word-level + ending QA on the final render</td><td>machine, at assembly</td></tr>
+<tr><td><input type="checkbox" data-item="t4v2"></td><td>Sting + bridge placement sounds intentional at every chapter boundary</td><td>Turner, final listen</td></tr>
+<tr><td><input type="checkbox" data-item="t4v3"></td><td>Chapter markers embedded in the MP3 + timestamps in show notes</td><td>machine, at export</td></tr>
+<tr><td><input type="checkbox" data-item="t4v4"></td><td>Chapters actually render (Apple Podcasts chapter list · Spotify timestamp chapters)</td><td>either, after publish</td></tr>
+<tr><td><input type="checkbox" data-item="t4v5"></td><td>Levels consistent across VO / music / speech on the final render</td><td>machine renders · Turner ear-checks</td></tr>
+<tr><td><input type="checkbox" data-item="t4v6"></td><td>The podcast landed: post live, player plays the right audio, feed enclosure present, Spotify picked it up</td><td>either (5EA: today · 5EB: Mon Dec 7 — calendar reminder set)</td></tr>
+<tr><td><input type="checkbox" data-item="t4v7"></td><td><span class="mono">publication_calendar.md</span> updated with publish + verification details</td><td>machine</td></tr>
+</table></div>
+</div>
+
+<p style="margin-top:18px"><b>Note to the machine</b> (goes with your next Save):</p>
+<textarea id="page-note" placeholder="where the files are, which takes are clutchy, anything else…"></textarea>
+
+<div id="merged-notes"></div>
+
+<footer>Part of <a href="../index.html">In Practice Machine v2 · round 2</a> · syncs via the <a href="https://github.com/turnert1337/in-practice-machine-v2/blob/main/machinery/report_interaction_protocol.md" target="_blank" rel="noopener">report interaction protocol</a> · publish stays human</footer>
+</div>
+
+<div id="tray"><div class="in">
+  <span class="cnt" id="tray-cnt"></span>
+  <a class="btn primary" id="tray-save" target="_blank" rel="noopener">save → opens GitHub, hit “Submit”</a>
+  <button class="btn" id="tray-discard">discard</button>
+  <span class="muted" style="font-size:.78rem">the machine merges it to main — then it shows ✓ for both of you</span>
+</div></div>
+
+<script>
+/* ---- recorder (same mechanism that ran on v1; two takes per block) ---- */
+(function(){
+  let mediaRec=null, chunks=[], activeBtn=null;
+  document.querySelectorAll(".rec").forEach(btn=>{
+    btn.addEventListener("click", async ()=>{
+      const state = btn.parentElement.querySelector(".rec-state");
+      const takeNo = btn.dataset.take.slice(-2)==="t2" ? "take 2" : "take 1";
+      if(mediaRec && mediaRec.state==="recording"){
+        if(btn!==activeBtn) return;
+        mediaRec.stop(); return;
+      }
+      try{
+        const stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false}});
+        const mime = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "audio/mp4";
+        mediaRec = new MediaRecorder(stream,{mimeType:mime});
+        chunks=[]; activeBtn=btn;
+        mediaRec.ondataavailable = e=>chunks.push(e.data);
+        mediaRec.onstop = ()=>{
+          stream.getTracks().forEach(t=>t.stop());
+          const blob = new Blob(chunks,{type:mime});
+          const ext = mime.includes("webm")?"webm":"m4a";
+          const url = URL.createObjectURL(blob);
+          const old = btn.closest(".take").querySelector("audio[data-take='"+btn.dataset.take+"']");
+          if(old){ old.remove(); }
+          const oldDl = btn.parentElement.querySelector("a[data-take='"+btn.dataset.take+"']");
+          if(oldDl){ oldDl.remove(); }
+          const player = document.createElement("audio");
+          player.controls=true; player.src=url; player.dataset.take=btn.dataset.take;
+          btn.parentElement.insertAdjacentElement("afterend", player);
+          const dl = document.createElement("a");
+          dl.className="btn"; dl.textContent="save "+btn.dataset.take+"."+ext;
+          dl.href=url; dl.download=btn.dataset.take+"."+ext; dl.dataset.take=btn.dataset.take;
+          btn.parentElement.appendChild(dl);
+          btn.textContent="● redo "+takeNo;
+          state.textContent="listen back, then SAVE — unsaved takes die with the tab";
+        };
+        mediaRec.start();
+        btn.textContent="■ stop"; state.textContent=takeNo+" recording…";
+      }catch(err){ state.textContent="mic unavailable: "+err.name; }
+    });
+  });
+})();
+
+/* ---- shared state + sync (protocol: machinery/report_interaction_protocol.md) ---- */
+(function(){
+  const REPO="turnert1337/in-practice-machine-v2", TASK="t4";
+  let baseline={done:{},notes:{}};
+  const $=s=>document.querySelector(s);
+  const DELIV=17;
+
+  function progress(){
+    const vo=[...document.querySelectorAll("input[data-item^='voS']")];
+    const d=vo.filter(c=>c.checked).length;
+    const pill=$("#progress-pill"); pill.textContent=d+"/"+DELIV+" delivered";
+    pill.className="pill "+(d===DELIV?"green":(d?"blue":"amber"));
+  }
+  function pending(){
+    const toggles=[];
+    document.querySelectorAll("input[data-item]").forEach(cb=>{
+      if(cb.checked!==!!baseline.done[cb.dataset.item]){
+        const row=cb.closest(".rec-row"), tr=cb.closest("tr");
+        const label=row?row.querySelector(".name").textContent:(tr?tr.cells[1].textContent.slice(0,80):cb.dataset.item);
+        toggles.push({id:cb.dataset.item,checked:cb.checked,label:label});
+      }
+    });
+    const note=$("#page-note").value.trim();
+    return {toggles,note,n:toggles.length+(note?1:0)};
+  }
+  function refreshTray(){
+    const p=pending(), tray=$("#tray");
+    tray.classList.toggle("on",p.n>0);
+    if(!p.n) return;
+    $("#tray-cnt").textContent=p.n+" staged change"+(p.n>1?"s":"");
+    let who="Turner";
+    try{ who=localStorage.getItem("ipm_who")||"Turner"; }catch(e){}
+    let body="<!-- ipm:v1 kind=sync round=2 -->\n**Who:** "+who+"\n\n";
+    if(p.toggles.length) body+="**Checklist:**\n"+p.toggles.map(t=>"- ["+(t.checked?"x":" ")+"] `"+t.id+"` "+t.label).join("\n")+"\n\n";
+    if(p.note) body+="**Item notes:**\n- `"+TASK+"`: "+p.note+"\n";
+    $("#tray-save").href="https://github.com/"+REPO+"/issues/new?title="+
+      encodeURIComponent("[sync] round 2 checklist — "+who+" ("+p.n+") · "+TASK+" VO")+
+      "&body="+encodeURIComponent(body);
+  }
+  document.querySelectorAll("input[data-item]").forEach(cb=>cb.addEventListener("change",()=>{progress();refreshTray();}));
+  $("#page-note").addEventListener("input",refreshTray);
+  $("#tray-discard").addEventListener("click",()=>{
+    document.querySelectorAll("input[data-item]").forEach(cb=>{cb.checked=!!baseline.done[cb.dataset.item];});
+    $("#page-note").value=""; progress(); refreshTray();
+  });
+
+  (async function(){
+    try{
+      const r=await fetch("../state/round2_state.json?v="+Date.now());
+      if(r.ok){ const st=await r.json(); baseline={done:st.done||{},notes:st.notes||{}}; }
+    }catch(e){}
+    document.querySelectorAll("input[data-item]").forEach(cb=>{cb.checked=!!baseline.done[cb.dataset.item];});
+    const box=$("#merged-notes");
+    (baseline.notes[TASK]||[]).forEach(n=>{
+      const d=document.createElement("div"); d.className="note";
+      const m=document.createElement("div"); m.className="m"; m.textContent=(n.who||"?")+" · "+(n.when||"");
+      const b=document.createElement("div"); b.textContent=n.text||"";
+      d.appendChild(m); d.appendChild(b); box.appendChild(d);
+    });
+    progress(); refreshTray();
+  })();
+})();
+</script>
+</body>
+</html>
