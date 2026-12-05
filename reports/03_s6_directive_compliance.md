@@ -1,0 +1,39 @@
+# Session 6 — tic-tac directive scan & compliance list
+
+Trigger word **tic-tac**, declared on tape at back-half 64:32 ("the agent's listening, tic-tac, agent listen now"). Front half (55:24): zero directives. All directives fall in back half 64:32–99:04. Transcript line refs are `transcripts/session6_back_raw.txt`.
+
+Legend: ☐ open · ◐ in progress · ✅ done · ➡ deferred by design (on-tape) · 🚫 explicitly *not* a directive
+
+| # | Time | Directive (paraphrase; verbatim anchor quoted) | Status |
+|---|---|---|---|
+| D1 | 66:09 | Execute as much as possible; add a **Round-2 "processing report" section/button** to the page: deliverables for review ("riverside relinks to the episodes"), plus everything the machine needs from the humans to close out | ◐ |
+| D2 | 66:09, 74:05 | **VO record buttons**: "a button to record the intro script that you'll write out for me" — every VO script Turner must record gets a click-to-record button, labeled by episode; he'll read each twice so clutchy spots can be hacked together | ◐ |
+| D3 | 68:17 | Naming: today = **session 6** even where notes said "session five"; "make sure that confusion's papered over." v2 manages sessions 5 **and** 6 | ✅ (this repo's docs use S5/S6 consistently) |
+| D4 | 69:32–73:40 | **Publishing calendar (agreed on tape, Jeremy's buffer amendment adopted):** S5 Ep A → today Sat Dec 5 · S5 Ep B → Mon Dec 8 ("Monday the seventh" said on tape; the Monday is Dec 7 ... calendar check: Dec 7 2026 is a Monday — use Dec 7) · S6 Ep A → Mon Dec 14 · S6 Ep B → Mon Dec 21 (next recording Sat Dec 19). Artifact manages "is it prepped? is it ready to go automated?" | ◐ page tracks it |
+| D5 | 69:59–70:42 | Round-2 report: **section on how to schedule a podcast to go live automatically** (simply), + clear signal that v3/v4 automate it | ☐ |
+| D6 | 73:40 | v3 exists only to manage session 7; **v2 completes S5+S6** | ✅ encoded in MACHINE_RUN.md |
+| D7 | 74:36 | Weigh-in A closed: **tic-tac works** acoustically — adopted this session | ✅ |
+| D8 | 75:02–76:18 | **Music:** Options 2 & 3 rejected on tape ("option two is hurting me… option two, option three are immediately I hate this"); Option 1 "could sound like our thing"; Jeremy to generate a new Suno batch (voice removed). Pick remains open: Option 1 is the fallback | ◐ |
+| D9 | 76:18 | Page gets an **explicit section for Jeremy to upload music files** (or direct his agent to the repo) | ☐ |
+| D10 | 76:47–77:14 | **All repos/versions carry a progress tracker at the top** (simple left-right, percents, incl. "planned / not recorded" states); structure all notes so any future repo copy picks up without feedback ever being repeated | ◐ MACHINE_RUN.md + page header |
+| D11 | 77:43–78:26 | **Substack queue:** outline *Complexity Gradients* (dialing up the resolution of information) and *Push versus Pull* ("crossing the push-first-pull Rubicon") → put in the Substack machine | ☐ |
+| D12 | 78:59 | Add *Sentient Infrastructure* to the queue + outline what it could be. For **all** queued posts: move one step into research — canvas whether anyone else has already written them, **link findings for Turner to read** | ☐ |
+| D13 | 83:21–84:55 | **Shorts conveyor:** round 2 only needs a spot for Jeremy to link his successful shorts (agent-maturity short ≈1,700 impressions, 96% outside network; compounding-leverage short wasn't pushed). The ranked ~5 pitch list (match market-proven format + graphics-friendly ideas + topical fit, with audience research) is a **third follow-up**, after the examples land | ➡ round 3; round-2 slot ☐ |
+| D14 | 87:33–88:29 | **Handoff contract:** machine produces shorts *pitches*; Jeremy's machine owns everything after (his judgment, possibly re-recording) | ✅ noted in page + this report |
+| D15 | 88:29 | Long-term machine-mashing vision: **"this is not a direction for tic tac"** | 🚫 logged only |
+| D16 | 96:19 | Make the **rounds-of-reports model explicit at the top of the page**: page 1 = round 1; round 2 = the machine helping do everything above | ☐ |
+| D17 | 96:46 | **Cut the podcasts now**, present click-and-play on round 2; VO tracks not recorded yet — prep everything anyway | ◐ |
+| D18 | 96:46 | Round-2 section: **how to get into the RSS feed and Apple Podcasts properly** — addressed to Turner ("that's Turner talking in case there's any question") | ☐ |
+| D19 | 97:16 | Top of page: **progress bar in percents** + a checklist split "things for Jeremy to do / things for Turner to do" (transcript reads "things for charity to do" — read as *Jeremy*; flag if wrong) | ☐ |
+| D20 | 97:16–97:45 | If record/upload can't work on GitHub Pages, say how to do it — **issuing a separate Claude artifact linked from the Pages page is pre-approved** | ☐ (recorder ships as linked artifact if needed) |
+| D21 | 98:39 | FYI: multiple Turner tracks from the outage (mapped — see MACHINE_RUN.md). **Normalize voice levels in Riverside ahead of time this time** ("it was just literally just like magic audio") | ◐ |
+
+## Non-directive trigger mentions (for the record)
+- 64:53 / 64:55 — declaration + Jeremy's laugh ("Tic tac. That's that's funny.")
+- 88:29 — "this isn't a direction for Kit Kat, but or tic tac" — explicitly excluded (D15).
+- ~28:xx (back half) — Kit Kat retrospective from session 5, meta-discussion only.
+- Mis-hearings of the word ("tick tock" at 83:21) counted as tic-tac from context.
+
+## Known asks back to the humans (for the round-2 "needs from you" box)
+- **Turner:** record VO takes (buttons on page, read each twice) · listen/approve S5 A+B final trims · publish clicks (S5A today, S5B staged for Mon Dec 7) · RSS/Apple Podcasts setup (section D18 is written to him) · read the prior-art links on the three Substack outlines.
+- **Jeremy:** generate new Suno music batch (de-voiced) or bless Option 1 · upload music via the new section (D9) · link the two YouTube shorts (D13) so round 3 can build the pitch list · export S5 snippets (carried from session 5).
