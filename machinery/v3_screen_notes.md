@@ -31,3 +31,7 @@
 - **Shared writes with zero backend**: prefilled GitHub issues (`[note]`/`[sync]`) +
   agent merge to `docs/state/roundN_state.json` on main. See
   `machinery/report_interaction_protocol.md`.
+- **Close-out receipt is a formal motion**: every version report ends with a session
+  receipt — tokens (measured, not estimated), sub-agent count, which models ran which
+  motions, external-action counts. Template: v2's `reports/07_s6_session_receipt.md`.
+  Opened on day one, kept current, finalized at close-out.
