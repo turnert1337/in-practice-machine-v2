@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>In Practice Machine v2</title>
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#ffffff; --fg:#23211c; --muted:#6f6a5e; --line:#e3dfd4;
+  --accent:#2d6b8a; --accent-soft:#dcebf2; --green:#3d7a4e; --amber:#b58020; --idle:#9a958a;
+  --mono:"SF Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141619; --panel:#1d2126; --fg:#e8eaed; --muted:#949ba3; --line:#30363c;
+  --accent:#5aa3c7; --accent-soft:#1f3340; --green:#6fb983; --amber:#d9a84e; --idle:#6b7178;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#141619; --panel:#1d2126; --fg:#e8eaed; --muted:#949ba3; --line:#30363c;
+  --accent:#5aa3c7; --accent-soft:#1f3340; --green:#6fb983; --amber:#d9a84e; --idle:#6b7178;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Charter,Georgia,serif;padding:0 16px 80px}
+.wrap{max-width:880px;margin:0 auto}
+header{padding:28px 0 10px}
+h1{font-size:1.7rem;margin:0;letter-spacing:.2px}
+h1 .v{color:var(--accent);font-family:var(--mono);font-size:.9rem;vertical-align:super}
+.sub{color:var(--muted);margin:4px 0 0;font-size:.95rem}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
+nav a{font-family:var(--mono);font-size:.78rem;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:5px 11px;background:var(--panel)}
+nav a:hover{border-color:var(--accent);color:var(--accent)}
+h2{font-size:1.15rem;margin:40px 0 12px;border-bottom:2px solid var(--accent);display:inline-block;padding-bottom:2px}
+h3{font-size:1rem;margin:20px 0 8px}
+section{scroll-margin-top:64px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tscroll{overflow-x:auto}
+.mono{font-family:var(--mono);font-size:.82rem}
+.muted{color:var(--muted)}
+.pill{font-family:var(--mono);font-size:.7rem;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.done{background:var(--green);color:#fff}
+.wait{background:var(--amber);color:#fff}
+.todo{background:var(--idle);color:#fff}
+.gate{background:var(--accent);color:#fff}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.stage b{display:block;font-size:.83rem;margin-bottom:5px}
+.btn{display:inline-block;font-family:var(--mono);font-size:.78rem;border:1px solid var(--accent);color:var(--accent);background:none;border-radius:6px;padding:6px 12px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--accent-soft)}
+.btn.primary{background:var(--accent);color:#fff}
+audio{width:100%;margin-top:6px}
+details.sec{margin:0;border-bottom:1px solid var(--line)}
+details.sec>summary{list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;padding:16px 0;cursor:pointer;font-weight:normal}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:"▸";color:var(--accent);font-family:var(--mono);font-size:.9rem}
+details.sec[open]>summary::before{content:"▾"}
+details.sec>summary h2{margin:0;display:inline;border-bottom:2px solid var(--accent);padding-bottom:1px}
+details.sec>summary .hint{color:var(--muted);font-size:.78rem;font-family:var(--mono)}
+ol.check{padding-left:1.4em;margin:8px 0}
+ol.check li{margin:7px 0}
+ol.check b{font-variant-numeric:tabular-nums}
+.who{font-family:var(--mono);font-size:.7rem;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--muted);white-space:nowrap}
+.comment{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;background:var(--bg)}
+.comment .meta{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-bottom:4px}
+.comment .body{white-space:pre-wrap;font-size:.92rem}
+footer{margin-top:60px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:.85rem}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>In Practice Machine <span class="v">v2</span></h1>
+  <p class="sub">Session day 2026-12-05 · Jeremy &amp; Turner · same machine, new tape — <a href="https://turnert1337.github.io/in-practice-machine-v1/" target="_blank" rel="noopener">v1 control room (session 5) lives here</a></p>
+</header>
+
+<nav>
+  <a href="#map">Map</a><a href="#closeout">Close out S5</a><a href="#callsheet">Today's call sheet</a>
+  <a href="#annotations">Annotations</a><a href="#pipeline">After the tape</a>
+</nav>
+
+<section id="map">
+<details class="sec" open>
+<summary><h2>Where things stand</h2><span class="hint">two tracks: close out session 5 · run session 6</span></summary>
+<div class="map">
+  <div class="stage"><b>S5 · Episode A</b><span class="pill wait">on Turner</span><div class="muted" style="font-size:.78rem;margin-top:5px">cut v1 21:27 — needs listen, VO ×4, music pick</div></div>
+  <div class="stage"><b>S5 · Episode B</b><span class="pill wait">queued</span><div class="muted" style="font-size:.78rem;margin-top:5px">cut v1 24:27 — ships a week after A</div></div>
+  <div class="stage"><b>S5 · Snippets</b><span class="pill wait">Jeremy</span><div class="muted" style="font-size:.78rem;margin-top:5px">14 cut in Riverside, 0 exported</div></div>
+  <div class="stage"><b>S6 · Call sheet</b><span class="pill wait">review</span><div class="muted" style="font-size:.78rem;margin-top:5px">below — annotate before tape</div></div>
+  <div class="stage"><b>S6 · Record</b><span class="pill todo">today</span><div class="muted" style="font-size:.78rem;margin-top:5px">Riverside Mac app, time per Jeremy's invite</div></div>
+  <div class="stage"><b>S6 · Machine run</b><span class="pill todo">auto</span><div class="muted" style="font-size:.78rem;margin-top:5px">transcript → reports → cuts → snippets</div></div>
+  <div class="stage"><b>Publish</b><span class="pill gate">gated</span><div class="muted" style="font-size:.78rem;margin-top:5px">Turner's click, always</div></div>
+</div>
+</details>
+</section>
+
+<section id="closeout">
+<details class="sec" open>
+<summary><h2>Closing out session 5 — the recommendation</h2><span class="hint">3 Turner items + 1 Jeremy item, then two publishes</span></summary>
+<p>Where we left it: both episodes are <b>cut and watchable</b>, nothing is published. Episode A (<i>An Army of PhD Interns</i>) sits at 21:27 chapter-level; Episode B (<i>Rocket Ship, Bubble, Playtime</i>) at 24:27. VO: 0 of 8 takes recorded. Intro music: 3 options, none picked. Snippets: all 14 cut, none exported. Everything actionable is on the <a href="https://turnert1337.github.io/in-practice-machine-v1/" target="_blank" rel="noopener">v1 control room</a>.</p>
+<div class="card">
+<h3>Recommended close-out order</h3>
+<ol class="check">
+  <li><span class="who">Turner · ~25 min</span> Listen to <a href="https://riverside.com/editor/fdeb3d50-6a2e-44c8-8e91-a4f9f5efdb2e/6b032e2af1809da34f455045/preview" target="_blank" rel="noopener">Episode A cut v1</a> at 1.5×; flag anything to trim via the v1 page buttons. Machine then trims to ~19:40.</li>
+  <li><span class="who">Turner · ~5 min</span> Record the four A-takes (A-1, A-2, A-3, A-4) with the browser recorder on the v1 page.</li>
+  <li><span class="who">Turner · ~2 min</span> Pick the intro music. <b>Machine's recommendation: Option 1 · Workbench</b> — warmest of the three and the one that sits under speech without fighting it. Decidable on tape today with the trigger word.</li>
+  <li><span class="who">machine</span> Splice VO + music, export, stage the publish packet → <b>Episode A live this week</b> on your click.</li>
+  <li><span class="who">machine + Turner</span> Episode B follows <b>one week later</b> — same loop (B-takes + reused music). That keeps the one-session-two-weeks cadence intact exactly as today's session enters the pipeline.</li>
+  <li><span class="who">Jeremy</span> Export the first ~5 snippets from the <a href="https://turnert1337.github.io/in-practice-machine-v1/#snippets" target="_blank" rel="noopener">v1 slate</a> to run on X alongside Episode A's release week.</li>
+</ol>
+</div>
+</details>
+</section>
+
+<section id="callsheet">
+<details class="sec" open>
+<summary><h2>Today's call sheet — the one-sheeter</h2><span class="hint">read before tape · annotate below</span></summary>
+
+<div class="card">
+<h3>Before the tape <span class="muted">(Turner, ~10 min before)</span></h3>
+<ol class="check">
+  <li>Open the <b>Riverside Mac app</b>, not the browser (a browser session already cost us one episode). Logi Tune running.</li>
+  <li>Quick hardware pass: Brio picture, RØDE levels. The machinery has a read-only probe — tell the agent "run the hardware check" if anything looks off.</li>
+  <li>Session time is whatever Jeremy's updated calendar invite says (he moved it Nov 30 — trust the invite, not memory).</li>
+  <li>Skim the weigh-in list below; drop anything you want added into the annotation box.</li>
+</ol>
+</div>
+
+<div class="card">
+<h3>Top of the tape <span class="muted">(both, first 2 minutes — recorded)</span></h3>
+<ol class="check">
+  <li><b>Declare the trigger word out loud:</b> "today's trigger word is ___." The machine scans for whatever you declare at the top — that sentence <i>is</i> the config.</li>
+  <li>One sound-check sentence each, normal voice.</li>
+  <li>Optional but useful: talk through this call sheet on tape for a minute — weigh-in decisions made aloud with the trigger count as directives and get executed without any post-call typing.</li>
+</ol>
+</div>
+
+<div class="card">
+<h3>During the recording</h3>
+<ol class="check">
+  <li>Trigger + a directive sentence = the machine does it. ("___, cut this exchange." / "___, that's a chapter title.")</li>
+  <li>Trigger + "clip that" = marks a snippet moment for the X slate.</li>
+  <li>The in-session <b>chat panel is invisible</b> to the machine — proven last session. Say it, don't type it.</li>
+  <li>If a feed drops: keep talking. Both sides record locally; reconnect seams get stitched (worked at 39:21 last time).</li>
+  <li>Soft cap in mind: one session = two episodes ≈ two weeks of feed. Natural halves help the cut plan.</li>
+</ol>
+</div>
+
+<div class="card">
+<h3>After the recording <span class="muted">(the machine's run, automatic)</span></h3>
+<ol class="check">
+  <li>Pull the full transcript; scan for every trigger directive; compliance list published.</li>
+  <li>Quality report (feeds, seams, frozen-video check) + 28-segment-style breakdown.</li>
+  <li>Two ~20-min episode cut plans, <b>applied in Riverside</b> with play links on this page.</li>
+  <li>Snippet slate with editable Riverside clips; VO scripts + in-browser recorder; progress map updated.</li>
+</ol>
+</div>
+
+<div class="card">
+<h3>Then the human loop <span class="muted">(same rhythm as session 5)</span></h3>
+<ol class="check">
+  <li><span class="who">Turner</span> Listen to cuts → flag trims → record VO takes → publish clicks.</li>
+  <li><span class="who">Jeremy</span> Snippet keep/drop, restyle + export from Riverside, post cadence on X.</li>
+  <li><span class="who">both</span> Anything structural → file an issue or drop it in the annotation thread; agents on both sides read them.</li>
+</ol>
+</div>
+
+<div class="card">
+<h3>Weigh-in list — decisions wanted today</h3>
+<p class="muted" style="font-size:.88rem">How to weigh in, pick any: say it on tape with the trigger · the annotation box below · text the agent. On-tape wins ties.</p>
+<div class="tscroll"><table>
+<tr><th>#</th><th>Decision</th><th>Machine's take</th></tr>
+<tr><td>A</td><td><b>Trigger word: does "Tic-Tac" work?</b> (Jeremy floated replacing Kit Kat at 56:25 last session)</td><td>Acoustically yes — two crisp plosives, near-zero false-positive risk in normal talk, so it detects as reliably as Kit Kat did (8/8 caught). No technical reason to prefer either; continuity is the only argument for keeping Kit Kat. Pick one at the top of the tape, keep it the whole session, never switch mid-tape.</td></tr>
+<tr><td>B</td><td>Approve the session-5 close-out plan above (A this week, B a week later)?</td><td>Yes as written — it clears the backlog exactly as new tape arrives.</td></tr>
+<tr><td>C</td><td>Intro music: Workbench / Fieldnotes / Relay (<a href="https://turnert1337.github.io/in-practice-machine-v1/#music" target="_blank" rel="noopener">listen on v1</a> or below)</td><td>Option 1 · Workbench. Decidable on tape: "___, use option one."</td></tr>
+<tr><td>D</td><td>Snippet cadence: Jeremy exports the first 5 this week?</td><td>Yes — one per weekday rides Episode A's release.</td></tr>
+<tr><td>E</td><td>Anything to pre-seed today's cut plan (themes you already know you want kept)?</td><td>Open — name them on tape with the trigger and they become anchors.</td></tr>
+</table></div>
+<p style="margin-top:10px">
+<audio controls preload="none" src="music/option_1_workbench.mp3"></audio>
+<audio controls preload="none" src="music/option_2_fieldnotes.mp3"></audio>
+<audio controls preload="none" src="music/option_3_relay.mp3"></audio>
+</p>
+</div>
+</details>
+</section>
+
+<section id="annotations">
+<details class="sec" open>
+<summary><h2>Annotations — review this sheet together</h2><span class="hint">shared comment thread · lives in the repo</span></summary>
+<p>Comments land on the repo's annotation issue and render here for both of you (and both agents). Write anything: changes to the checklist, weigh-in votes, things to remember on tape.</p>
+<div id="comment-list"><p class="muted">Loading annotations…</p></div>
+<p>
+<a class="btn primary" id="add-comment" target="_blank" rel="noopener" href="https://github.com/turnert1337/in-practice-machine-v2/issues/1">＋ add an annotation</a>
+<button class="btn" id="refresh-comments">↻ refresh</button>
+</p>
+</details>
+</section>
+
+<section id="pipeline">
+<details class="sec">
+<summary><h2>After the tape — what lands on this page</h2><span class="hint">placeholder until the transcript arrives</span></summary>
+<p>Once today's recording stops and the transcript is up, the machine runs the same production pass as session 5 and this page grows the full set of sections: <b>episode cuts with play links</b>, the <b>snippet slate</b>, <b>VO scripts with the in-browser recorder</b>, and the <b>reports</b> (directive compliance, quality, breakdown). Until then, the <a href="https://turnert1337.github.io/in-practice-machine-v1/" target="_blank" rel="noopener">v1 page</a> is the reference for what that looks like fully populated.</p>
+</details>
+</section>
+
+<footer>
+  In Practice Machine v2 · <a href="https://github.com/turnert1337/in-practice-machine-v2" target="_blank" rel="noopener">repo</a> · previous: <a href="https://turnert1337.github.io/in-practice-machine-v1/" target="_blank" rel="noopener">machine v1</a> · publish stays human
+</footer>
+</div>
+
+<script>
+/* nav opens collapsed sections */
+(function(){
+  function openFor(hash){
+    if(!hash) return;
+    const s=document.querySelector(hash.replace(/[^#\w-]/g,""));
+    if(!s) return;
+    const d=s.querySelector("details.sec");
+    if(d) d.open=true;
+  }
+  document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>openFor(a.getAttribute("href"))));
+  window.addEventListener("hashchange",()=>openFor(location.hash));
+  openFor(location.hash);
+})();
+
+/* annotation thread: render comments from the repo's issue #1 */
+(function(){
+  const list=document.getElementById("comment-list");
+  const API="https://api.github.com/repos/turnert1337/in-practice-machine-v2/issues/1/comments?per_page=100";
+  function esc(el,txt){ el.textContent=txt; return el; }
+  async function load(){
+    list.innerHTML='<p class="muted">Loading annotations…</p>';
+    try{
+      const r=await fetch(API,{headers:{Accept:"application/vnd.github+json"}});
+      if(!r.ok) throw new Error(r.status);
+      const cs=await r.json();
+      list.innerHTML="";
+      if(!cs.length){ list.innerHTML='<p class="muted">No annotations yet — be the first.</p>'; return; }
+      cs.forEach(c=>{
+        const box=document.createElement("div"); box.className="comment";
+        const meta=document.createElement("div"); meta.className="meta";
+        esc(meta,(c.user&&c.user.login?c.user.login:"someone")+" · "+new Date(c.created_at).toLocaleString());
+        const body=document.createElement("div"); body.className="body";
+        esc(body,c.body||"");
+        box.appendChild(meta); box.appendChild(body); list.appendChild(box);
+      });
+    }catch(e){
+      list.innerHTML='<p class="muted">Annotation thread not reachable yet (repo may still be private/unpublished, or rate-limited). Use the button below — it opens the issue directly.</p>';
+    }
+  }
+  document.getElementById("refresh-comments").addEventListener("click",load);
+  load();
+})();
+</script>
+</body>
+</html>
