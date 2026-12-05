@@ -46,7 +46,7 @@ A transformer blew ~50 min into the front half; Turner's mic fell to AirPods, he
 | 17 | Shorts pitches for Jeremy's machine (handoff contract) | ➡ round 3 | Unlocks when Jeremy links his 2 example shorts (page asks) |
 | 18 | Commit + push | ✅ 2026-12-05 | Round-2 page live |
 | 19 | Publication calendar record + accuracy-check graphic (D22, chat) | ✅ 2026-12-05 | `publication_calendar.md` + page §calendar + issue #2 yes/no |
-| 20 | iMessage round-2 link to the Jeremy thread (D23, chat) | ⏳ | After Pages verify |
+| 20 | iMessage round-2 link to the Jeremy thread (D23, chat) | ✅ 2026-12-05 11:09 | sent + verified in chat.db |
 | 21 | Scheduling-automation section (D5) | ✅ 2026-12-05 | Page §scheduling: Substack native scheduling now; v3/v4 goal on record |
 | 22 | RSS + Apple Podcasts section for Turner (D18) | ✅ 2026-12-05 | Page §rss + `reports/06` |
 

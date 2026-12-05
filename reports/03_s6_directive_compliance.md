@@ -31,8 +31,8 @@ Legend: ☐ open · ◐ in progress · ✅ done · ➡ deferred by design (on-ta
 ## Post-tape directives (Turner in chat, 2026-12-05)
 | # | Source | Directive | Status |
 |---|---|---|---|
-| D22 | chat | **"Session record → podcast publication date, accuracy check"** section on the round-2 report: 2-month timeline graphic — session circles (S-numbers; S05/S06 solid = in process, S07+ dotted = future), red **A** line and blue **B** line from each session to an **X** on its publish date labeled `5EA`-style — plus a yes/no ask and a comment box. Machine maintains the publication calendar as a tracked record (`publication_calendar.md` + issue #2); it accrues publish/verification details per episode and is the future trigger for automated publishing | ◐ |
-| D23 | chat | iMessage the round-2 report link to the Jeremy thread when it's live | ☐ |
+| D22 | chat | **"Session record → podcast publication date, accuracy check"** section on the round-2 report: 2-month timeline graphic — session circles (S-numbers; S05/S06 solid = in process, S07+ dotted = future), red **A** line and blue **B** line from each session to an **X** on its publish date labeled `5EA`-style — plus a yes/no ask and a comment box. Machine maintains the publication calendar as a tracked record (`publication_calendar.md` + issue #2); it accrues publish/verification details per episode and is the future trigger for automated publishing | ✅ live on page |
+| D23 | chat | iMessage the round-2 report link to the Jeremy thread when it's live | ✅ sent 11:09, verified |
 
 ## Non-directive trigger mentions (for the record)
 - 64:53 / 64:55 — declaration + Jeremy's laugh ("Tic tac. That's that's funny.")
