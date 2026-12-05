@@ -2,3 +2,7 @@
 *.m4a
 machinery/podcast_assets/music/
 scripts/recordings/*.webm.tmp
+
+# raw/redacted transcripts stay local until Turner explicitly publishes them
+# (classifier-held; publish with: git add -f transcripts && git commit && git push)
+transcripts/

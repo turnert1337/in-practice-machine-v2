@@ -153,10 +153,15 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:v
   }
   phase2(); setInterval(phase2,60000);
 
-  document.querySelectorAll("a[data-note]").forEach(a=>{
-    a.href="https://github.com/"+REPO+"/issues/new?title="+encodeURIComponent(a.dataset.title)+
-      "&body="+encodeURIComponent(a.dataset.body.replace(/\\n/g,"\n"));
-  });
+  (function(){
+    let who="Turner";
+    try{ who=localStorage.getItem("ipm_who")||"Turner"; }catch(e){}
+    document.querySelectorAll("a[data-note]").forEach(a=>{
+      a.href="https://github.com/"+REPO+"/issues/new?title="+
+        encodeURIComponent(a.dataset.title.replace("Turner",who))+
+        "&body="+encodeURIComponent(a.dataset.body.replace("**Who:** Turner","**Who:** "+who).replace(/\\n/g,"\n"));
+    });
+  })();
 
   function styleStep(cb){ cb.closest(".step").classList.toggle("done-step",cb.checked); }
   function progress(){

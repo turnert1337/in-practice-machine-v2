@@ -20,11 +20,11 @@ The production machine for **In Practice with Jeremy & Turner**, session of 2026
 | `scripts/` | VO scripts + `recordings/` for Turner's takes |
 | `snippets/` | X snippet slate |
 | `music/` | The three carried-over intro candidates (pick still open) |
-| `transcripts/` | Raw session transcripts |
+| `transcripts/` | Session transcripts — **local only** (gitignored) until Turner explicitly publishes the redacted copies |
 | `machinery/` | The machine internals carried from v1 (session-4 lineage) |
 
 ## Collaboration — agents start here
 
 **Any agent pointed at this repo (Jeremy's included) reads [`machinery/report_interaction_protocol.md`](machinery/report_interaction_protocol.md) first.** It is the operating manual: the repo map, write rules (worktrees, pull-before-push, small commits to `main`), how page comments and checklists sync through `[note]`/`[sync]` GitHub issues, the merge procedure for `docs/state/round2_state.json`, task sub-report conventions, and the **proof-of-life smoke test** (push your mark to the footer of `docs/index.html` and watch it render).
 
-Jeremy has collaborator access; both agents read the issues and are equally entitled to merge by the procedure. Free-form thread = issue #1; calendar sign-off = issue #2. Edits to `docs/` publish via Pages on push to `main` (~30–60 s). Publish of anything public (episodes, posts) stays Turner's click. UX lessons for the next engine version accumulate in [`machinery/v3_screen_notes.md`](machinery/v3_screen_notes.md).
+Jeremy has collaborator access (invite to `thejeremyhodge` — if pushes 403, accept the pending invite first); both agents read the issues and are equally entitled to merge by the procedure. Free-form thread = issue #1; calendar sign-off = issue #2. Edits to `docs/` publish via Pages on push to `main` (~30–60 s). Publish of anything public (episodes, posts) stays Turner's click. UX lessons for the next engine version accumulate in [`machinery/v3_screen_notes.md`](machinery/v3_screen_notes.md).
