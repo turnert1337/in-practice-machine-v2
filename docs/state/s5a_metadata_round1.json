@@ -1,0 +1,50 @@
+{
+  "episode": "5EA",
+  "when": "2026-12-08T12:47:00.174Z",
+  "fields": {
+    "title": {
+      "value": "E05A — An Army of PhD Interns",
+      "note": "Yeah, so, I know here in round 1 of this metadata review, we awnt a real title for the posts - you shoudl always look at the entire post, use sub-agents to come up with a range of titles, then use cheap persona'd calls that are crafted to match our audience to audience-test the titles for compulsive listening - it should make them think oh I need to know that, or, oh that will be fun, our target audience anyhow. ultimately, it needs to grab their attention and get them to listen, which means probably lose the code. Go through this title generation moment and let me know what the top three ranked options are for me to choose from on the next pass. Title here should not be story specific - like title should grab the topic or reach across or something. Even this could be \"How to manage an army of PhD Interns\" - strong value, how to, no how WE. So, use that to season the title selection gauntlet."
+    },
+    "show": {
+      "value": "In Practice",
+      "note": "I like the subtitle, with Jeremy and Turner, so, on the next turn advise me on that and if it's a better/ok show name. We can either keep In Practice or change it to with Jeremy and Turner after, not sure if there's a compelling reason on e way or the other."
+    },
+    "authors": {
+      "value": "Jeremy Hodge & Turner Tomlinson",
+      "note": "Perfect."
+    },
+    "desc": {
+      "value": "Two guys who run small armies of AI agents, comparing notes every couple of weeks.\n\nThis episode: how the show got its code word (it works like naming a dog) · Jeremy builds an HR department for his 68 agents · why an army of PhD-level interns suddenly costs pennies · and the week Turner ran 12,000 agents to re-run a famous psychology study.\n\nChapters:\n0:00 Intro\n0:42 Naming the machine (Kit Kat)\n3:59 An HR department for agents\n13:36 The army of PhD interns\n20:28 The 12,000-agent study\n23:21 Outro\n\nLonger written versions: https://readlossy.substack.com\nJeremy's links: [OPEN — from Jeremy]",
+      "note": "First line, canonical, for all of them: \"Jeremy and Turner run large teams of AI agents, and every couple weeks, they sit down to trade notes. Starting in 2026, they decided to build a machine to convey the highlights of those conversations to a weekly podcast. (Italics) This is that podcast! (no italics). On this episode: (as-is) (and the list is good, but let's put recorded and shipped dates at the very bottom)."
+    },
+    "chapters": {
+      "value": "0:00 Intro | 0:42 Naming the machine (Kit Kat) | 3:59 An HR department for agents | 13:36 The army of PhD interns | 20:28 The 12,000-agent study | 23:21 Outro",
+      "note": "fine"
+    },
+    "numbering": {
+      "value": "Keep the session code in titles (E05A, E05B, E06A…); no separate season field on Substack.",
+      "note": "Yes, keep my E05 coding internal, let's sequentially number the podcasts as they're posted, so E5A will be # whatever, E5B wil be (#+1)"
+    },
+    "slug": {
+      "value": "e05a-army-of-phd-interns",
+      "note": "I want to see it again after we set a title."
+    },
+    "date": {
+      "value": "Publish immediately on my click, today (Mon Dec 8).",
+      "note": "Yup! But it's already Tue Dec 5..."
+    },
+    "cover": {
+      "value": "[OPEN — your call: Lossy-style card / generated card / ship without for 5A]",
+      "note": "Uhhhh....look into previous session repos, we have a cover card, serve the results of your search and if you found it here on the next turn of this metadata review work."
+    },
+    "explicit": {
+      "value": "Not explicit (clean)",
+      "note": "Yeah, mark this clean."
+    },
+    "tags": {
+      "value": "podcast, AI agents, In Practice",
+      "note": "confirmed. On the next round of metadata review - move what I've locked to an \"already locked\" section at the bottom, carrot-collapsed, and give me a freehand reply box for things like this on the next round too. Move it forward."
+    }
+  }
+}
