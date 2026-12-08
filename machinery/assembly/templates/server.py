@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tiny local capture server: serves the record page, accepts take uploads."""
 import os, re
-from http.server import HTTPServer, SimpleHTTPRequestHandler
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 UP = os.path.join(ROOT, "uploads")
@@ -45,4 +45,4 @@ class H(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     os.chdir(ROOT)
     print(f"serving on http://localhost:8765  uploads -> {UP}", flush=True)
-    HTTPServer(("127.0.0.1", 8765), H).serve_forever()
+    ThreadingHTTPServer(("127.0.0.1", 8765), H).serve_forever()
