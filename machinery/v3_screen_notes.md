@@ -63,3 +63,8 @@
   one slider per value grouped by section, a visual timeline where music height = level,
   save → prefilled issue with the settings JSON the machine applies to the real cut.
   Hearing + seeing + dragging beats describing numbers in chat.
+- **Every tool screen carries the annotation layer (2026-12-07, Turner):** the note box
+  is always open (never gated behind using the tool first), select-any-text → annotate,
+  and during playback a stamp button pins the playhead timestamp into the note. Saved
+  annotations merge to state and render back on the same screen — each tool is its own
+  historical visual artifact with the operator's marks on it.

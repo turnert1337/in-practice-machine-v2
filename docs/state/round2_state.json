@@ -1,6 +1,6 @@
 {
   "round": 2,
-  "updated": "2026-12-07T20:05:00Z",
+  "updated": "2026-12-07T20:40:00Z",
   "_format": "see machinery/report_interaction_protocol.md \u2014 merged by agents, never hand-ordered",
   "done": {
     "t1s2": true,
@@ -36,6 +36,25 @@
       }
     ]
   },
-  "annotations": [],
+  "annotations": [
+    {
+      "who": "Turner",
+      "when": "2026-12-07",
+      "where": "t8te",
+      "text": "listening to the thing at the top, about the 18/20s mark, I hear the music end and start again behind me talking, that's very bad, overlap it or extend it or seomthing to make sure that doens't happen."
+    },
+    {
+      "who": "Turner",
+      "when": "2026-12-07",
+      "where": "t8te",
+      "text": "those wedgs are aimed the wrong way on the visual that shows them fading in and out."
+    },
+    {
+      "who": "machine",
+      "when": "2026-12-07",
+      "where": "t8te",
+      "text": "Both fixed same round: bed replaced with a seamless crossfaded 112s master (no restart under the intro); fade wedges redrawn as true trapezoid ramps. Annotation layer added to this tool \u2014 always-open box, select-text annotate, playhead stamping."
+    }
+  ],
   "waiting": {}
 }

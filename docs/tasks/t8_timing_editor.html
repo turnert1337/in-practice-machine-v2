@@ -54,6 +54,11 @@ a{color:var(--accent)}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
 #status{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
 label.chk{display:flex;gap:8px;align-items:center;font-size:.88rem}
+#selbtn{position:absolute;display:none;z-index:50}
+.anno{border-left:3px solid var(--accent);padding:4px 10px;margin:8px 0;font-size:.88rem;background:var(--bg);border-radius:0 6px 6px 0}
+.anno .m{font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+.anno .q{color:var(--muted);font-style:italic;font-size:.8rem}
+textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font:inherit;font-size:.9rem;padding:8px 10px}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:.85rem}
 </style>
 </head>
@@ -79,7 +84,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:v
     <button class="btn" id="stop">■ stop</button>
     <span id="status">loading audio…</span>
   </div>
-  <p class="hint muted" style="font-size:.78rem;margin-bottom:0">Chapter blocks are placeholder silence (gray) — you're tuning the music edges, the real content drops into those slots. The 20s theme loops under the hood; the final master gets a seamless extension.</p>
+  <p class="hint muted" style="font-size:.78rem;margin-bottom:0">Chapter blocks are placeholder silence (gray) — you're tuning the music edges, the real content drops into those slots. The bed is now a seamless crossfaded master (112s) — the restart you flagged at ~18s is gone.</p>
 </div>
 
 <div class="card">
@@ -93,13 +98,25 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:v
   </div>
 </div>
 
+<div class="card" id="annos">
+  <b>Annotations — they live on this tool</b>
+  <p class="sub" style="margin-top:2px">The box is always open — no need to touch a slider first. Select any text on this page → <b>✎ annotate</b>; while the skeleton plays, <b>⚑ stamp</b> pins the playhead time into your note. Saved notes merge to main and render below — this screen is its own historical record.</p>
+  <div id="anno-list"></div>
+  <textarea id="anno-text" placeholder="annotation…"></textarea>
+  <div class="row">
+    <button class="btn" id="stamp">⚑ stamp playhead time</button>
+    <a class="btn primary" id="anno-save" target="_blank" rel="noopener">save annotation → GitHub</a>
+  </div>
+</div>
+<button class="btn" id="selbtn">✎ annotate</button>
+
 <footer>t8 · the music lane · part of <a href="../index.html">round 2</a> · settings ferry via the <a href="https://github.com/turnert1337/in-practice-machine-v2/blob/main/machinery/report_interaction_protocol.md" target="_blank" rel="noopener">interaction protocol</a></footer>
 </div>
 
 <script>
 (function(){
   const REPO="turnert1337/in-practice-machine-v2";
-  const FILES={music:"../music/candidates/b2_1_brass_sprint.mp3",flourish:"../music/candidates/flourish_brass.mp3",
+  const FILES={music:"../music/candidates/brass_sprint_bed.mp3",flourish:"../music/candidates/flourish_brass.mp3",
                intro:"../music/vo/intro_vo.mp3",outro:"../music/vo/outro_vo_standin.mp3"};
   const DEF=[
     ["g","THE OPEN"],
@@ -166,12 +183,14 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:v
     const s=sched(), T=s.total, px=t=>t/T*100;
     const M="var(--music)",V="var(--voice)",D="var(--dry)";
     // music lane (top:6,h:34) — height encodes level
-    const mh=(lvl)=>({top:6+34*(1-lvl),h:34*lvl});
     function mseg(t0,t1,l0,l1){
-      const a=mh(l0),b=mh(l1);
-      const g="linear-gradient(to right, transparent 0%, transparent 0%), "+M; // fallback
-      const d=blk(px(t0),px(t1-t0),Math.min(a.top,b.top),34-Math.min(a.top,b.top)+6,M);
-      if(l0!==l1) d.style.background="linear-gradient(to "+(l1>l0?"top right":"bottom right")+","+("transparent 49%, ")+"var(--music) 50%)";
+      const lmax=Math.max(l0,l1,0.02);
+      const top=6+34*(1-lmax), h=34*lmax;
+      const d=blk(px(t0),px(t1-t0),top,h,M);
+      if(l0!==l1){
+        const y0=100*(1-l0/lmax), y1=100*(1-l1/lmax);
+        d.style.clipPath="polygon(0 "+y0+"%, 100% "+y1+"%, 100% 100%, 0 100%)";
+      }
       d.style.opacity=.9;
     }
     // simpler: constant blocks at level height, ramps as triangles
@@ -239,6 +258,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:v
     voice(BUF.outro,s.upEnd,P.outroVoLen);
     if(fl()){ const fs=AC.createBufferSource(); fs.buffer=BUF.flourish; fs.connect(AC.destination); fs.start(t0+s.flStart); sources.push(fs); }
     playing={sources,t0,total:s.total};
+    window.__ipmPlayhead=()=>playing?(AC.currentTime-playing.t0):null;
     const ph=document.getElementById("playhead"); ph.style.display="block";
     (function step(){
       if(!playing) return;
@@ -269,6 +289,56 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:v
       encodeURIComponent("[note] "+who+" · t8 music timing settings")+"&body="+encodeURIComponent(body);
   }
   refreshSave(); draw(); load().catch(e=>{ document.getElementById("status").textContent="audio load failed: "+e.message; });
+})();
+(function(){
+  const REPO="turnert1337/in-practice-machine-v2";
+  const $=id=>document.getElementById(id);
+  fetch("../state/round2_state.json?v="+Date.now()).then(r=>r.json()).then(st=>{
+    (st.annotations||[]).filter(a=>a.where==="t8te").forEach(a=>{
+      const d=document.createElement("div"); d.className="anno";
+      const m=document.createElement("div"); m.className="m"; m.textContent=(a.who||"?")+" · "+(a.when||"");
+      d.appendChild(m);
+      if(a.quote){const q=document.createElement("div");q.className="q";q.textContent="“"+a.quote+"”";d.appendChild(q);}
+      const b=document.createElement("div"); b.textContent=a.text||""; d.appendChild(b);
+      $("anno-list").appendChild(d);
+    });
+  }).catch(()=>{});
+  let quote="";
+  function refresh(){
+    let who="Turner"; try{ who=localStorage.getItem("ipm_who")||"Turner"; }catch(e){}
+    let body="**Who:** "+who+"\n**Where:** t8te (music timing editor)\n";
+    if(quote) body+="**Quote:** "+quote+"\n";
+    body+="**Note:**\n"+$("anno-text").value;
+    $("anno-save").href="https://github.com/"+REPO+"/issues/new?title="+
+      encodeURIComponent("[note] "+who+" · t8te annotation")+"&body="+encodeURIComponent(body);
+  }
+  $("anno-text").addEventListener("input",refresh);
+  $("stamp").addEventListener("click",()=>{
+    const t=window.__ipmPlayhead?window.__ipmPlayhead():null;
+    const tag=t!=null?"[at "+t.toFixed(1)+"s] ":"[not playing] ";
+    $("anno-text").value=tag+$("anno-text").value; refresh(); $("anno-text").focus();
+  });
+  const sb=$("selbtn");
+  document.addEventListener("mouseup",e=>{
+    if(e.target===sb) return;
+    setTimeout(()=>{
+      const sel=window.getSelection(), txt=sel?String(sel).trim():"";
+      if(txt&&txt.length>2&&txt.length<400){
+        const r=sel.getRangeAt(0).getBoundingClientRect();
+        sb.style.display="block";
+        sb.style.left=(window.scrollX+r.left)+"px";
+        sb.style.top=(window.scrollY+r.bottom+6)+"px";
+        sb.dataset.q=txt;
+      } else sb.style.display="none";
+    },10);
+  });
+  sb.addEventListener("click",()=>{
+    quote=sb.dataset.q||"";
+    sb.style.display="none";
+    $("anno-text").focus(); refresh();
+    $("annos").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  refresh();
 })();
 </script>
 </body>
