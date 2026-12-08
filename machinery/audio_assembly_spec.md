@@ -84,8 +84,15 @@
      of those conversations to a weekly podcast. *This is that podcast!*" (italics on
      the last sentence). Then "On this episode:" + the dot-separated highlights, then
      chapters, then links, and **recorded + shipped dates at the very bottom**.
-   - **Numbering:** E-codes (E05A…) stay internal. Public episodes are numbered
-     sequentially in publish order (first published = #1). No season field on Substack.
+   - **Show name (locked 2026-12-08):** "In Practice with Jeremy & Turner" — RSS
+     channel, ID3 album, everywhere. Never bare "In Practice".
+   - **Numbering:** E-codes (E05A…) stay internal. Public number = next row of
+     `machinery/episode_ledger.md` (the REAL published series — public #1 and #2
+     predate this repo). Read the ledger before setting episode metadata; append a
+     row at publish. Season 1, type Full, on Substack's episode-metadata panel.
+   - **Description links (operator, 5A round 2):** Turner's links = X
+     (https://x.com/Pseudo_Turner) + the Substack. Jeremy's links held out until he
+     confirms them with Turner (wants: his thryv site, X, LinkedIn).
    - **Authors:** "Jeremy Hodge & Turner Tomlinson". **Explicit:** clean. **Tags:**
      podcast, AI agents, In Practice.
    - **Cover art lives at** `machinery/podcast_assets/in-practice-cover-3000.png`

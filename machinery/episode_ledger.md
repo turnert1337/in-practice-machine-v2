@@ -1,0 +1,17 @@
+# Episode ledger — the real public numbering
+
+> Operator directive (5A metadata round 2, 2026-12-08): the public episode number is
+> NOT per-repo — it continues the real published series. **Any agent setting episode
+> metadata reads this table first and uses the next sequential number.** Append a row
+> per published episode at publish time. Internal E-codes stay internal.
+
+| Public # | Internal | Title | Recorded | Published | Links |
+|---|---|---|---|---|---|
+| 1 | ep1 (v0 era) | One Project, One Screen | 2026-08 session | 2026-09-03 | [Substack](https://readlossy.substack.com/p/one-project-one-screen) |
+| 2 | ep4 (v1 repo) | A System That Builds Systems | 2026-11-01 session | 2026-11-16 | [Substack](https://readlossy.substack.com/p/a-system-that-builds-systems) · [Spotify](https://open.spotify.com/episode/26hPoeq2WkxL2vLC8hal5l) |
+| 3 | E05A (v2 repo) | PhD-Level Interns Cost Pennies. Now What? | S05 · 2026-11-21 | 2026-12-08 (locked rd 2, publishing) | pending |
+
+Notes: internal ep2 was lost (never published); internal ep3 skipped → that's why
+public # ≠ internal #. Show: "In Practice with Jeremy & Turner" (locked 2026-12-08,
+operator-approved standing). RSS: https://api.substack.com/feed/podcast/10875891.rss ·
+Spotify show: https://open.spotify.com/show/2P77kAG0gPvfKSfc9JG331

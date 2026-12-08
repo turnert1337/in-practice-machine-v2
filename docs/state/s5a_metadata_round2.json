@@ -1,0 +1,30 @@
+{
+  "episode": "5EA",
+  "round": 2,
+  "when": "2026-12-08T13:01:01.186Z",
+  "title": {
+    "value": "PhD-Level Interns Cost Pennis. Now What?",
+    "note": "Too many \"Nows\" in that one, but I love it. Signals we will answer a questions, so it's worth listening. Really sketches out the situation in a potentially controvercial and dramatic way: phd level interns cost pennies. So, keep with my light edit. "
+  },
+  "slug": {
+    "value": "phd-level-interns-cost-pennis-now-what",
+    "note": "fine/keep"
+  },
+  "show": {
+    "value": "In Practice with Jeremy & Turner",
+    "note": "approved, modify as necessary one-off, and modify the infrastructure to know/execute this moving forward on future episodes and such. "
+  },
+  "desc": {
+    "value": "Jeremy and Turner run large teams of AI agents, and every couple weeks, they sit down to trade notes. Starting in 2026, they decided to build a machine to convey the highlights of those conversations to a weekly podcast. *This is that podcast!*\n\nOn this episode: how the show got its code word (it works like naming a dog) · Jeremy builds an HR department for his 68 agents · why an army of PhD-level interns suddenly costs pennies · and the week Turner ran 12,000 agents to re-run a famous psychology study.\n\nChapters:\n0:00 Intro\n0:42 Naming the machine (Kit Kat)\n3:59 An HR department for agents\n13:36 The army of PhD interns\n20:28 The 12,000-agent study\n23:21 Outro\n\nLonger written versions: https://readlossy.substack.com\nJeremy's links: [OPEN — from Jeremy]\n\nRecorded Sat Nov 21, 2026 · Shipped Mon Dec 8, 2026",
+    "note": "Fine, keep as is, remove Jeremy's links for now and after shipping I'll talk with him about them. I know he wants his website, thryf consultation there, so try and find his thryv website, his x, his linkedin, and link them there, for me just link my X account and substack links\n"
+  },
+  "numbering": {
+    "value": "E05A = public #1; sequential by publish order",
+    "note": "Sounds good, but this should be the real numbered series, so, you need to keep a log in the repo of all previous sessions and episodes we can tak onto, a simple table with recording/publication hisotry, lock-in date, links to artifacts or repos as they exist, don't put too much effort into it, but in the future, I need the agent I'm working with (you, opus, whatever) top already know that this should be the next sequential episode, and we've had X episodes, so the number here is not #1, it's wahtever it really is, if that makes sense. "
+  },
+  "cover": {
+    "value": "in-practice-cover-3000.png",
+    "note": "hold, great!"
+  },
+  "freehand": "Looking good - publish unless you have more qs for me, next round should have links to all published content for me to check, spotify url, substack if used, etc. \n"
+}
