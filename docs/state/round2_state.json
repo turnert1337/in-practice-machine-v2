@@ -1,6 +1,6 @@
 {
   "round": 2,
-  "updated": "2026-12-07T19:30:00Z",
+  "updated": "2026-12-07T19:40:00Z",
   "_format": "see machinery/report_interaction_protocol.md \u2014 merged by agents, never hand-ordered",
   "done": {
     "t1s2": true
@@ -18,6 +18,13 @@
         "who": "Turner",
         "when": "2026-12-07",
         "text": "Batch 1 verdict (chat): of the new ones only Workbench v2 has any chance \u2014 the others are too slow or too computerized. Direction: actual instruments, energetic jazzy. Batch 2 (m9\u2013m13) generated to that brief."
+      }
+    ],
+    "t8m1": [
+      {
+        "who": "Turner",
+        "when": "2026-12-07",
+        "text": "absolutely not, and make my notes annotate on the page please, if possible. On all future turns as we work like this, anyhow - annotation shoudl be hoovered up in the artifact, and you can ferry it back to commits or github notes or wherever makes sense in the moment to store it."
       }
     ]
   },

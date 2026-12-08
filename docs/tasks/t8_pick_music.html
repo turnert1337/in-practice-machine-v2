@@ -85,6 +85,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:v
   <tr><th>when</th><th>decision</th></tr>
   <tr><td class="mono">Dec 5 (tape)</td><td>Options 2 &amp; 3 rejected as heard (with vocals); Option 1 "could sound like our thing". Jeremy to cut a de-voiced Suno batch — never landed.</td></tr>
   <tr><td class="mono">Dec 7</td><td>Turner: "the original tune without the voice… that music was just fine" → stem separation run; <b>Fieldnotes identified as the vocal carrier</b>; de-voiced originals added (m1–m3).</td></tr>
+  <tr><td class="mono">Dec 7</td><td>Fieldnotes de-voiced (m1) ruled out — Turner, on-page note: "absolutely not".</td></tr>
   <tr><td class="mono">Dec 7</td><td>Batch 1 verdict (Turner): <b>only Workbench v2 has a chance</b>; m5–m8 ruled out — too slow or too computerized. New direction: <b>real instruments, energetic jazzy</b> → batch 2 (m9–m13).</td></tr>
 </table>
 
@@ -149,8 +150,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:v
 <h2>The originals, voice stripped</h2>
 <p class="sub">Jeremy's Suno batch, vocals removed by stem separation today. The separation also settled which track carried the voice: <b>Fieldnotes had by far the most</b> (−47 dB vocal stem), Relay some (−52 dB), Workbench none at all (−64 dB — it was always instrumental).</p>
 
-<div class="step" data-item="t8m1">
-  <div class="head"><input type="checkbox" data-item="t8m1"><span class="num">1</span><b>Original 2 · Fieldnotes — voice stripped</b> <span class="pill blue">likely “the one with the voice”</span></div>
+<div class="step ruled" data-item="t8m1">
+  <div class="head"><input type="checkbox" data-item="t8m1"><span class="num">1</span><b>Original 2 · Fieldnotes — voice stripped</b> <span class="pill red">ruled out — “absolutely not”</span></div>
   <div class="body">
     <p class="muted">The track that carried the female vocal — this is its instrumental, nothing else changed. If "the original tune without the voice" meant this one, this is it.</p>
     <div class="lab">the track</div>
@@ -332,6 +333,18 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:v
       if(r.ok){ const st=await r.json(); baseline={done:st.done||{},notes:st.notes||{}}; }
     }catch(e){}
     document.querySelectorAll("input[data-item]").forEach(cb=>{cb.checked=!!baseline.done[cb.dataset.item];styleStep(cb);});
+    Object.keys(baseline.notes||{}).forEach(k=>{
+      if(k===TASK)return;
+      const cb=document.querySelector('input[data-item="'+k+'"]');
+      if(!cb)return;
+      const bod=cb.closest(".step").querySelector(".body");
+      (baseline.notes[k]||[]).forEach(n=>{
+        const d=document.createElement("div"); d.className="note";
+        const m=document.createElement("div"); m.className="m"; m.textContent=(n.who||"?")+" · "+(n.when||"");
+        const b=document.createElement("div"); b.textContent=n.text||"";
+        d.appendChild(m); d.appendChild(b); bod.appendChild(d);
+      });
+    });
     const box=$("#merged-notes");
     (baseline.notes[TASK]||[]).forEach(n=>{
       const d=document.createElement("div"); d.className="note";

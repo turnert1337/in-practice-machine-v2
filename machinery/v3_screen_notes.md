@@ -52,3 +52,8 @@
 - **De-voice before re-generate:** when the complaint is a vocal, stem-separate the
   existing track first (demucs; vocal-stem mean volume identifies which track carried
   the voice) — cheaper than regenerating, and it answers "which one did you mean."
+- **Annotations live on the artifact (standing, Turner, issue #4):** operator notes are
+  hoovered up into the page they were made on — rendered inline on the exact card/row
+  they annotate, not pooled at the bottom. GitHub issues / commits are the ferry and the
+  durable store; the page is the display. Merge loop must be fast enough that a note
+  shows up on the next deploy after it's filed.
