@@ -1,9 +1,10 @@
 {
   "round": 2,
-  "updated": "2026-12-07T19:40:00Z",
+  "updated": "2026-12-07T20:05:00Z",
   "_format": "see machinery/report_interaction_protocol.md \u2014 merged by agents, never hand-ordered",
   "done": {
-    "t1s2": true
+    "t1s2": true,
+    "t8m9": true
   },
   "notes": {
     "t1s2": [
@@ -25,6 +26,13 @@
         "who": "Turner",
         "when": "2026-12-07",
         "text": "absolutely not, and make my notes annotate on the page please, if possible. On all future turns as we work like this, anyhow - annotation shoudl be hoovered up in the artifact, and you can ferry it back to commits or github notes or wherever makes sense in the moment to store it."
+      }
+    ],
+    "t8m9": [
+      {
+        "who": "Turner",
+        "when": "2026-12-07",
+        "text": "Yeah this one for sure. And in the intro track, I noticed the music stopped playing while I was doing the intro and the podcast that I like, that background music keeps playing, kind of muffled while the person's doing the intro. And then the intro leads to a segue right into that 1st clip. and then the bridges obviously are going to be handled a little bit different with the music fading out, fading back in. And then after each sort of chapter starts, the music fades out. So in the middle of a chapter, we're actually presenting the excerpts, the content. There's no music. This is just recapping. And then the music starts normal, fades for the intro, and then fades out. And then it fades in for the bridge. and then out at the end of the bridge. and then at the end of the podcast, it fades up as the podcast is coming to a close. and then it keeps playing the background while I read the outro message. and then there's a few seconds of padding on the end of just the music playing, maybe with an ice flourish. At the very end. So let's take it into another round where I get to hear that flourish and then one example podcast with all of the elements with this music there so that I can help you tune the padding on all sides. I probably need a visual such that I can really clearly dial in the padding. So this is a one off like padding and music timing editor where I can set the volumes and the levels of those and how to come in and come out of them."
       }
     ]
   },

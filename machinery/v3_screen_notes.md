@@ -57,3 +57,9 @@
   they annotate, not pooled at the bottom. GitHub issues / commits are the ferry and the
   durable store; the page is the display. Merge loop must be fast enough that a note
   shows up on the next deploy after it's filed.
+- **Timing/padding editor pattern (2026-12-07):** when the operator needs to tune
+  continuous values (fades, duck levels, padding), ship a one-off Web Audio editor:
+  the whole episode as a playable skeleton (real music + real VO, placeholder chapters),
+  one slider per value grouped by section, a visual timeline where music height = level,
+  save → prefilled issue with the settings JSON the machine applies to the real cut.
+  Hearing + seeing + dragging beats describing numbers in chat.
