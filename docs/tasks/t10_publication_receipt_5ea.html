@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Publication receipt — Episode 3</title>
+<style>
+:root{--bg:#f6f4ef;--panel:#fff;--fg:#23211c;--muted:#6f6a5e;--line:#e3dfd4;--accent:#2d6b8a;--accent-soft:#dcebf2;--green:#3d7a4e;--amber:#b58020;--mono:"SF Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Charter,Georgia,serif;padding:0 16px 60px}
+.wrap{max-width:780px;margin:0 auto}
+header{padding:28px 0 6px}
+h1{font-size:1.5rem;margin:0}
+h2{font-size:1.05rem;margin:0 0 10px}
+.sub{color:var(--muted);margin:4px 0 0;font-size:.92rem}
+.mono{font-family:var(--mono);font-size:.78rem}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.hero{border-left:4px solid var(--green)}
+.hero .ep{font-family:var(--mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.hero .title{font-size:1.3rem;font-weight:700;margin:2px 0 6px}
+.links a{display:inline-block;font-family:var(--mono);font-size:.82rem;color:#fff;background:var(--accent);border-radius:99px;padding:6px 16px;margin:4px 6px 2px 0;text-decoration:none}
+.links .pending{background:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td{padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-family:var(--mono);font-size:.72rem;color:var(--muted);white-space:nowrap;width:110px}
+ol{margin:6px 0 0;padding-left:22px}
+ol li{margin:7px 0}
+ol li b{font-size:.95rem}
+.rec li{margin:9px 0}
+.small{font-size:.84rem;color:var(--muted)}
+footer{font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Publication receipt</h1>
+  <p class="sub">In Practice with Jeremy &amp; Turner · machine-generated record of what shipped and how · 2026-12-08</p>
+</header>
+
+<div class="card hero">
+  <div class="ep">Public Episode 3 · Season 1 · internal E05A · S05 recorded Sat Nov 21, 2026</div>
+  <div class="title">PhD-Level Interns Cost Pennies. Now What?</div>
+  <div class="mono muted">23:47 · −16 LUFS · ID3 chapters embedded · 6 chapters · all seams transcript-verified</div>
+  <div class="links" id="links" style="margin-top:10px">
+    <a id="lnk-substack" href="https://readlossy.substack.com/p/phd-level-interns-cost-pennies-now">Listen on Substack</a>
+    <a class="pending" id="lnk-spotify" href="https://open.spotify.com/show/2P77kAG0gPvfKSfc9JG331">Spotify — propagating…</a>
+    <a href="https://api.substack.com/feed/podcast/10875891.rss">RSS feed</a>
+  </div>
+  <table style="margin-top:10px">
+    <tr><td>published</td><td id="pubtime">Mon Dec 8, 2026 · 13:15:56 UTC (7:15 AM CT) — Turner's click · RSS confirmed 13:16 · chapters verified intact after Substack re-encode</td></tr>
+    <tr><td>clicked by</td><td>Turner (sign-in, audio attach, publish) · everything else staged by the machine</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>What it took — the processing receipt</h2>
+  <ol>
+    <li><b>Cut review.</b> Turner listened through the Riverside cut and flagged no trims (Dec 7).</li>
+    <li><b>Show music, from scratch.</b> Jeremy's track batch never landed, so the machine synthesized candidates in two batches (10 tracks); Turner picked <b>Brass Sprint</b> (energetic jazz combo) as the standing theme. A looping bed was rebuilt as a groove-body loop after Turner caught an audible restart behind his voice.</li>
+    <li><b>Voice-overs.</b> Turner recorded intro, three bridges, and outro on a one-button local record screen (record, re-record, no playback). A whisper fact-check gate — instituted after the first script set described the wrong cut — now transcribes every take and verifies it against the episode's actual chapters; it caught one directive-contaminated take and one garbled take.</li>
+    <li><b>Element tuning, 4 rounds.</b> Turner dialed gaps, ramps, duck/bridge levels, and the drum-tag ending on one-click submit panels against the real episode audio. Final values are locked in the repo as the standing settings for all future episodes.</li>
+    <li><b>Loudness.</b> Every element and the final master normalized to −16 LUFS (now the standing final-polish rule, after chapter-vs-narration levels came out mismatched).</li>
+    <li><b>Assembly + seam QA.</b> Full mix from the locked settings (centered ramps, continuous bed, ID3v2.3 chapters); whisper transcription re-verified all five seams on the finished master.</li>
+    <li><b>Metadata, 2 review rounds.</b> Round 2 ran the <b>title gauntlet</b>: 3 generator agents → 16-title pool → 5 persona'd audience testers → Borda count → Turner picked from the top 3. Show name locked as "In Practice with Jeremy &amp; Turner"; an episode ledger was created and corrected the public number from #1 to #3; the 3000×3000 cover was recovered from prior-session assets.</li>
+    <li><b>Publish.</b> Machine staged the Substack audio draft end-to-end (title, notes, tags, episode metadata, art). Turner supplied the three manual touches: a sign-in code, the >10 MB MP3 drag, and the publish click.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>Recommended changes for 5EB and 6A/6B</h2>
+  <ol class="rec">
+    <li><b>Kill the manual touches before 5EB.</b> The sign-in code and the MP3 drag both exist because the agent holds no Substack session. One-time fix (10 min, Turner): export the <span class="mono">substack.sid</span> cookie to the macOS keychain (the documented path B in the access skill). That enables headless drafting and audio upload, reducing Turner's role to the publish decision itself.</li>
+    <li><b>Schedule instead of live-click.</b> Substack's publish screen offers scheduling — stage the episode fully, schedule the Monday slot, and make Turner's approval a one-click confirm on the metadata screen days earlier. Fits the biweekly cadence and removes publish-day time pressure.</li>
+    <li><b>5EB is mostly done already.</b> Music, settings, templates, metadata canon, numbering, cover: all locked and reusable. Remaining work is content-only: VO scripts against the actual 5EB cut, chapter titles, title gauntlet, one metadata round. Days, not weeks — but its calendar slot (orig. Mon Dec 7) needs a re-call with Jeremy since 6EA holds Dec 14.</li>
+    <li><b>Record VOs right after cut approval.</b> The S6 cuts are ready; banked first-round takes can be reused where chapters match. One recording sitting per episode, gated by whisper verification as standard.</li>
+    <li><b>Metadata drops to one round.</b> The canon (opener, show name, tags, numbering source, cover) is locked; future review screens carry only the episode-specific items plus the title gauntlet's top 3.</li>
+    <li><b>Jeremy's links.</b> Description currently carries Turner's links only. Before 5EB: confirm Jeremy's site, X, and LinkedIn with him and add them to the standing description template.</li>
+    <li><b>This receipt becomes standard.</b> Every episode gets one of these pages auto-generated at publish — shareable record for both hosts, and the ledger row updates with it.</li>
+  </ol>
+</div>
+
+<footer>in-practice-machine-v2 · docs/tasks/t10_publication_receipt_5ea.html · generated by the machine, Dec 8 2026 · links fill in automatically as platforms propagate</footer>
+</div>
+</body>
+</html>

@@ -118,3 +118,25 @@
 - The metadata item list gets refined by each episode's annotation round — fold refinements
   back into the template and this spec.
 - Open asset as of 2026-12-08: **cover art** (no file in repo; flagged on the 5A metadata screen).
+
+## Publication receipt (standing, added after public Ep 3 / 5EA, 2026-12-08)
+
+Step 8 ends with a **receipt page** at `docs/tasks/tNN_publication_receipt_<ep>.html`
+(model: the 5EA one): episode + public number, publish timestamp, live links
+(Substack post, Spotify episode, RSS), the brief processing receipt (what was done,
+by whom), and recommendations for the next episodes. Shareable via GitHub Pages —
+this is the link the operator sends Jeremy. Update the episode ledger row with it.
+
+## Streamlining queue — BEFORE 5EB (operator directive, 2026-12-08)
+
+The 5EA publish needed three manual operator touches. Work these before the next cut:
+1. **Substack session**: Turner one-time exports the `substack.sid` cookie to the
+   macOS keychain (service `substack_sid`, per the access skill path B) → headless
+   drafting + audio upload via the internal API; removes the sign-in-code step AND
+   the >10 MB drag (the chrome file_upload tool caps at 10 MB — the drag exists only
+   because the agent has no session for a direct upload).
+2. **Schedule, don't live-click**: Substack's publish flow supports scheduling. Stage
+   fully + schedule the Monday slot; the operator's approval becomes a one-click
+   confirm on the metadata screen days ahead.
+3. Chapters note: Substack re-encodes uploads (34 MB 192k → 23 MB) but **ID3 CHAP
+   frames survive** (verified on Ep 3). Keep embedding them.
