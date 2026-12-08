@@ -1,10 +1,11 @@
 {
   "round": 2,
-  "updated": "2026-12-07T23:58:00Z",
+  "updated": "2026-12-08T13:00:00Z",
   "_format": "see machinery/report_interaction_protocol.md \u2014 merged by agents, never hand-ordered",
   "done": {
     "t1s2": true,
-    "t8m9": true
+    "t8m9": true,
+    "t8": true
   },
   "notes": {
     "t1s2": [
@@ -89,6 +90,12 @@
       "when": "2026-12-07",
       "where": "t8ec",
       "text": "Round 4: all 8 chapter slices loudness-normalized to -16 LUFS matching the narration (root cause: the Riverside export was un-normalized while VOs were normalized). Ending rebuilt: fade-up, full bed for one beat, drum tag, end. STANDING RULE: cross-element loudness normalization is always the final polishing step of assembly."
+    },
+    {
+      "who": "Turner",
+      "when": "2026-12-08",
+      "where": "t8ec",
+      "text": "(round-4 one-click submission \u2014 LOCKED) gap 0.75 / ramp 6 / leadIn 3 / duck 40% / bridge 55% / endPad 1 / drum tag @80%, 2s / bed groove-loop. Note: levels good, timings good, ship it. Then: a 5A metadata review list \u2014 all platform-required metadata, where each goes, suggestions, annotation boxes; content-specific; standing for all future podcasts; locked for 5A during this rapid launch."
     }
   ],
   "waiting": {}

@@ -88,3 +88,8 @@
   podcast spec) — normalize every element before mixing, and re-verify on the final
   master; if it must happen in Riverside (Magic Audio / normalize-on-export), it runs
   last, after all other decisions are locked.
+- **Metadata review screen (2026-12-08, Turner — standing for every episode):** before
+  publish, serve a per-episode screen listing every platform-required metadata item with
+  WHERE it lands (badges: ID3 / Substack field / RSS), a content-specific suggested value
+  in an editable box (edit = operator's lock), and a per-item annotation box; one-click
+  submit locks the set. Open items (e.g. missing cover art) are badged OPEN, never buried.
