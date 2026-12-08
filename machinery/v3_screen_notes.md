@@ -83,3 +83,8 @@
 - **Centered-ramp transition model (Turner's spec, round 3):** one global voice↔content
   gap, one global music ramp; every fade is centered on the junction it bridges —
   it contains the gap and bleeds (ramp−gap)/2 into the audio on both sides.
+- **Loudness normalization is ALWAYS the final polishing step (2026-12-07, Turner):**
+  narration VOs and chapter content must sit at the same integrated loudness (−16 LUFS
+  podcast spec) — normalize every element before mixing, and re-verify on the final
+  master; if it must happen in Riverside (Magic Audio / normalize-on-export), it runs
+  last, after all other decisions are locked.
