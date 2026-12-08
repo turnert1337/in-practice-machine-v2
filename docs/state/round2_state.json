@@ -1,102 +1,109 @@
 {
-  "round": 2,
-  "updated": "2026-12-08T13:00:00Z",
-  "_format": "see machinery/report_interaction_protocol.md \u2014 merged by agents, never hand-ordered",
-  "done": {
-    "t1s2": true,
-    "t8m9": true,
-    "t8": true
-  },
-  "notes": {
-    "t1s2": [
-      {
-        "who": "Turner",
-        "when": "2026-12-07",
-        "text": "No trims \u2014 ship as cut. (Relayed by the machine on Turner's word, 2026-12-07. He'll listen on the drive tomorrow and re-flag if anything jumps out \u2014 any later flags get picked up as a patch.)"
-      }
-    ],
-    "t8": [
-      {
-        "who": "Turner",
-        "when": "2026-12-07",
-        "text": "Batch 1 verdict (chat): of the new ones only Workbench v2 has any chance \u2014 the others are too slow or too computerized. Direction: actual instruments, energetic jazzy. Batch 2 (m9\u2013m13) generated to that brief."
-      }
-    ],
-    "t8m1": [
-      {
-        "who": "Turner",
-        "when": "2026-12-07",
-        "text": "absolutely not, and make my notes annotate on the page please, if possible. On all future turns as we work like this, anyhow - annotation shoudl be hoovered up in the artifact, and you can ferry it back to commits or github notes or wherever makes sense in the moment to store it."
-      }
-    ],
-    "t8m9": [
-      {
-        "who": "Turner",
-        "when": "2026-12-07",
-        "text": "Yeah this one for sure. And in the intro track, I noticed the music stopped playing while I was doing the intro and the podcast that I like, that background music keeps playing, kind of muffled while the person's doing the intro. And then the intro leads to a segue right into that 1st clip. and then the bridges obviously are going to be handled a little bit different with the music fading out, fading back in. And then after each sort of chapter starts, the music fades out. So in the middle of a chapter, we're actually presenting the excerpts, the content. There's no music. This is just recapping. And then the music starts normal, fades for the intro, and then fades out. And then it fades in for the bridge. and then out at the end of the bridge. and then at the end of the podcast, it fades up as the podcast is coming to a close. and then it keeps playing the background while I read the outro message. and then there's a few seconds of padding on the end of just the music playing, maybe with an ice flourish. At the very end. So let's take it into another round where I get to hear that flourish and then one example podcast with all of the elements with this music there so that I can help you tune the padding on all sides. I probably need a visual such that I can really clearly dial in the padding. So this is a one off like padding and music timing editor where I can set the volumes and the levels of those and how to come in and come out of them."
-      },
-      {
-        "who": "machine",
-        "when": "2026-12-07",
-        "text": "Winner locked. DEFECT caught during assembly: the Friday A-1..A-4 VO scripts described chapters not present in the E05A cut (machine error \u2014 wrong source material). Corrected v3 scripts written from the actual cut transcript (Kit Kat naming 0:00 / agent HR 2:47 / army of PhD interns 12:03 / 12,000-agent study 18:34); Turner re-reading 4 takes; his A-5 outro take 2 banked and unaffected."
-      }
-    ]
-  },
-  "annotations": [
-    {
-      "who": "Turner",
-      "when": "2026-12-07",
-      "where": "t8te",
-      "text": "listening to the thing at the top, about the 18/20s mark, I hear the music end and start again behind me talking, that's very bad, overlap it or extend it or seomthing to make sure that doens't happen."
-    },
-    {
-      "who": "Turner",
-      "when": "2026-12-07",
-      "where": "t8te",
-      "text": "those wedgs are aimed the wrong way on the visual that shows them fading in and out."
-    },
-    {
-      "who": "machine",
-      "when": "2026-12-07",
-      "where": "t8te",
-      "text": "Both fixed same round: bed replaced with a seamless crossfaded 112s master (no restart under the intro); fade wedges redrawn as true trapezoid ramps. Annotation layer added to this tool \u2014 always-open box, select-text annotate, playhead stamping."
-    },
-    {
-      "who": "Turner",
-      "when": "2026-12-07",
-      "where": "t8te",
-      "text": "the flourish shouldn't be so dramatic, but I'll work with the length, level, width when we get to that final VO/music review panel I directed creation of earlier"
-    },
-    {
-      "who": "machine",
-      "when": "2026-12-07",
-      "where": "t8ec",
-      "text": "Round 2 of the panel per Turner's notes: all fade ramps +1s by default; bed restart fixed two ways \u2014 pick 'groove loop' (winner's body, crossfade-looped, 104s) or 'loop-designed regen' (117s); click anywhere on the timeline to play from that spot; all VOs loudness-normalized to -16 LUFS. Whisper fact-check of every take: a4_t1 contained Turner's on-tape tic-tac instruction (excluded, a4_t2 swapped in), a3_t1 had a garbled line (a3_t2 swapped in), intro/bridges verified to match the actual cut's chapter order."
-    },
-    {
-      "who": "Turner",
-      "when": "2026-12-07",
-      "where": "t8ec",
-      "text": "Bridge adjusted, sounding good. The gap in the replay of music is gone, nice work on that, donezo. There's something I'm not seeing a control for here which is how to overlap the music fade in/out with the chapters. For a given fade-in fade-out, the chunk should be centered on the tracks it is bridging with a little overlap of the music ramping up and down. I should be able to adjust the gap between chapters and intro/outro, but whatever that gap is, say 2s, a ramp should overlap that - contain it, and bleed either direction a few seconds. Ramp up/down always ~6s; gap ~2s globally. Also give me some flourish/stinger options to test. Next round."
-    },
-    {
-      "who": "Turner",
-      "when": "2026-12-07",
-      "where": "t8ec",
-      "text": "(round-3 one-click submission) gap 0.75 / ramp 6 / leadIn 3 / duck 40% / bridge 55% / bed: groove loop / flourish: drum tag. Note: gaps are perfect; voice levels between narration and chapters way off - has to be normalized, and remember it as an always-finishing/polishing step (even if it has to be done last in Riverside after other things are locked). Drum tag is the flourish: play music 1 full second after the last fade up, straight into the drum tag, that's the end."
-    },
-    {
-      "who": "machine",
-      "when": "2026-12-07",
-      "where": "t8ec",
-      "text": "Round 4: all 8 chapter slices loudness-normalized to -16 LUFS matching the narration (root cause: the Riverside export was un-normalized while VOs were normalized). Ending rebuilt: fade-up, full bed for one beat, drum tag, end. STANDING RULE: cross-element loudness normalization is always the final polishing step of assembly."
-    },
-    {
-      "who": "Turner",
-      "when": "2026-12-08",
-      "where": "t8ec",
-      "text": "(round-4 one-click submission \u2014 LOCKED) gap 0.75 / ramp 6 / leadIn 3 / duck 40% / bridge 55% / endPad 1 / drum tag @80%, 2s / bed groove-loop. Note: levels good, timings good, ship it. Then: a 5A metadata review list \u2014 all platform-required metadata, where each goes, suggestions, annotation boxes; content-specific; standing for all future podcasts; locked for 5A during this rapid launch."
-    }
+ "round": 2,
+ "updated": "2026-12-08T13:00:00Z",
+ "_format": "see machinery/report_interaction_protocol.md \u2014 merged by agents, never hand-ordered",
+ "done": {
+  "t1s2": true,
+  "t8m9": true,
+  "t8": true
+ },
+ "notes": {
+  "t1s2": [
+   {
+    "who": "Turner",
+    "when": "2026-12-07",
+    "text": "No trims \u2014 ship as cut. (Relayed by the machine on Turner's word, 2026-12-07. He'll listen on the drive tomorrow and re-flag if anything jumps out \u2014 any later flags get picked up as a patch.)"
+   }
   ],
-  "waiting": {}
+  "t8": [
+   {
+    "who": "Turner",
+    "when": "2026-12-07",
+    "text": "Batch 1 verdict (chat): of the new ones only Workbench v2 has any chance \u2014 the others are too slow or too computerized. Direction: actual instruments, energetic jazzy. Batch 2 (m9\u2013m13) generated to that brief."
+   }
+  ],
+  "t8m1": [
+   {
+    "who": "Turner",
+    "when": "2026-12-07",
+    "text": "absolutely not, and make my notes annotate on the page please, if possible. On all future turns as we work like this, anyhow - annotation shoudl be hoovered up in the artifact, and you can ferry it back to commits or github notes or wherever makes sense in the moment to store it."
+   }
+  ],
+  "t8m9": [
+   {
+    "who": "Turner",
+    "when": "2026-12-07",
+    "text": "Yeah this one for sure. And in the intro track, I noticed the music stopped playing while I was doing the intro and the podcast that I like, that background music keeps playing, kind of muffled while the person's doing the intro. And then the intro leads to a segue right into that 1st clip. and then the bridges obviously are going to be handled a little bit different with the music fading out, fading back in. And then after each sort of chapter starts, the music fades out. So in the middle of a chapter, we're actually presenting the excerpts, the content. There's no music. This is just recapping. And then the music starts normal, fades for the intro, and then fades out. And then it fades in for the bridge. and then out at the end of the bridge. and then at the end of the podcast, it fades up as the podcast is coming to a close. and then it keeps playing the background while I read the outro message. and then there's a few seconds of padding on the end of just the music playing, maybe with an ice flourish. At the very end. So let's take it into another round where I get to hear that flourish and then one example podcast with all of the elements with this music there so that I can help you tune the padding on all sides. I probably need a visual such that I can really clearly dial in the padding. So this is a one off like padding and music timing editor where I can set the volumes and the levels of those and how to come in and come out of them."
+   },
+   {
+    "who": "machine",
+    "when": "2026-12-07",
+    "text": "Winner locked. DEFECT caught during assembly: the Friday A-1..A-4 VO scripts described chapters not present in the E05A cut (machine error \u2014 wrong source material). Corrected v3 scripts written from the actual cut transcript (Kit Kat naming 0:00 / agent HR 2:47 / army of PhD interns 12:03 / 12,000-agent study 18:34); Turner re-reading 4 takes; his A-5 outro take 2 banked and unaffected."
+   }
+  ]
+ },
+ "annotations": [
+  {
+   "who": "Turner",
+   "when": "2026-12-07",
+   "where": "t8te",
+   "text": "listening to the thing at the top, about the 18/20s mark, I hear the music end and start again behind me talking, that's very bad, overlap it or extend it or seomthing to make sure that doens't happen."
+  },
+  {
+   "who": "Turner",
+   "when": "2026-12-07",
+   "where": "t8te",
+   "text": "those wedgs are aimed the wrong way on the visual that shows them fading in and out."
+  },
+  {
+   "who": "machine",
+   "when": "2026-12-07",
+   "where": "t8te",
+   "text": "Both fixed same round: bed replaced with a seamless crossfaded 112s master (no restart under the intro); fade wedges redrawn as true trapezoid ramps. Annotation layer added to this tool \u2014 always-open box, select-text annotate, playhead stamping."
+  },
+  {
+   "who": "Turner",
+   "when": "2026-12-07",
+   "where": "t8te",
+   "text": "the flourish shouldn't be so dramatic, but I'll work with the length, level, width when we get to that final VO/music review panel I directed creation of earlier"
+  },
+  {
+   "who": "machine",
+   "when": "2026-12-07",
+   "where": "t8ec",
+   "text": "Round 2 of the panel per Turner's notes: all fade ramps +1s by default; bed restart fixed two ways \u2014 pick 'groove loop' (winner's body, crossfade-looped, 104s) or 'loop-designed regen' (117s); click anywhere on the timeline to play from that spot; all VOs loudness-normalized to -16 LUFS. Whisper fact-check of every take: a4_t1 contained Turner's on-tape tic-tac instruction (excluded, a4_t2 swapped in), a3_t1 had a garbled line (a3_t2 swapped in), intro/bridges verified to match the actual cut's chapter order."
+  },
+  {
+   "who": "Turner",
+   "when": "2026-12-07",
+   "where": "t8ec",
+   "text": "Bridge adjusted, sounding good. The gap in the replay of music is gone, nice work on that, donezo. There's something I'm not seeing a control for here which is how to overlap the music fade in/out with the chapters. For a given fade-in fade-out, the chunk should be centered on the tracks it is bridging with a little overlap of the music ramping up and down. I should be able to adjust the gap between chapters and intro/outro, but whatever that gap is, say 2s, a ramp should overlap that - contain it, and bleed either direction a few seconds. Ramp up/down always ~6s; gap ~2s globally. Also give me some flourish/stinger options to test. Next round."
+  },
+  {
+   "who": "Turner",
+   "when": "2026-12-07",
+   "where": "t8ec",
+   "text": "(round-3 one-click submission) gap 0.75 / ramp 6 / leadIn 3 / duck 40% / bridge 55% / bed: groove loop / flourish: drum tag. Note: gaps are perfect; voice levels between narration and chapters way off - has to be normalized, and remember it as an always-finishing/polishing step (even if it has to be done last in Riverside after other things are locked). Drum tag is the flourish: play music 1 full second after the last fade up, straight into the drum tag, that's the end."
+  },
+  {
+   "who": "machine",
+   "when": "2026-12-07",
+   "where": "t8ec",
+   "text": "Round 4: all 8 chapter slices loudness-normalized to -16 LUFS matching the narration (root cause: the Riverside export was un-normalized while VOs were normalized). Ending rebuilt: fade-up, full bed for one beat, drum tag, end. STANDING RULE: cross-element loudness normalization is always the final polishing step of assembly."
+  },
+  {
+   "who": "Turner",
+   "when": "2026-12-08",
+   "where": "t8ec",
+   "text": "(round-4 one-click submission \u2014 LOCKED) gap 0.75 / ramp 6 / leadIn 3 / duck 40% / bridge 55% / endPad 1 / drum tag @80%, 2s / bed groove-loop. Note: levels good, timings good, ship it. Then: a 5A metadata review list \u2014 all platform-required metadata, where each goes, suggestions, annotation boxes; content-specific; standing for all future podcasts; locked for 5A during this rapid launch."
+  },
+  {
+   "who": "Turner",
+   "where": "t2 steps (issue #7)",
+   "when": "2026-12-08T13:36Z",
+   "note": "Listen step must be in-page: player + click-to-add-note-at-timestamp \u2014 that's how podcast variants are delivered for review, now and future. t2s3 linked the 5EA VO screen instead of a 5EB recorder. Expected a metadata review step alongside 5EB. Save fell back to GitHub (Pages->localhost blocked).",
+   "machine": "Round 3 built: localhost review5b.html = cut player with playhead flags + VO recorder link (real 5EB screen) + title gauntlet top-3 + desc + chapter titles + schedule intent, one-click submit. Standing: operator action screens served from localhost (one-click works); Pages copies are share/archive artifacts."
+  }
+ ],
+ "waiting": {}
 }

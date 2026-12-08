@@ -140,3 +140,15 @@ The 5EA publish needed three manual operator touches. Work these before the next
    confirm on the metadata screen days ahead.
 3. Chapters note: Substack re-encodes uploads (34 MB 192k → 23 MB) but **ID3 CHAP
    frames survive** (verified on Ep 3). Keep embedding them.
+
+## Review-delivery rules (operator, issue #7, 2026-12-08)
+
+- **Podcast variants are delivered as an in-page listen**: the cut playable on the
+  review screen with a "flag at playhead" button — click captures the timestamp and
+  opens a note box. Trim flags ride the same one-click submit as everything else.
+- **One screen per round**: listen+flags, VO step link, title pick, description,
+  chapter titles, schedule intent, locked canon (collapsed), freehand — one submit.
+- **Operator action screens are served from localhost:8765** (template dir), never
+  from GitHub Pages: an https Pages page cannot POST to the local drop-box (PNA),
+  so its save falls back to the GitHub-issue relay — that fallback is for the
+  SHAREABLE copies only. Every report page ends with a hand-off-to-machine button.
