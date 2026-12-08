@@ -152,3 +152,18 @@ The 5EA publish needed three manual operator touches. Work these before the next
   from GitHub Pages: an https Pages page cannot POST to the local drop-box (PNA),
   so its save falls back to the GitHub-issue relay — that fallback is for the
   SHAREABLE copies only. Every report page ends with a hand-off-to-machine button.
+
+## Hardened on 5EB (2026-12-08): the deterministic core
+
+- `machinery/assembly/assemble_episode.py` **is the assembly step now**: give it
+  loudnormed `vo_*.wav` + `ch*.wav` + `bed.mp3` + `tag.mp3` in one dir and it
+  computes the centered-ramp schedule from the locked settings and renders the
+  master + plan.json. Edit the chapter/VO lists at the top for episodes with
+  different chapter counts. Full per-step script-vs-judgment map:
+  `reports/06_s5eb_processing_log.md` — read it before changing the process.
+- **VO recorder is offline-capable by design** (everything localhost) — operators
+  can record anywhere and submit without connectivity; the drop-box holds it.
+  Recorder auto-switches to the RØDE on plug-in (devicechange listener in the template).
+- **Whisper gate addition**: diff VO ad-libs against the DESCRIPTION too — an
+  operator outro can promise things ("Jeremy's links in the show notes") the
+  metadata holds out. Surface every such promise on the review screen.

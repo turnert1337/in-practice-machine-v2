@@ -1,0 +1,31 @@
+;FFMETADATA1
+title=How to Trust AI Agents: Measure, Don't Coach
+artist=Jeremy Hodge & Turner Tomlinson
+album=In Practice with Jeremy & Turner
+date=2026
+genre=Podcast
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=54990
+title=Intro
+[CHAPTER]
+TIMEBASE=1/1000
+START=54990
+END=803440
+title=Rocket ship or bubble
+[CHAPTER]
+TIMEBASE=1/1000
+START=803440
+END=1128230
+title=Trust is measurement, not coaching
+[CHAPTER]
+TIMEBASE=1/1000
+START=1128230
+END=1568880
+title=Playtime
+[CHAPTER]
+TIMEBASE=1/1000
+START=1568880
+END=1612390
+title=Outro

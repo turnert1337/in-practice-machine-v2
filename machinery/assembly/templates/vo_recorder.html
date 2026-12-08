@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5EB — VO takes</title>
+<style>
+  :root{--bg:#faf8f4;--fg:#1e2430;--mut:#6b7280;--card:#fff;--line:#e5e1d8;--acc:#2d6a8f;--rec:#c0392b;--ok:#1e8e5a;--music:#b58020}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Charter,Georgia,serif;padding:32px 16px 120px}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 4px}
+  .sub{color:var(--mut);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 16px}
+  .strip{display:flex;gap:6px;margin:4px 0 12px}
+  .seg{flex:1;text-align:center;padding:8px 5px;border-radius:7px;background:#eef0f3;color:var(--mut);font:12px/1.3 ui-sans-serif,system-ui;border:1px solid var(--line)}
+  .seg.music{background:#f3eee2;color:var(--music)}
+  .seg.vo{flex:1.3;background:var(--acc);color:#fff;font-weight:700;border-color:var(--acc)}
+  blockquote{margin:0 0 10px;padding:12px 14px;background:#f6f4ee;border-left:3px solid var(--acc);border-radius:0 8px 8px 0;font-size:16.5px}
+  blockquote p{margin:0 0 8px}blockquote p:last-child{margin:0}
+  label{font:13px ui-sans-serif,system-ui;color:var(--mut)}
+  select{font:14px ui-sans-serif,system-ui;padding:6px 8px;border:1px solid var(--line);border-radius:7px;max-width:100%;background:#fff}
+  .mic-ok{color:var(--ok);font:13px ui-sans-serif,system-ui;font-weight:700}
+  .rowt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+  button{font:14px ui-sans-serif,system-ui;font-weight:700;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  button.rec{background:var(--rec);color:#fff;border-color:var(--rec);min-width:130px}
+  button.rec.live{animation:pulse 1.2s infinite}
+  @keyframes pulse{50%{opacity:.55}}
+  button.submit{background:var(--acc);color:#fff;border-color:var(--acc);font-size:17px;padding:12px 26px}
+  button:disabled{opacity:.45;cursor:default}
+  .got{font:13px ui-sans-serif,system-ui;color:var(--ok);font-weight:700;min-width:120px}
+  #bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--acc);padding:12px 16px}
+  #bar .in{max-width:760px;margin:0 auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  #status{font:15px ui-sans-serif,system-ui;font-weight:700}
+  #status.ok{color:var(--ok)} #status.err{color:var(--rec)}
+  #count{font:13px ui-sans-serif,system-ui;color:var(--mut)}
+  .tip{font:13px/1.5 ui-sans-serif,system-ui;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>5EB — four VO takes</h1>
+  <p class="sub"><b style="color:#1e8e5a">Car-ready: this page works fully OFFLINE.</b> Page, mic, and the submit button all talk only to this laptop — no wifi needed. Plug the RØDE in whenever; the page detects it and switches automatically (watch for "✓ RØDE live"). Record all four, <b>hit submit right there in the car</b> — it lands on this machine instantly and the processing kicks off itself once you're back on wifi. Just don't reload the page between recording and submit (takes live in page memory). One button per take: hit to record, hit to stop, hit again to re-record (overwrites), no playback.</p>
+
+  <div class="card">
+    <div class="rowt" style="margin:0 0 4px">
+      <label for="mic">Mic:</label>
+      <select id="mic"><option>allow mic access…</option></select>
+      <span id="micok" class="mic-ok"></span>
+    </div>
+  </div>
+
+  <div id="takes"></div>
+
+  <p class="tip">Nailed it or you didn't — submit sends whatever exists. Re-record overwrites in place.</p>
+</div>
+
+<div id="bar"><div class="in">
+  <button class="submit" id="sub" disabled>submit all → machine picks up</button>
+  <span id="count">0 of 4 recorded</span>
+  <span id="status"></span>
+</div></div>
+
+<script>
+const TAKES=[
+ {k:"b1",name:"B-1 · Intro (~35s) — music ducks under you",
+  strip:[["music","♪ Brass Sprint full → ducks"],["vo","THIS INTRO VO"],["","Ch 1: rocket ship or bubble"]],
+  script:["This is In Practice, with Jeremy and Turner — second episode from the same Saturday morning, because one conversation turned out to be two weeks of podcast.",
+          "This one's about money and trust. Anthropic went public, and we both run businesses on their subscription, so: rocket ship or bubble? Then — why managing agents stops being coaching and turns into measurement. And what happened when Jeremy gave his agents recess."]},
+ {k:"b2",name:"B-2 · Bridge: market → measurement (~10s)",
+  strip:[["","Ch 1: rocket ship or bubble"],["music","♪ bridge in"],["vo","THIS BRIDGE"],["music","♪ out"],["","Ch 2: trust is measurement"]],
+  script:["Okay, enough market talk. Back on the ground: how do you actually come to trust a system you didn't watch build itself?"]},
+ {k:"b3",name:"B-3 · Bridge: measurement → playtime (~10s)",
+  strip:[["","Ch 2: trust is measurement"],["music","♪ bridge in"],["vo","THIS BRIDGE"],["music","♪ out"],["","Ch 3: playtime"]],
+  script:["And then there's the part of the org chart nobody budgets for. Jeremy built a lab to study what his agents do when you tell them to go play."]},
+ {k:"b4",name:"B-4 · Outro (~25s) — bed rises under you, drum tag ends it",
+  strip:[["","Ch 3: playtime"],["music","♪ bed up"],["vo","THIS OUTRO"],["music","♪ full + drum tag"]],
+  script:["That's the session. We record again in two weeks, and the machine that cut this episode will cut that one too — slightly better, if it's doing its job.",
+          "Longer written versions live at Lossy on Substack. In Practice, with Jeremy and Turner. I'm Turner."]},
+];
+(() => {
+  const blobs={};
+  let stream=null,recorder=null,recording=null,t0=0,timer=null;
+  const $=id=>document.getElementById(id);
+  const host=$("takes");
+  TAKES.forEach(t=>{
+    const c=document.createElement("div"); c.className="card";
+    c.innerHTML="<b>"+t.name+"</b>"+
+      '<div class="strip">'+t.strip.map(s=>'<div class="seg '+s[0]+'">'+s[1]+'</div>').join("")+'</div>'+
+      '<blockquote>'+t.script.map(p=>"<p>"+p+"</p>").join("")+'</blockquote>'+
+      '<div class="rowt"><button class="rec" data-take="'+t.k+'">● record</button><span class="got" id="got_'+t.k+'"></span></div>';
+    host.appendChild(c);
+  });
+
+  async function init(deviceId){
+    if(stream) stream.getTracks().forEach(x=>x.stop());
+    stream=await navigator.mediaDevices.getUserMedia(deviceId?{audio:{deviceId:{exact:deviceId}}}:{audio:true});
+    const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==="audioinput");
+    const sel=$("mic"); sel.innerHTML="";
+    const cur=stream.getAudioTracks()[0].getSettings().deviceId;
+    let rode=null;
+    devs.forEach(d=>{const o=document.createElement("option");o.value=d.deviceId;o.textContent=d.label||"mic";
+      if(d.deviceId===cur)o.selected=true; if(/rode|røde/i.test(d.label))rode=d.deviceId; sel.appendChild(o);});
+    if(!deviceId&&rode&&rode!==cur){await init(rode);return;}
+    const lbl=devs.find(d=>d.deviceId===cur);
+    $("micok").textContent=/rode|røde/i.test(lbl?lbl.label:"")?"✓ RØDE live":"";
+  }
+  $("mic").onchange=e=>init(e.target.value).catch(showErr);
+  navigator.mediaDevices.addEventListener("devicechange",async()=>{
+    if(recording) return; // never yank the mic mid-take
+    try{
+      const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==="audioinput");
+      const rode=devs.find(d=>/rode|røde/i.test(d.label));
+      const cur=stream&&stream.getAudioTracks()[0].getSettings().deviceId;
+      if(rode&&rode.deviceId!==cur) await init(rode.deviceId);
+      else if(!stream) await init();
+    }catch(e){showErr(e);}
+  });
+  $("mic").addEventListener("mousedown",()=>{ if(!stream) init().catch(showErr); });
+  document.addEventListener("click",function once(){ if(!stream) init().catch(showErr); document.removeEventListener("click",once); });
+  function showErr(e){const s=$("status");s.className="err";s.textContent="mic error: "+e.message;}
+  function fmt(ms){const s=Math.round(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+  function refresh(){
+    const n=Object.keys(blobs).length;
+    $("count").textContent=n+" of 4 recorded";
+    $("sub").disabled=n===0;
+  }
+  document.querySelectorAll("button.rec").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      if(!stream){showErr(new Error("no mic"));return;}
+      const key=btn.dataset.take;
+      if(recording===key){recorder.stop();return;}
+      if(recording)return;
+      const chunks=[];
+      recorder=new MediaRecorder(stream,{mimeType:"audio/webm;codecs=opus"});
+      recorder.ondataavailable=e=>chunks.push(e.data);
+      recorder.onstop=()=>{
+        blobs[key]=new Blob(chunks,{type:"audio/webm"});
+        $("got_"+key).textContent="✓ recorded · "+fmt(Date.now()-t0);
+        btn.classList.remove("live");btn.textContent="● re-record";
+        clearInterval(timer);recording=null;refresh();
+      };
+      recorder.start();recording=key;t0=Date.now();
+      btn.classList.add("live");
+      timer=setInterval(()=>{btn.textContent="■ stop "+fmt(Date.now()-t0);},250);
+    });
+  });
+  $("sub").onclick=async()=>{
+    const s=$("status");s.className="";s.textContent="sending…";$("sub").disabled=true;
+    try{
+      for(const k of Object.keys(blobs))
+        await fetch("/upload?name=s5b_"+k+".webm",{method:"POST",body:blobs[k]});
+      await fetch("/upload?name=done5eb.flag",{method:"POST",body:"done"});
+      s.className="ok";s.textContent="✓ sent — the machine has it. You're done here.";
+    }catch(e){s.className="err";s.textContent="send failed: "+e.message+" — hit submit again";$("sub").disabled=false;}
+  };
+  init().catch(showErr);
+})();
+</script>
+</body>
+</html>

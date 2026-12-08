@@ -59,9 +59,9 @@ code{font-family:var(--mono);font-size:.82rem;background:var(--accent-soft);padd
 </header>
 
 <div class="card">
-  <h3><span class="step">1 · LISTEN + FLAGS</span>The 5EB cut — 24:27, chapter-level, levels normalized</h3>
+  <h3><span class="step">1 · LISTEN + FLAGS</span>The ASSEMBLED episode — 26:52, your VOs + Brass Sprint, seams whisper-verified</h3>
   <div class="why">Rocket ship or bubble (0:00) → Trust is measurement (12:05) → Playtime (17:07). Play from anywhere; hit <b>⚑ flag at playhead</b> and the timestamp is captured with a note box. Known machine observations: the ending cuts off mid-riff on your "20% time simulator" line (last words: "…so you don't have to go through all of it") — flag it if you want a word-level trim; otherwise the outro VO ramp covers it.</div>
-  <audio id="player" controls preload="metadata" src="audio/e05b_cut.mp3"></audio>
+  <audio id="player" controls preload="metadata" src="audio/s5eb_final.mp3"></audio>
   <button class="btn stamp" id="stamp">⚑ flag at playhead</button>
   <span class="mono muted" id="phnow" style="margin-left:8px"></span>
   <div id="flags"></div>
@@ -71,7 +71,7 @@ code{font-family:var(--mono);font-size:.82rem;background:var(--accent-soft);padd
 <div class="card">
   <h3><span class="step">2 · VO TAKES</span>Four takes, whenever you're ready — recording is NOT blocked by this page</h3>
   <div class="why">One button per take, no playback, scripts verified against this exact cut. Submit there and the machine assembles immediately; submit here first and your metadata is already locked when the audio lands. Order doesn't matter.</div>
-  <a class="vobtn" href="vo5eb.html">● open the 5EB recorder (4 takes)</a>
+  <b style="color:var(--green)">✓ DONE — four takes in, whisper-verified, assembled.</b> <span class="muted" style="font-size:.85rem">(Re-record any take on <a href="vo5eb.html">the recorder</a> and resubmit; the machine reassembles automatically.)</span>
 </div>
 
 <div class="card">
@@ -93,17 +93,17 @@ code{font-family:var(--mono);font-size:.82rem;background:var(--accent-soft);padd
 
 <div class="card">
   <h3><span class="step">4 · DESCRIPTION</span>Canonical opener applied · your links · dates at bottom</h3>
-  <div class="why">Chapter timestamps show as {placeholders} — the machine injects exact times after assembly (they depend on your VO lengths). Everything else is final text.</div>
+  <div class="why">Chapter times are now REAL (injected from the assembled master). Note: your outro says Jeremy will have links here — add a line for them below if you want the placeholder, or leave as-is.</div>
   <textarea id="v_desc" style="min-height:220px">Jeremy and Turner run large teams of AI agents, and every couple weeks, they sit down to trade notes. Starting in 2026, they decided to build a machine to convey the highlights of those conversations to a weekly podcast. *This is that podcast!*
 
 On this episode: Anthropic went public and both hosts run their businesses on its subscription — rocket ship or bubble? · why trust in agent systems is measurement, not coaching ("green, green, green") · and what happened when Jeremy built a Play Lab and gave his agents recess.
 
 Chapters:
 0:00 Intro
-{t1} Rocket ship or bubble
-{t2} Trust is measurement, not coaching
-{t3} Playtime
-{t4} Outro
+0:55 Rocket ship or bubble
+13:23 Trust is measurement, not coaching
+18:48 Playtime
+26:09 Outro
 
 Longer written versions: https://readlossy.substack.com
 Turner on X: https://x.com/Pseudo_Turner
@@ -114,16 +114,16 @@ Recorded Sat Nov 21, 2026 · Shipped Mon Dec 8, 2026</textarea>
 <div class="card">
   <h3><span class="step">5 · CHAPTER TITLES</span>Burned into the MP3 + show notes</h3>
   <div class="chrow"><span class="tm">0:00</span><input type="text" id="ch_0" value="Intro"></div>
-  <div class="chrow"><span class="tm">~0:40 {t1}</span><input type="text" id="ch_1" value="Rocket ship or bubble"></div>
-  <div class="chrow"><span class="tm">~12:50 {t2}</span><input type="text" id="ch_2" value="Trust is measurement, not coaching"></div>
-  <div class="chrow"><span class="tm">~18:00 {t3}</span><input type="text" id="ch_3" value="Playtime"></div>
-  <div class="chrow"><span class="tm">~25:20 {t4}</span><input type="text" id="ch_4" value="Outro"></div>
+  <div class="chrow"><span class="tm">0:55</span><input type="text" id="ch_1" value="Rocket ship or bubble"></div>
+  <div class="chrow"><span class="tm">13:23</span><input type="text" id="ch_2" value="Trust is measurement, not coaching"></div>
+  <div class="chrow"><span class="tm">18:48</span><input type="text" id="ch_3" value="Playtime"></div>
+  <div class="chrow"><span class="tm">26:09</span><input type="text" id="ch_4" value="Outro"></div>
 </div>
 
 <div class="card">
   <h3><span class="step">6 · SCHEDULE</span>Today, scheduled — not live-clicked (your scheduling-mechanics test)</h3>
   <div class="why">The machine stages the draft fully (Episode 4 · Season 1 · Full, tags, art, body); you drag the MP3 and pick this time on Substack's schedule screen. Suggestion below — edit to taste.</div>
-  <input type="text" id="v_sched" value="Today, Mon Dec 8 · 5:00 PM CT">
+  <input type="text" id="v_sched" value="Today, Mon Dec 8 · 6:00 PM CT">
 </div>
 
 <div class="card locked">
