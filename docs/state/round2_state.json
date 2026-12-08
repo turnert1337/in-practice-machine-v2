@@ -1,6 +1,6 @@
 {
   "round": 2,
-  "updated": "2026-12-07T23:00:00Z",
+  "updated": "2026-12-07T23:30:00Z",
   "_format": "see machinery/report_interaction_protocol.md \u2014 merged by agents, never hand-ordered",
   "done": {
     "t1s2": true,
@@ -71,6 +71,12 @@
       "when": "2026-12-07",
       "where": "t8ec",
       "text": "Round 2 of the panel per Turner's notes: all fade ramps +1s by default; bed restart fixed two ways \u2014 pick 'groove loop' (winner's body, crossfade-looped, 104s) or 'loop-designed regen' (117s); click anywhere on the timeline to play from that spot; all VOs loudness-normalized to -16 LUFS. Whisper fact-check of every take: a4_t1 contained Turner's on-tape tic-tac instruction (excluded, a4_t2 swapped in), a3_t1 had a garbled line (a3_t2 swapped in), intro/bridges verified to match the actual cut's chapter order."
+    },
+    {
+      "who": "Turner",
+      "when": "2026-12-07",
+      "where": "t8ec",
+      "text": "Bridge adjusted, sounding good. The gap in the replay of music is gone, nice work on that, donezo. There's something I'm not seeing a control for here which is how to overlap the music fade in/out with the chapters. For a given fade-in fade-out, the chunk should be centered on the tracks it is bridging with a little overlap of the music ramping up and down. I should be able to adjust the gap between chapters and intro/outro, but whatever that gap is, say 2s, a ramp should overlap that - contain it, and bleed either direction a few seconds. Ramp up/down always ~6s; gap ~2s globally. Also give me some flourish/stinger options to test. Next round."
     }
   ],
   "waiting": {}

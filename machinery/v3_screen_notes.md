@@ -76,3 +76,10 @@
   chapter order, and scans for the trigger word (operators issue tic-tac instructions
   mid-take — those takes carry directives, not content).
 - **Tuning panels get click-to-seek:** click the timeline to audition from that exact spot.
+- **One-click submit (2026-12-07, Turner):** operator tuning screens are served from the
+  local drop-box server (same origin), so submit is a single button that POSTs straight
+  to the machine's watch folder — no GitHub tab, no second click. The repo still gets the
+  round's page pushed as an artifact; the machine ferries the submitted JSON into state.
+- **Centered-ramp transition model (Turner's spec, round 3):** one global voice↔content
+  gap, one global music ramp; every fade is centered on the junction it bridges —
+  it contains the gap and bleeds (ramp−gap)/2 into the audio on both sides.
