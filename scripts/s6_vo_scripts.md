@@ -61,3 +61,35 @@ boundary: chapter ends → sting (~2–3 s from the chosen theme) → bridge VO 
 
 S5 bridge v2 texts (v1 repo's scripts are superseded the same way) are on the VO report page.
 Formal chapter lists per episode (for ID3 + show notes): see the VO report §chapters.
+
+---
+
+## 5EA scripts v3 — CORRECTED against the actual E05A cut (SUPERSEDE A-1..A-4 above; A-5 outro stands)
+
+> 2026-12-07: the A-1..A-4 scripts above describe chapters that are NOT in the E05A cut
+> (wrong source material — machine error, caught at transcript-map time, after Turner had
+> already read them once). Real cut structure: Kit Kat naming 0:00–2:47 · agent HR dept
+> 2:47–12:03 · army of agents & delegation 12:03–18:34 · the 12,000-agent persona study
+> 18:34–21:27. Turner's A-5 outro take (take 2) is episode-agnostic and banked.
+
+### A-1 v3 · Intro (~35s, music under)
+> This is In Practice, with Jeremy and Turner. Two guys who run small armies of AI agents, comparing notes every couple of weeks.
+>
+> This episode: we pick the code word that lets us talk to the machine that edits this show — turns out it works like naming a dog. Jeremy builds an HR department for his sixty-eight agents. We get into why an army of PhD-level interns suddenly costs pennies. And I confess to the week I ran twelve thousand agents to re-run a famous psychology study.
+
+### A-2 v3 · Bridge: naming → agent HR (~8s)
+> That's how the show got its code word. Next: Jeremy gives his sixty-eight agents their own HR department.
+
+### A-3 v3 · Bridge: HR → the army (~8s)
+> That sums up HR for machines. Next: why build an army of agents at all — and what delegation actually buys you.
+
+### A-4 v3 · Bridge: the army → the study (~8s)
+> So the army works for pennies. To close: the week I put twelve thousand agents on one question — whether a name and a zip code change how a machine answers.
+
+### Platform chapters (E05A)
+| start | chapter |
+|---|---|
+| 0:00 | Naming the machine (Kit Kat) |
+| 2:47 | An HR department for agents |
+| 12:03 | The army of PhD interns |
+| 18:34 | The 12,000-agent study |
