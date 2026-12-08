@@ -1,6 +1,6 @@
 {
   "round": 2,
-  "updated": "2026-12-07T22:05:00Z",
+  "updated": "2026-12-07T23:00:00Z",
   "_format": "see machinery/report_interaction_protocol.md \u2014 merged by agents, never hand-ordered",
   "done": {
     "t1s2": true,
@@ -65,6 +65,12 @@
       "when": "2026-12-07",
       "where": "t8te",
       "text": "the flourish shouldn't be so dramatic, but I'll work with the length, level, width when we get to that final VO/music review panel I directed creation of earlier"
+    },
+    {
+      "who": "machine",
+      "when": "2026-12-07",
+      "where": "t8ec",
+      "text": "Round 2 of the panel per Turner's notes: all fade ramps +1s by default; bed restart fixed two ways \u2014 pick 'groove loop' (winner's body, crossfade-looped, 104s) or 'loop-designed regen' (117s); click anywhere on the timeline to play from that spot; all VOs loudness-normalized to -16 LUFS. Whisper fact-check of every take: a4_t1 contained Turner's on-tape tic-tac instruction (excluded, a4_t2 swapped in), a3_t1 had a garbled line (a3_t2 swapped in), intro/bridges verified to match the actual cut's chapter order."
     }
   ],
   "waiting": {}

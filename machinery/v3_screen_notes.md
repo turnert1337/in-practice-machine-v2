@@ -68,3 +68,11 @@
   and during playback a stamp button pins the playhead timestamp into the note. Saved
   annotations merge to state and render back on the same screen — each tool is its own
   historical visual artifact with the operator's marks on it.
+- **VO recorder is one button (2026-12-07, Turner):** press record; press again to re-record
+  over it; NO playback affordance — "either I nailed it or I didn't." Two-take buttons and
+  players are retired.
+- **Whisper fact-check gate (standing):** every captured VO take gets transcribed locally
+  before selection; the machine verifies the read matches the script AND the actual cut's
+  chapter order, and scans for the trigger word (operators issue tic-tac instructions
+  mid-take — those takes carry directives, not content).
+- **Tuning panels get click-to-seek:** click the timeline to audition from that exact spot.

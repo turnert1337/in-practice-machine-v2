@@ -68,7 +68,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:v
 <header>
   <h1>5EA element check <span class="mono muted">· real VOs · real chapters · Brass Sprint</span></h1>
   <p class="sub">The whole episode in miniature: your corrected intro, the four real chapter heads and tails from the actual E05A cut, your bridges riding the sting, your outro on the bed, padding, flourish. Chapters are condensed (first ~15s + last ~10s of each) — every music edge you're tuning is real.
-  Play, drag, repeat; <b>save settings</b> locks the numbers the machine assembles the full episode with.
+  Play, drag, repeat; <b>click anywhere on the timeline to play from that spot</b>; <b>save settings</b> locks the numbers the machine assembles the full episode with.
   <a href="t8_pick_music.html">← the music lane</a> · <a href="t8_timing_editor.html">v1 skeleton (historical)</a></p>
 </header>
 
@@ -89,6 +89,11 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:v
 
 <div class="card">
   <div class="controls" id="controls"></div>
+  <div class="row">
+    <span class="mono muted">bed:</span>
+    <label class="chk"><input type="radio" name="bed" value="bedV2" checked> groove loop (from your winner)</label>
+    <label class="chk"><input type="radio" name="bed" value="bedV3"> loop-designed regen</label>
+  </div>
   <div class="row">
     <span class="mono muted">flourish:</span>
     <label class="chk"><input type="radio" name="fl" value="subtle" checked> subtle (new)</label>
@@ -123,7 +128,8 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:v
   const REPO="turnert1337/in-practice-machine-v2";
   const EL="../music/elements/";
   const FILES={
-    bed:"../music/candidates/brass_sprint_bed.mp3",
+    bedV2:"../music/candidates/brass_sprint_bed_v2.mp3",
+    bedV3:"../music/candidates/brass_sprint_bed_v3.mp3",
     flD:"../music/candidates/flourish_brass.mp3",
     flS:"../music/candidates/flourish_brass_subtle.mp3",
     a1:EL+"vo_a1.mp3", a2:EL+"vo_a2.mp3", a3:EL+"vo_a3.mp3", a4:EL+"vo_a4.mp3", a5:EL+"vo_a5.mp3",
@@ -135,16 +141,16 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:v
   const DEF=[
     ["g","THE OPEN"],
     ["leadIn","music alone up front",0,10,.5,5,"s","full-volume theme before your voice"],
-    ["duckFade","duck-down speed",0.3,5,.1,2,"s","drop to the muffled bed as you start"],
+    ["duckFade","duck-down speed",0.3,6,.1,3,"s","drop to the muffled bed as you start"],
     ["duckLevel","bed level under voice",5,70,1,28,"%","the muffled volume under intro AND outro"],
-    ["segueFade","segue fade-out",0.5,6,.1,2,"s","music out as chapter 1 starts"],
+    ["segueFade","segue fade-out",0.5,7,.1,3,"s","music out as chapter 1 starts"],
     ["g","BRIDGES"],
     ["stingOverlap","sting enters under content",0,3,.1,1,"s","how early the sting sneaks in before the chapter's last word"],
-    ["bridgeFade","bridge fade in/out",0.3,3,.1,1,"s","each edge of the bridge music"],
+    ["bridgeFade","bridge fade in/out",0.3,4,.1,2,"s","each edge of the bridge music"],
     ["bridgeLevel","bridge music level",10,100,1,55,"%","your bridge VO reads over this"],
     ["chGap","breath into next chapter",0,2,.1,0.5,"s","silence between bridge end and next chapter"],
     ["g","THE CLOSE"],
-    ["closeFadeUp","close fade-up",0.5,5,.1,2,"s","music rises as the last chapter ends"],
+    ["closeFadeUp","close fade-up",0.5,6,.1,3,"s","music rises as the last chapter ends"],
     ["endPad","music-only padding",1,10,.5,4,"s","full-volume theme after your last word"],
     ["flGain","flourish level",20,120,5,80,"%","how loud the flourish lands"],
     ["flTrim","flourish length",1,5,.25,3.5,"s","cut the flourish at this length (0.3s fade)"],
@@ -165,12 +171,14 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:v
     show();
   });
   function flPick(){ return document.querySelector("input[name=fl]:checked").value; }
+  function bedPick(){ return document.querySelector("input[name=bed]:checked").value; }
+  document.querySelectorAll("input[name=bed]").forEach(r=>r.addEventListener("change",()=>{saveLocal();}));
   document.querySelectorAll("input[name=fl]").forEach(r=>r.addEventListener("change",()=>{draw();saveLocal();refreshSave();}));
-  try{ const s=JSON.parse(localStorage.getItem("ipm_ec")||"{}");
+  try{ const s=JSON.parse(localStorage.getItem("ipm_ec3")||"{}");
     Object.keys(s).forEach(k=>{ if(k in P){P[k]=s[k]; const r=$("r_"+k); if(r){r.value=s[k]; const d=DEF.find(x=>x[0]===k); $("v_"+k).textContent=s[k]+d[6];}}});
     if(s._fl){ const r=document.querySelector('input[name=fl][value="'+s._fl+'"]'); if(r) r.checked=true; }
   }catch(e){}
-  function saveLocal(){ try{ localStorage.setItem("ipm_ec",JSON.stringify({...P,_fl:flPick()})); }catch(e){} }
+  function saveLocal(){ try{ localStorage.setItem("ipm_ec3",JSON.stringify({...P,_fl:flPick(),_bed:bedPick()})); }catch(e){} }
 
   let D={}; // durations after decode
   function sched(){
@@ -261,38 +269,59 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:v
     }
     ready=true; draw();
   }
-  function play(){
+  function play(from){
+    const off=from||0;
     if(!ready||playing) return;
     if(AC.state==="suspended") AC.resume();
     const s=sched(), t0=AC.currentTime+0.1, lvl=v=>Math.max(v,0.001);
+    if(off>=s.total) return;
     const mg=AC.createGain(); mg.connect(AC.destination);
-    const ms=AC.createBufferSource(); ms.buffer=BUF.bed; ms.loop=true; ms.connect(mg);
+    const bedBuf=BUF[bedPick()];
+    const ms=AC.createBufferSource(); ms.buffer=bedBuf; ms.loop=true; ms.connect(mg);
     const g=mg.gain;
-    g.setValueAtTime(lvl(s.m[0][2]),t0);
+    // level at offset
+    function levelAt(t){
+      let L=s.m.length?s.m[0][2]:1;
+      s.m.forEach(seg=>{ const [a,b,l0,l1]=seg;
+        if(t>=b) L=l1;
+        else if(t>a&&t<b) L=l0+(l1-l0)*(t-a)/(b-a);
+      });
+      return L;
+    }
+    g.setValueAtTime(lvl(levelAt(off)),t0);
     s.m.forEach(seg=>{ const [a,b,l0,l1]=seg;
-      g.setValueAtTime(lvl(l0),t0+a); g.linearRampToValueAtTime(lvl(l1),t0+b); });
-    ms.start(t0); ms.stop(t0+s.total+0.2);
+      if(b<=off) return;
+      const aa=Math.max(a,off);
+      const la=(aa===a)?l0:l0+(l1-l0)*(aa-a)/(b-a);
+      g.setValueAtTime(lvl(la),t0+aa-off);
+      g.linearRampToValueAtTime(lvl(l1),t0+b-off);
+    });
+    ms.start(t0, off % bedBuf.duration); ms.stop(t0+s.total-off+0.2);
     const sources=[ms];
-    function clip(k,at){
-      const sv=AC.createBufferSource(); sv.buffer=BUF[k]; sv.connect(AC.destination);
-      sv.start(t0+at); sources.push(sv);
+    function clip(k,at,gainNode){
+      const dur=D[k]||0, end=at+dur;
+      if(end<=off) return;
+      const sv=AC.createBufferSource(); sv.buffer=BUF[k]; sv.connect(gainNode||AC.destination);
+      if(at>=off) sv.start(t0+(at-off)); else sv.start(t0, off-at);
+      sources.push(sv); return sv;
     }
     s.voice.forEach(v=>clip(v.k,v.at));
     s.content.forEach(c=>clip(c.k,c.at));
-    if(s.flAt!=null){
+    if(s.flAt!=null && s.flAt+P.flTrim>off){
       const fb=flPick()==="dramatic"?BUF.flD:BUF.flS;
       const fg=AC.createGain(); fg.gain.value=P.flGain/100; fg.connect(AC.destination);
       const fs=AC.createBufferSource(); fs.buffer=fb; fs.connect(fg);
-      fg.gain.setValueAtTime(P.flGain/100,t0+s.flAt+P.flTrim-0.3);
-      fg.gain.linearRampToValueAtTime(0.001,t0+s.flAt+P.flTrim);
-      fs.start(t0+s.flAt); fs.stop(t0+s.flAt+P.flTrim+0.05); sources.push(fs);
+      fg.gain.setValueAtTime(P.flGain/100,t0+Math.max(s.flAt+P.flTrim-0.3-off,0));
+      fg.gain.linearRampToValueAtTime(0.001,t0+Math.max(s.flAt+P.flTrim-off,0.05));
+      if(s.flAt>=off) fs.start(t0+s.flAt-off); else fs.start(t0, off-s.flAt);
+      fs.stop(t0+Math.max(s.flAt+P.flTrim-off,0.1)+0.05); sources.push(fs);
     }
-    playing={sources,t0,total:s.total};
-    window.__ipmPlayhead=()=>playing?(AC.currentTime-playing.t0):null;
+    playing={sources,t0,total:s.total,off};
+    window.__ipmPlayhead=()=>playing?(playing.off+AC.currentTime-playing.t0):null;
     const ph=$("playhead"); ph.style.display="block";
     (function step(){
       if(!playing) return;
-      const el=AC.currentTime-playing.t0;
+      const el=playing.off+AC.currentTime-playing.t0;
       if(el>=playing.total){ stop(); return; }
       ph.style.left=Math.max(0,el/playing.total*100)+"%";
       rafId=requestAnimationFrame(step);
@@ -303,7 +332,13 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:v
     if(rafId) cancelAnimationFrame(rafId);
     $("playhead").style.display="none";
   }
-  $("play").addEventListener("click",play);
+  $("play").addEventListener("click",()=>play(0));
+  tl.addEventListener("click",e=>{
+    if(!ready) return;
+    const r=tl.getBoundingClientRect();
+    const frac=Math.min(Math.max((e.clientX-r.left)/r.width,0),1);
+    stop(); play(frac*sched().total);
+  });
   $("stop").addEventListener("click",stop);
   $("hear-fl").addEventListener("click",e=>{
     e.preventDefault(); if(!ready) return; if(AC.state==="suspended") AC.resume();
@@ -311,12 +346,12 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:v
     const fg=AC.createGain(); fg.gain.value=P.flGain/100; fg.connect(AC.destination);
     const x=AC.createBufferSource(); x.buffer=fb; x.connect(fg); x.start();
   });
-  $("reset").addEventListener("click",()=>{ try{localStorage.removeItem("ipm_ec");}catch(e){} location.reload(); });
+  $("reset").addEventListener("click",()=>{ try{localStorage.removeItem("ipm_ec3");}catch(e){} location.reload(); });
 
   function refreshSave(){
     let who="Turner"; try{ who=localStorage.getItem("ipm_who")||"Turner"; }catch(e){}
     const body="**Who:** "+who+"\n**Where:** t8ec (element check)\n**Note:**\nLOCKED settings for full 5EA assembly:\n```json\n"+
-      JSON.stringify({...P,flourish:flPick()},null,2)+"\n```";
+      JSON.stringify({...P,flourish:flPick(),bed:bedPick()},null,2)+"\n```";
     $("save").href="https://github.com/"+REPO+"/issues/new?title="+
       encodeURIComponent("[note] "+who+" · 5EA assembly settings (LOCKED)")+"&body="+encodeURIComponent(body);
   }
