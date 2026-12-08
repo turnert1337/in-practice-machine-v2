@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>5EA element check</title>
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#ffffff; --fg:#23211c; --muted:#6f6a5e; --line:#e3dfd4;
+  --accent:#2d6b8a; --accent-soft:#dcebf2; --green:#3d7a4e; --amber:#b58020;
+  --music:#d9a84e; --voice:#2d6b8a; --content:#7a9a7e;
+  --mono:"SF Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141619; --panel:#1d2126; --fg:#e8eaed; --muted:#949ba3; --line:#30363c;
+  --accent:#5aa3c7; --accent-soft:#1f3340; --green:#6fb983; --amber:#d9a84e;
+  --music:#b58b3a; --voice:#5aa3c7; --content:#5d7f62;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#141619; --panel:#1d2126; --fg:#e8eaed; --muted:#949ba3; --line:#30363c;
+  --accent:#5aa3c7; --accent-soft:#1f3340; --green:#6fb983; --amber:#d9a84e;
+  --music:#b58b3a; --voice:#5aa3c7; --content:#5d7f62;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Charter,Georgia,serif;padding:0 16px 80px}
+.wrap{max-width:880px;margin:0 auto}
+header{padding:26px 0 8px}
+h1{font-size:1.45rem;margin:0}
+.sub{color:var(--muted);margin:4px 0 0;font-size:.92rem}
+a{color:var(--accent)}
+.mono{font-family:var(--mono);font-size:.82rem}
+.muted{color:var(--muted)}
+.btn{display:inline-block;font-family:var(--mono);font-size:.82rem;border:1px solid var(--accent);color:var(--accent);background:none;border-radius:6px;padding:8px 16px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--accent-soft)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.big{font-size:1rem;padding:10px 26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+#tl{position:relative;height:128px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+#tl .lane-label{position:absolute;left:6px;font-family:var(--mono);font-size:.6rem;color:var(--muted);z-index:3}
+.blk{position:absolute;border-radius:3px}
+.blk.lbl{font-family:var(--mono);font-size:.55rem;color:#fff;overflow:hidden;white-space:nowrap;padding:2px 3px}
+#playhead{position:absolute;top:0;bottom:0;width:2px;background:#c0392b;z-index:5;display:none}
+.ticks{position:relative;height:16px;font-family:var(--mono);font-size:.6rem;color:var(--muted)}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 22px;margin-top:6px}
+.ctl{display:flex;flex-direction:column;padding:7px 0;border-bottom:1px dashed var(--line)}
+.ctl .top{display:flex;justify-content:space-between;align-items:baseline;font-size:.86rem}
+.ctl .top b{font-weight:700}
+.ctl .val{font-family:var(--mono);font-size:.78rem;color:var(--accent)}
+.ctl input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0 0}
+.ctl .hint{font-size:.72rem;color:var(--muted);margin-top:2px}
+.grp{font-family:var(--mono);font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:16px 0 2px;grid-column:1/-1}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+#status{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+label.chk{display:flex;gap:8px;align-items:center;font-size:.88rem}
+#selbtn{position:absolute;display:none;z-index:50}
+.anno{border-left:3px solid var(--accent);padding:4px 10px;margin:8px 0;font-size:.88rem;background:var(--bg);border-radius:0 6px 6px 0}
+.anno .m{font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+.anno .q{color:var(--muted);font-style:italic;font-size:.8rem}
+textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font:inherit;font-size:.9rem;padding:8px 10px}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>5EA element check <span class="mono muted">· real VOs · real chapters · Brass Sprint</span></h1>
+  <p class="sub">The whole episode in miniature: your corrected intro, the four real chapter heads and tails from the actual E05A cut, your bridges riding the sting, your outro on the bed, padding, flourish. Chapters are condensed (first ~15s + last ~10s of each) — every music edge you're tuning is real.
+  Play, drag, repeat; <b>save settings</b> locks the numbers the machine assembles the full episode with.
+  <a href="t8_pick_music.html">← the music lane</a> · <a href="t8_timing_editor.html">v1 skeleton (historical)</a></p>
+</header>
+
+<div class="card">
+  <div class="ticks" id="ticks"></div>
+  <div id="tl">
+    <div class="lane-label" style="top:8px">MUSIC</div>
+    <div class="lane-label" style="top:52px">VOICE</div>
+    <div class="lane-label" style="top:94px">CONTENT</div>
+    <div id="playhead"></div>
+  </div>
+  <div class="row">
+    <button class="btn primary big" id="play">▶ play the episode-in-miniature</button>
+    <button class="btn" id="stop">■ stop</button>
+    <span id="status">loading audio…</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="controls" id="controls"></div>
+  <div class="row">
+    <span class="mono muted">flourish:</span>
+    <label class="chk"><input type="radio" name="fl" value="subtle" checked> subtle (new)</label>
+    <label class="chk"><input type="radio" name="fl" value="dramatic"> dramatic (v1)</label>
+    <label class="chk"><input type="radio" name="fl" value="none"> none</label>
+    <a href="#" class="mono" id="hear-fl">hear it alone</a>
+  </div>
+  <div class="row">
+    <a class="btn primary" id="save" target="_blank" rel="noopener">save settings → GitHub (machine assembles full 5EA with these)</a>
+    <button class="btn" id="reset">reset defaults</button>
+  </div>
+</div>
+
+<div class="card" id="annos">
+  <b>Annotations — they live on this tool</b>
+  <p class="sub" style="margin-top:2px">Box is always open. Select any text → <b>✎ annotate</b>; while playing, <b>⚑ stamp</b> pins the playhead time. Notes merge to main and render below.</p>
+  <div id="anno-list"></div>
+  <textarea id="anno-text" placeholder="annotation…"></textarea>
+  <div class="row">
+    <button class="btn" id="stamp">⚑ stamp playhead time</button>
+    <a class="btn primary" id="anno-save" target="_blank" rel="noopener">save annotation → GitHub</a>
+  </div>
+</div>
+
+<button class="btn" id="selbtn">✎ annotate</button>
+
+<footer>t8 · the music lane · part of <a href="../index.html">round 2</a> · settings + annotations ferry via the <a href="https://github.com/turnert1337/in-practice-machine-v2/blob/main/machinery/report_interaction_protocol.md" target="_blank" rel="noopener">interaction protocol</a></footer>
+</div>
+
+<script>
+(function(){
+  const REPO="turnert1337/in-practice-machine-v2";
+  const EL="../music/elements/";
+  const FILES={
+    bed:"../music/candidates/brass_sprint_bed.mp3",
+    flD:"../music/candidates/flourish_brass.mp3",
+    flS:"../music/candidates/flourish_brass_subtle.mp3",
+    a1:EL+"vo_a1.mp3", a2:EL+"vo_a2.mp3", a3:EL+"vo_a3.mp3", a4:EL+"vo_a4.mp3", a5:EL+"vo_a5.mp3",
+    c1h:EL+"ch1_head.mp3", c1t:EL+"ch1_tail.mp3",
+    c2h:EL+"ch2_head.mp3", c2t:EL+"ch2_tail.mp3",
+    c3h:EL+"ch3_head.mp3", c3t:EL+"ch3_tail.mp3",
+    c4h:EL+"ch4_head.mp3", c4t:EL+"ch4_tail.mp3"
+  };
+  const DEF=[
+    ["g","THE OPEN"],
+    ["leadIn","music alone up front",0,10,.5,5,"s","full-volume theme before your voice"],
+    ["duckFade","duck-down speed",0.3,5,.1,2,"s","drop to the muffled bed as you start"],
+    ["duckLevel","bed level under voice",5,70,1,28,"%","the muffled volume under intro AND outro"],
+    ["segueFade","segue fade-out",0.5,6,.1,2,"s","music out as chapter 1 starts"],
+    ["g","BRIDGES"],
+    ["stingOverlap","sting enters under content",0,3,.1,1,"s","how early the sting sneaks in before the chapter's last word"],
+    ["bridgeFade","bridge fade in/out",0.3,3,.1,1,"s","each edge of the bridge music"],
+    ["bridgeLevel","bridge music level",10,100,1,55,"%","your bridge VO reads over this"],
+    ["chGap","breath into next chapter",0,2,.1,0.5,"s","silence between bridge end and next chapter"],
+    ["g","THE CLOSE"],
+    ["closeFadeUp","close fade-up",0.5,5,.1,2,"s","music rises as the last chapter ends"],
+    ["endPad","music-only padding",1,10,.5,4,"s","full-volume theme after your last word"],
+    ["flGain","flourish level",20,120,5,80,"%","how loud the flourish lands"],
+    ["flTrim","flourish length",1,5,.25,3.5,"s","cut the flourish at this length (0.3s fade)"],
+  ];
+  const P={}; const ctl=document.getElementById("controls");
+  const $=s=>document.getElementById(s);
+  DEF.forEach(d=>{
+    if(d[0]==="g"){ const g=document.createElement("div"); g.className="grp"; g.textContent=d[1]; ctl.appendChild(g); return; }
+    const [k,label,min,max,step,def,unit,hint]=d; P[k]=def;
+    const w=document.createElement("div"); w.className="ctl";
+    w.innerHTML='<div class="top"><b>'+label+'</b><span class="val" id="v_'+k+'"></span></div>'+
+      '<input type="range" id="r_'+k+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+def+'">'+
+      '<div class="hint">'+hint+'</div>';
+    ctl.appendChild(w);
+    const r=w.querySelector("input"), v=w.querySelector(".val");
+    const show=()=>{v.textContent=r.value+unit;};
+    r.addEventListener("input",()=>{P[k]=parseFloat(r.value);show();draw();saveLocal();refreshSave();});
+    show();
+  });
+  function flPick(){ return document.querySelector("input[name=fl]:checked").value; }
+  document.querySelectorAll("input[name=fl]").forEach(r=>r.addEventListener("change",()=>{draw();saveLocal();refreshSave();}));
+  try{ const s=JSON.parse(localStorage.getItem("ipm_ec")||"{}");
+    Object.keys(s).forEach(k=>{ if(k in P){P[k]=s[k]; const r=$("r_"+k); if(r){r.value=s[k]; const d=DEF.find(x=>x[0]===k); $("v_"+k).textContent=s[k]+d[6];}}});
+    if(s._fl){ const r=document.querySelector('input[name=fl][value="'+s._fl+'"]'); if(r) r.checked=true; }
+  }catch(e){}
+  function saveLocal(){ try{ localStorage.setItem("ipm_ec",JSON.stringify({...P,_fl:flPick()})); }catch(e){} }
+
+  let D={}; // durations after decode
+  function sched(){
+    const d=k=>D[k]||10;
+    const ev=[]; // music gain events [t, level] with ramps handled pairwise
+    const voice=[], content=[];
+    let t=0;
+    const voIn=P.leadIn;
+    voice.push({k:"a1",at:voIn,lbl:"intro"});
+    const introEnd=voIn+d("a1");
+    // content chain helper
+    let cursor=introEnd;
+    const m=[]; // music segments [t0,t1,l0,l1]
+    m.push([0,voIn,1,1],[voIn,voIn+P.duckFade,1,P.duckLevel/100],[voIn+P.duckFade,introEnd,P.duckLevel/100,P.duckLevel/100],[introEnd,introEnd+P.segueFade,P.duckLevel/100,0]);
+    const bridges=[["c1h","c1t","a2"],["c2h","c2t","a3"],["c3h","c3t","a4"]];
+    let chN=1;
+    bridges.forEach(b=>{
+      const [h,tl,vo]=b;
+      content.push({k:h,at:cursor,lbl:"ch"+chN});
+      cursor+=d(h)-0.3;
+      content.push({k:tl,at:cursor,lbl:""});
+      const tailEnd=cursor+d(tl);
+      // sting in under the tail's end
+      const sIn=tailEnd-P.stingOverlap;
+      m.push([sIn,sIn+P.bridgeFade,0,P.bridgeLevel/100]);
+      const voAt=Math.max(tailEnd+0.2,sIn+P.bridgeFade);
+      voice.push({k:vo,at:voAt,lbl:"bridge"});
+      const voEnd=voAt+d(vo);
+      m.push([sIn+P.bridgeFade,voEnd,P.bridgeLevel/100,P.bridgeLevel/100],[voEnd,voEnd+P.bridgeFade,P.bridgeLevel/100,0]);
+      cursor=voEnd+P.bridgeFade+P.chGap;
+      chN++;
+    });
+    content.push({k:"c4h",at:cursor,lbl:"ch4"});
+    cursor+=d("c4h")-0.3;
+    content.push({k:"c4t",at:cursor,lbl:""});
+    const lastEnd=cursor+d("c4t");
+    const upStart=lastEnd-1;
+    m.push([upStart,upStart+P.closeFadeUp,0,P.duckLevel/100]);
+    const oAt=lastEnd+0.3;
+    voice.push({k:"a5",at:oAt,lbl:"outro"});
+    const oEnd=oAt+d("a5");
+    m.push([upStart+P.closeFadeUp,oEnd,P.duckLevel/100,P.duckLevel/100],[oEnd,oEnd+1,P.duckLevel/100,1]);
+    const padEnd=oEnd+1+P.endPad;
+    m.push([oEnd+1,padEnd,1,1]);
+    let total=padEnd+1;
+    let flAt=null;
+    if(flPick()!=="none"){ flAt=padEnd; m.push([padEnd,padEnd+0.6,1,0]); total=padEnd+P.flTrim+0.5; }
+    else m.push([padEnd,padEnd+2,1,0]);
+    return {m,voice,content,flAt,total};
+  }
+
+  const tl=$("tl"), ticks=$("ticks");
+  function blk(x,w,top,h,color,label){
+    const d=document.createElement("div"); d.className="blk"+(label?" lbl":"");
+    d.style.cssText="left:"+x+"%;width:"+Math.max(w,.3)+"%;top:"+top+"px;height:"+h+"px;background:"+color;
+    if(label) d.textContent=label;
+    tl.appendChild(d); return d;
+  }
+  function draw(){
+    tl.querySelectorAll(".blk").forEach(e=>e.remove()); ticks.innerHTML="";
+    const s=sched(), T=s.total, px=t=>t/T*100;
+    s.m.forEach(seg=>{
+      const [t0,t1,l0,l1]=seg;
+      const lmax=Math.max(l0,l1,0.02);
+      const top=6+38*(1-lmax), h=38*lmax;
+      const d=blk(px(t0),px(t1-t0),top,h,"var(--music)");
+      if(l0!==l1){
+        const y0=100*(1-l0/lmax), y1=100*(1-l1/lmax);
+        d.style.clipPath="polygon(0 "+y0+"%, 100% "+y1+"%, 100% 100%, 0 100%)";
+      }
+      d.style.opacity=.9;
+    });
+    if(s.flAt!=null) blk(px(s.flAt),px(Math.min(P.flTrim,(D.flS||4))),6,38,"var(--green)","flourish");
+    s.voice.forEach(v=>blk(px(v.at),px(D[v.k]||5),50,26,"var(--voice)",v.lbl));
+    s.content.forEach(c=>blk(px(c.at),px(D[c.k]||10),92,22,"var(--content)",c.lbl));
+    for(let t=0;t<=T;t+=20){ const sp=document.createElement("span"); sp.style.left=px(t)+"%"; sp.textContent=t+"s"; ticks.appendChild(sp); }
+    $("status").textContent=ready?("total "+T.toFixed(0)+"s (~"+(T/60).toFixed(1)+" min) — ready"):"loading audio…";
+  }
+
+  let AC=null,BUF={},ready=false,playing=null,rafId=null;
+  async function load(){
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    for(const k of Object.keys(FILES)){
+      const r=await fetch(FILES[k]);
+      if(!r.ok) throw new Error(FILES[k]+" "+r.status);
+      BUF[k]=await AC.decodeAudioData(await r.arrayBuffer());
+      D[k]=BUF[k].duration;
+    }
+    ready=true; draw();
+  }
+  function play(){
+    if(!ready||playing) return;
+    if(AC.state==="suspended") AC.resume();
+    const s=sched(), t0=AC.currentTime+0.1, lvl=v=>Math.max(v,0.001);
+    const mg=AC.createGain(); mg.connect(AC.destination);
+    const ms=AC.createBufferSource(); ms.buffer=BUF.bed; ms.loop=true; ms.connect(mg);
+    const g=mg.gain;
+    g.setValueAtTime(lvl(s.m[0][2]),t0);
+    s.m.forEach(seg=>{ const [a,b,l0,l1]=seg;
+      g.setValueAtTime(lvl(l0),t0+a); g.linearRampToValueAtTime(lvl(l1),t0+b); });
+    ms.start(t0); ms.stop(t0+s.total+0.2);
+    const sources=[ms];
+    function clip(k,at){
+      const sv=AC.createBufferSource(); sv.buffer=BUF[k]; sv.connect(AC.destination);
+      sv.start(t0+at); sources.push(sv);
+    }
+    s.voice.forEach(v=>clip(v.k,v.at));
+    s.content.forEach(c=>clip(c.k,c.at));
+    if(s.flAt!=null){
+      const fb=flPick()==="dramatic"?BUF.flD:BUF.flS;
+      const fg=AC.createGain(); fg.gain.value=P.flGain/100; fg.connect(AC.destination);
+      const fs=AC.createBufferSource(); fs.buffer=fb; fs.connect(fg);
+      fg.gain.setValueAtTime(P.flGain/100,t0+s.flAt+P.flTrim-0.3);
+      fg.gain.linearRampToValueAtTime(0.001,t0+s.flAt+P.flTrim);
+      fs.start(t0+s.flAt); fs.stop(t0+s.flAt+P.flTrim+0.05); sources.push(fs);
+    }
+    playing={sources,t0,total:s.total};
+    window.__ipmPlayhead=()=>playing?(AC.currentTime-playing.t0):null;
+    const ph=$("playhead"); ph.style.display="block";
+    (function step(){
+      if(!playing) return;
+      const el=AC.currentTime-playing.t0;
+      if(el>=playing.total){ stop(); return; }
+      ph.style.left=Math.max(0,el/playing.total*100)+"%";
+      rafId=requestAnimationFrame(step);
+    })();
+  }
+  function stop(){
+    if(playing){ playing.sources.forEach(x=>{try{x.stop();}catch(e){}}); playing=null; }
+    if(rafId) cancelAnimationFrame(rafId);
+    $("playhead").style.display="none";
+  }
+  $("play").addEventListener("click",play);
+  $("stop").addEventListener("click",stop);
+  $("hear-fl").addEventListener("click",e=>{
+    e.preventDefault(); if(!ready) return; if(AC.state==="suspended") AC.resume();
+    const fb=flPick()==="dramatic"?BUF.flD:BUF.flS;
+    const fg=AC.createGain(); fg.gain.value=P.flGain/100; fg.connect(AC.destination);
+    const x=AC.createBufferSource(); x.buffer=fb; x.connect(fg); x.start();
+  });
+  $("reset").addEventListener("click",()=>{ try{localStorage.removeItem("ipm_ec");}catch(e){} location.reload(); });
+
+  function refreshSave(){
+    let who="Turner"; try{ who=localStorage.getItem("ipm_who")||"Turner"; }catch(e){}
+    const body="**Who:** "+who+"\n**Where:** t8ec (element check)\n**Note:**\nLOCKED settings for full 5EA assembly:\n```json\n"+
+      JSON.stringify({...P,flourish:flPick()},null,2)+"\n```";
+    $("save").href="https://github.com/"+REPO+"/issues/new?title="+
+      encodeURIComponent("[note] "+who+" · 5EA assembly settings (LOCKED)")+"&body="+encodeURIComponent(body);
+  }
+  refreshSave(); draw();
+  load().catch(e=>{ $("status").textContent="audio load failed: "+e.message; });
+
+  // annotations
+  fetch("../state/round2_state.json?v="+Date.now()).then(r=>r.json()).then(st=>{
+    (st.annotations||[]).filter(a=>a.where==="t8ec"||a.where==="t8te").forEach(a=>{
+      const d=document.createElement("div"); d.className="anno";
+      const m=document.createElement("div"); m.className="m"; m.textContent=(a.who||"?")+" · "+(a.when||"")+(a.where==="t8te"?" · from the v1 skeleton":"");
+      d.appendChild(m);
+      if(a.quote){const q=document.createElement("div");q.className="q";q.textContent="“"+a.quote+"”";d.appendChild(q);}
+      const b=document.createElement("div"); b.textContent=a.text||""; d.appendChild(b);
+      $("anno-list").appendChild(d);
+    });
+  }).catch(()=>{});
+  let quote="";
+  function refreshAnno(){
+    let who="Turner"; try{ who=localStorage.getItem("ipm_who")||"Turner"; }catch(e){}
+    let body="**Who:** "+who+"\n**Where:** t8ec (element check)\n";
+    if(quote) body+="**Quote:** "+quote+"\n";
+    body+="**Note:**\n"+$("anno-text").value;
+    $("anno-save").href="https://github.com/"+REPO+"/issues/new?title="+
+      encodeURIComponent("[note] "+who+" · t8ec annotation")+"&body="+encodeURIComponent(body);
+  }
+  $("anno-text").addEventListener("input",refreshAnno);
+  $("stamp").addEventListener("click",()=>{
+    const t=window.__ipmPlayhead?window.__ipmPlayhead():null;
+    $("anno-text").value=(t!=null?"[at "+t.toFixed(1)+"s] ":"[not playing] ")+$("anno-text").value;
+    refreshAnno(); $("anno-text").focus();
+  });
+  const sb=$("selbtn");
+  document.addEventListener("mouseup",e=>{
+    if(e.target===sb) return;
+    setTimeout(()=>{
+      const sel=window.getSelection(), txt=sel?String(sel).trim():"";
+      if(txt&&txt.length>2&&txt.length<400){
+        const r=sel.getRangeAt(0).getBoundingClientRect();
+        sb.style.display="block";
+        sb.style.left=(window.scrollX+r.left)+"px";
+        sb.style.top=(window.scrollY+r.bottom+6)+"px";
+        sb.dataset.q=txt;
+      } else sb.style.display="none";
+    },10);
+  });
+  sb.addEventListener("click",()=>{
+    quote=sb.dataset.q||""; sb.style.display="none";
+    refreshAnno(); $("anno-text").focus();
+    $("annos").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  refreshAnno();
+})();
+</script>
+</body>
+</html>
