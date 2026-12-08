@@ -1,9 +1,19 @@
 {
   "round": 2,
-  "updated": "2026-12-05T17:30:00Z",
-  "_format": "see machinery/report_interaction_protocol.md — merged by agents, never hand-ordered",
-  "done": {},
-  "notes": {},
+  "updated": "2026-12-07T15:00:00Z",
+  "_format": "see machinery/report_interaction_protocol.md \u2014 merged by agents, never hand-ordered",
+  "done": {
+    "t1s2": true
+  },
+  "notes": {
+    "t1s2": [
+      {
+        "who": "Turner",
+        "when": "2026-12-07",
+        "text": "No trims \u2014 ship as cut. (Relayed by the machine on Turner's word, 2026-12-07. He'll listen on the drive tomorrow and re-flag if anything jumps out \u2014 any later flags get picked up as a patch.)"
+      }
+    ]
+  },
   "annotations": [],
   "waiting": {}
 }
