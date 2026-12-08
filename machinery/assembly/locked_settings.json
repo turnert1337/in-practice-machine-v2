@@ -1,0 +1,15 @@
+{
+  "_locked_by": "Turner, round-4 one-click submission, 2026-12-08 — the defaults for ALL future episodes until he re-tunes",
+  "gap": 0.75,
+  "ramp": 6,
+  "leadIn": 3,
+  "duckFade": 3,
+  "duckLevel": 40,
+  "bridgeLevel": 55,
+  "endPad": 1,
+  "flGain": 80,
+  "flTrim": 2,
+  "flourish": "fl_drumtag.mp3",
+  "bed": "brass_sprint_bed_v2.mp3",
+  "target_lufs": -16
+}
