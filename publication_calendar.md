@@ -6,7 +6,7 @@
 
 | Code | Session recorded | Publish date | Status | Published link | Verified |
 |---|---|---|---|---|---|
-| 5EA | S05 · Sat 2026-11-21 | **✅ Mon 2026-12-08 13:15 UTC** | ✅ published as public Ep 3 — "PhD-Level Interns Cost Pennies. Now What?" (Turner's click) | [post](https://readlossy.substack.com/p/phd-level-interns-cost-pennies-now) | RSS ✓ (ep 3, 13:16 UTC) · chapters ✓ survived re-encode · Spotify polling |
+| 5EA | S05 · Sat 2026-11-21 | **✅ Mon 2026-12-08 13:15 UTC** | ✅ published as public Ep 3 — "PhD-Level Interns Cost Pennies. Now What?" (Turner's click) | [post](https://readlossy.substack.com/p/phd-level-interns-cost-pennies-now) | RSS ✓ (ep 3, 13:16 UTC) · chapters ✓ survived re-encode · Spotify ✓ [episode](https://open.spotify.com/episode/5PoYN2Oz32JHz0H3Y4T9tg) |
 | 5EB | S05 · Sat 2026-11-21 | **Mon 2026-12-07** | 🔴 staged after 5EA | — | — |
 | 6EA | S06 · Sat 2026-12-05 | **Mon 2026-12-14** | 🟡 cut v1 ready for review (17:56) | — | — |
 | 6EB | S06 · Sat 2026-12-05 | **Mon 2026-12-21** | 🟡 cut v1 ready for review (22:55) | — | — |

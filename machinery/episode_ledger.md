@@ -9,7 +9,7 @@
 |---|---|---|---|---|---|
 | 1 | ep1 (v0 era) | One Project, One Screen | 2026-08 session | 2026-09-03 | [Substack](https://readlossy.substack.com/p/one-project-one-screen) |
 | 2 | ep4 (v1 repo) | A System That Builds Systems | 2026-11-01 session | 2026-11-16 | [Substack](https://readlossy.substack.com/p/a-system-that-builds-systems) · [Spotify](https://open.spotify.com/episode/26hPoeq2WkxL2vLC8hal5l) |
-| 3 | E05A (v2 repo) | PhD-Level Interns Cost Pennies. Now What? | S05 · 2026-11-21 | 2026-12-08 13:15 UTC | [Substack](https://readlossy.substack.com/p/phd-level-interns-cost-pennies-now) · Spotify propagating · [receipt](https://turnert1337.github.io/in-practice-machine-v2/tasks/t10_publication_receipt_5ea.html) |
+| 3 | E05A (v2 repo) | PhD-Level Interns Cost Pennies. Now What? | S05 · 2026-11-21 | 2026-12-08 13:15 UTC | [Substack](https://readlossy.substack.com/p/phd-level-interns-cost-pennies-now) · [Spotify](https://open.spotify.com/episode/5PoYN2Oz32JHz0H3Y4T9tg) · [receipt](https://turnert1337.github.io/in-practice-machine-v2/tasks/t10_publication_receipt_5ea.html) |
 
 Notes: internal ep2 was lost (never published); internal ep3 skipped → that's why
 public # ≠ internal #. Show: "In Practice with Jeremy & Turner" (locked 2026-12-08,
