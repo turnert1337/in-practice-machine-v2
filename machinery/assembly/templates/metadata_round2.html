@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5A metadata — round 2</title>
+<style>
+:root{--bg:#f6f4ef;--panel:#fff;--fg:#23211c;--muted:#6f6a5e;--line:#e3dfd4;--accent:#2d6b8a;--accent-soft:#dcebf2;--green:#3d7a4e;--amber:#b58020;--mono:"SF Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Charter,Georgia,serif;padding:0 16px 90px}
+.wrap{max-width:820px;margin:0 auto}
+header{padding:26px 0 8px}
+h1{font-size:1.45rem;margin:0}
+.sub{color:var(--muted);margin:4px 0 0;font-size:.92rem}
+.mono{font-family:var(--mono);font-size:.8rem}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.item h3{margin:0 0 4px;font-size:1rem}
+.why{font-size:.84rem;color:var(--muted);margin:4px 0 10px}
+input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:.92rem;padding:8px 10px}
+textarea{min-height:60px}
+.anno-l{font-family:var(--mono);font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 2px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;cursor:pointer;background:var(--bg)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt input{margin-top:5px}
+.opt b{font-size:.98rem}
+.score{font-family:var(--mono);font-size:.7rem;color:var(--muted);display:block;margin-top:2px}
+.quote{font-size:.8rem;color:var(--muted);font-style:italic;margin-top:4px}
+details{margin:8px 0}
+summary{cursor:pointer;font-family:var(--mono);font-size:.8rem;color:var(--accent)}
+.covers{display:flex;gap:14px;flex-wrap:wrap}
+.covers figure{margin:0;flex:1 1 220px;max-width:280px}
+.covers img{width:100%;border-radius:8px;border:1px solid var(--line)}
+.covers figcaption{font-family:var(--mono);font-size:.68rem;color:var(--muted);margin-top:4px}
+.btn{display:inline-block;font-family:var(--mono);font-size:.82rem;border:1px solid var(--accent);color:var(--accent);background:none;border-radius:6px;padding:8px 16px;cursor:pointer}
+.btn.primary{background:var(--accent);color:#fff;font-size:1rem;padding:10px 26px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:2px solid var(--accent);padding:12px 16px}
+#bar .in{max-width:820px;margin:0 auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#substat{font-family:var(--mono);font-size:.85rem;font-weight:700}
+#substat.ok{color:var(--green)}
+code{font-family:var(--mono);font-size:.82rem;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+.locked{border-left:4px solid var(--green)}
+.locked table{width:100%;border-collapse:collapse;font-size:.88rem}
+.locked td{padding:5px 8px;border-top:1px solid var(--line);vertical-align:top}
+.locked td:first-child{font-family:var(--mono);font-size:.74rem;color:var(--muted);white-space:nowrap}
+.pill{font-family:var(--mono);font-size:.66rem;color:#fff;background:var(--green);border-radius:99px;padding:2px 9px}
+.rec{font-family:var(--mono);font-size:.64rem;color:#fff;background:var(--amber);border-radius:99px;padding:2px 7px;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>5A metadata — round 2 <span class="mono muted">· your round-1 notes, answered</span></h1>
+  <p class="sub">Title gauntlet ran (3 generator agents → 16-title pool → 5 persona'd audience-testers → Borda count). Cover art <b>found</b> in the previous session's assets. Description rebuilt on your canonical opener. Locked items collapsed at the bottom. One-click submit turns it back to me.</p>
+</header>
+
+<div class="card item">
+  <h3>1 · Title — top 3 from the gauntlet</h3>
+  <div class="why">All 5 personas ranked a 16-title pool for "I need to know that / that will be fun." Scores are Borda points (max 40). Honest note: the spread at the top is tight — #2 and #3 tied at 25 and the alternate also hit 25 on fewer ballots. Your seed ("How to Manage an Army of PhD-Level Interns") scored 14: the eng-manager persona made it their #1, the senior-dev and indie-hacker personas ranked it last.</div>
+  <label class="opt"><input type="radio" name="title" value="Why AI Labor Now Costs Pennies, and How to Use It" checked>
+    <span><b>Why AI Labor Now Costs Pennies, and How to Use It</b>
+    <span class="score">27 pts · on all 5 ballots · indie-hacker's #1</span>
+    <span class="quote">"the only episode that promises both the number AND the operational move" — indie hacker</span></span></label>
+  <label class="opt"><input type="radio" name="title" value="PhD-Level Interns Now Cost Pennies. Now What?">
+    <span><b>PhD-Level Interns Now Cost Pennies. Now What?</b>
+    <span class="score">25 pts · on all 5 ballots · eng-manager's #2</span></span></label>
+  <label class="opt"><input type="radio" name="title" value="What to Know Before You Hire 68 AI Agents">
+    <span><b>What to Know Before You Hire 68 AI Agents</b>
+    <span class="score">25 pts · on all 5 ballots · steady mid-high everywhere</span></span></label>
+  <label class="opt"><input type="radio" name="title" value="How to Run 12,000 Agents in a Single Week">
+    <span><b>Alternate: How to Run 12,000 Agents in a Single Week</b>
+    <span class="score">25 pts · 4 of 5 ballots · senior-dev's #1, researcher's #2</span>
+    <span class="quote">"promises to solve my actual operational ceiling problem instead of selling me buzzwords" — senior dev</span></span></label>
+  <label class="opt"><input type="radio" name="title" value="__other__" id="titleOtherRadio">
+    <span><b>Other</b> — type it: <input type="text" id="titleOther" placeholder="your title"></span></label>
+  <details><summary>full 16-title pool + ballots</summary>
+    <pre class="mono" style="white-space:pre-wrap;font-size:.72rem">POOL
+ 1 How to Manage an Army of PhD-Level Interns (14)
+ 2 How to Build an HR Department for Your AI Agents (12)
+ 3 How to Name Your AI Machine (Yes, Like a Dog) (4)
+ 4 How to Run 12,000 Agents in a Single Week (25)
+ 5 Why AI Labor Now Costs Pennies, and How to Use It (27)
+ 6 How to Give Your AI Agents Performance Reviews (13)
+ 7 What to Know Before You Hire 68 AI Agents (25)
+ 8 68 AI Agents Walk Into an HR Department (3)
+ 9 PhD-Level Interns Now Cost Pennies. Now What? (25)
+10 12,000 Agents, One Week, One Famous Psychology Study (16)
+11 Why an Army of Genius Interns Costs Almost Nothing (2)
+12 Naming an AI Is Just Like Naming a Dog (0)
+13 Performance Reviews for Robots: Inside a 68-Agent Team (10)
+14 Kit Kat, Meet the HR Department (0)
+15 The Intern Army Costs Pennies Now (0)
+16 12,000 Agents Walk Into a Psych Study (4)
+BALLOTS (best→8th)
+senior dev     4 5 7 9 10 16 13 1
+eng manager    1 9 6 7 2 4 13 5
+indie hacker   5 4 9 7 13 10 11 1
+curious PM     2 6 7 5 3 8 9 10
+researcher    10 4 5 9 1 7 13 16</pre>
+  </details>
+  <div class="anno-l">annotation (optional)</div>
+  <textarea id="a_title" style="min-height:40px" placeholder="…"></textarea>
+</div>
+
+<div class="card item">
+  <h3>2 · Slug — follows your title pick</h3>
+  <div class="why">Auto-derived from the selected title above; edit freely. Set before publish — it can't change cleanly after.</div>
+  <input type="text" id="v_slug" value="ai-labor-costs-pennies">
+  <div class="anno-l">annotation (optional)</div>
+  <textarea id="a_slug" style="min-height:40px" placeholder="…"></textarea>
+</div>
+
+<div class="card item">
+  <h3>3 · Show name — my advice, as asked</h3>
+  <div class="why"><b>Recommendation: "In Practice with Jeremy &amp; Turner" as the full show name</b> (RSS channel + ID3 album). Three reasons: (a) "In Practice" alone is generic — several unrelated podcasts already use it, so search in Spotify/Apple buries you; the names make it findable and distinctive. (b) You two already call it that — the publication calendar is literally headed "In Practice with Jeremy &amp; Turner." (c) Players truncate gracefully: listeners still see "In Practice with…" so the short brand survives. The only argument for bare "In Practice" is minimalist branding, and that's what the cover art is for.</div>
+  <label class="opt"><input type="radio" name="show" value="In Practice with Jeremy &amp; Turner" checked><span><b>In Practice with Jeremy &amp; Turner</b><span class="rec">RECOMMENDED</span></span></label>
+  <label class="opt"><input type="radio" name="show" value="In Practice"><span><b>In Practice</b> <span class="muted">(keep it bare)</span></span></label>
+  <div class="anno-l">annotation (optional)</div>
+  <textarea id="a_show" style="min-height:40px" placeholder="…"></textarea>
+</div>
+
+<div class="card item">
+  <h3>4 · Description — your canonical opener, applied</h3>
+  <div class="why">Opener verbatim per your note (the <i>*…*</i> marks the italic sentence — I'll apply real italics in the Substack editor). Recorded + shipped dates now at the very bottom. This opener is saved as THE standing first lines for all future episodes.</div>
+  <textarea id="v_desc" style="min-height:230px">Jeremy and Turner run large teams of AI agents, and every couple weeks, they sit down to trade notes. Starting in 2026, they decided to build a machine to convey the highlights of those conversations to a weekly podcast. *This is that podcast!*
+
+On this episode: how the show got its code word (it works like naming a dog) · Jeremy builds an HR department for his 68 agents · why an army of PhD-level interns suddenly costs pennies · and the week Turner ran 12,000 agents to re-run a famous psychology study.
+
+Chapters:
+0:00 Intro
+0:42 Naming the machine (Kit Kat)
+3:59 An HR department for agents
+13:36 The army of PhD interns
+20:28 The 12,000-agent study
+23:21 Outro
+
+Longer written versions: https://readlossy.substack.com
+Jeremy's links: [OPEN — from Jeremy]
+
+Recorded Sat Nov 21, 2026 · Shipped Mon Dec 8, 2026</textarea>
+  <div class="anno-l">annotation (optional)</div>
+  <textarea id="a_desc" style="min-height:40px" placeholder="…"></textarea>
+</div>
+
+<div class="card item">
+  <h3>5 · Numbering — sequential, as you directed</h3>
+  <div class="why">The publication calendar shows nothing published yet, so E05A ships as public <b>Episode #1</b> (E05B → #2, 6EA → #3…). E-codes stay internal. The public number rides in the show notes / Substack ordering, not the title.</div>
+  <label class="opt"><input type="radio" name="numbering" value="E05A = public #1; sequential by publish order" checked><span><b>E05A = Episode #1</b> · sequential in publish order</span></label>
+  <div class="anno-l">annotation (optional)</div>
+  <textarea id="a_numbering" style="min-height:40px" placeholder="…"></textarea>
+</div>
+
+<div class="card item">
+  <h3>6 · Cover art — found it</h3>
+  <div class="why">Search hit in the previous session's assets (now in the v2 repo at <code>machinery/podcast_assets/</code>): a 3000×3000 podcast-standard cover (the spec Apple/Spotify want) plus a 1400 web version and the ep04 title/outro cards. The 3000 PNG goes on the Substack audio player for 5A.</div>
+  <div class="covers">
+    <figure><img src="img/in-practice-cover-3000.png" alt="In Practice cover 3000"><figcaption>in-practice-cover-3000.png · 3000×3000 · 153 KB · podcast standard</figcaption></figure>
+    <figure><img src="img/in-practice-cover-1400.jpg" alt="In Practice cover 1400"><figcaption>in-practice-cover-1400.jpg · 1400×1400 · 103 KB · web size</figcaption></figure>
+  </div>
+  <label class="opt" style="margin-top:10px"><input type="radio" name="cover" value="in-practice-cover-3000.png" checked><span><b>Use the 3000×3000 cover for 5A</b><span class="rec">RECOMMENDED</span></span></label>
+  <label class="opt"><input type="radio" name="cover" value="hold"><span><b>Hold</b> — I want a different card (say so in the annotation)</span></label>
+  <div class="anno-l">annotation (optional)</div>
+  <textarea id="a_cover" style="min-height:40px" placeholder="…"></textarea>
+</div>
+
+<div class="card item">
+  <h3>7 · Freehand reply</h3>
+  <div class="why">Anything else — directives, corrections, next-round asks. This box is now standing on every review round.</div>
+  <textarea id="v_freehand" style="min-height:80px" placeholder="…"></textarea>
+</div>
+
+<div class="card locked">
+  <details>
+    <summary>▸ already locked in round 1 — <span class="pill">5 items</span> (click to expand)</summary>
+    <table>
+      <tr><td>authors</td><td>Jeremy Hodge &amp; Turner Tomlinson <span class="muted">("Perfect.")</span></td></tr>
+      <tr><td>chapters</td><td>0:00 Intro · 0:42 Naming the machine (Kit Kat) · 3:59 An HR department for agents · 13:36 The army of PhD interns · 20:28 The 12,000-agent study · 23:21 Outro <span class="muted">("fine" — already burned into the MP3)</span></td></tr>
+      <tr><td>explicit</td><td>Not explicit (clean)</td></tr>
+      <tr><td>tags</td><td>podcast, AI agents, In Practice <span class="muted">("confirmed")</span></td></tr>
+      <tr><td>publish timing</td><td>Immediately on your click, today — Mon Dec 8</td></tr>
+    </table>
+  </details>
+</div>
+
+</div>
+<div id="bar"><div class="in">
+  <button class="btn primary" id="submit">✓ lock round 2 → machine stages the publish packet</button>
+  <span id="substat"></span>
+</div></div>
+
+<script>
+const SLUGS={
+ "Why AI Labor Now Costs Pennies, and How to Use It":"ai-labor-costs-pennies",
+ "PhD-Level Interns Now Cost Pennies. Now What?":"phd-interns-cost-pennies-now-what",
+ "What to Know Before You Hire 68 AI Agents":"before-you-hire-68-ai-agents",
+ "How to Run 12,000 Agents in a Single Week":"run-12000-agents-in-a-week"
+};
+function slugify(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60);}
+let slugTouched=false;
+document.getElementById("v_slug").addEventListener("input",()=>{slugTouched=true;});
+function currentTitle(){
+  const r=document.querySelector('input[name="title"]:checked');
+  if(!r) return "";
+  return r.value==="__other__" ? document.getElementById("titleOther").value.trim() : r.value;
+}
+function syncSlug(){
+  if(slugTouched) return;
+  const t=currentTitle(); if(!t) return;
+  document.getElementById("v_slug").value=SLUGS[t]||slugify(t);
+}
+document.querySelectorAll('input[name="title"]').forEach(r=>r.addEventListener("change",syncSlug));
+document.getElementById("titleOther").addEventListener("input",()=>{
+  document.getElementById("titleOtherRadio").checked=true; syncSlug();
+});
+
+const FIELDS=["v_slug","v_desc","v_freehand","a_title","a_slug","a_show","a_desc","a_numbering","a_cover","titleOther"];
+const RADIOS=["title","show","numbering","cover"];
+try{
+  const s=JSON.parse(localStorage.getItem("ipm_meta5a_r2")||"{}");
+  FIELDS.forEach(k=>{ if(s[k]!=null){ const el=document.getElementById(k); if(el) el.value=s[k]; } });
+  RADIOS.forEach(n=>{ if(s["r_"+n]){ const el=document.querySelector('input[name="'+n+'"][value="'+CSS.escape(s["r_"+n])+'"]'); if(el) el.checked=true; } });
+  if(s.slugTouched) slugTouched=true;
+}catch(e){}
+document.addEventListener("input",()=>{ try{
+  const o={slugTouched};
+  FIELDS.forEach(k=>{ const el=document.getElementById(k); if(el) o[k]=el.value; });
+  RADIOS.forEach(n=>{ const el=document.querySelector('input[name="'+n+'"]:checked'); if(el) o["r_"+n]=el.value; });
+  localStorage.setItem("ipm_meta5a_r2",JSON.stringify(o)); }catch(e){} });
+
+document.getElementById("submit").addEventListener("click",async()=>{
+  const st=document.getElementById("substat"); st.className=""; st.textContent="sending…";
+  const g=id=>document.getElementById(id).value;
+  const radio=n=>{const el=document.querySelector('input[name="'+n+'"]:checked');return el?el.value:"";};
+  const payload={episode:"5EA",round:2,when:new Date().toISOString(),
+    title:{value:currentTitle(),note:g("a_title")},
+    slug:{value:g("v_slug"),note:g("a_slug")},
+    show:{value:radio("show"),note:g("a_show")},
+    desc:{value:g("v_desc"),note:g("a_desc")},
+    numbering:{value:radio("numbering"),note:g("a_numbering")},
+    cover:{value:radio("cover"),note:g("a_cover")},
+    freehand:g("v_freehand")};
+  if(!payload.title.value){ st.textContent="pick or type a title first"; return; }
+  try{
+    const r=await fetch("/upload?name=s5a_metadata_r2.json",{method:"POST",body:JSON.stringify(payload,null,2)});
+    if(!r.ok) throw new Error("http "+r.status);
+    st.className="ok"; st.textContent="✓ locked — machine has it";
+  }catch(e){ st.textContent="failed: "+e.message+" — try again"; }
+});
+</script>
+</body>
+</html>

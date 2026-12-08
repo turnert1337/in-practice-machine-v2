@@ -65,6 +65,33 @@
    — Spotify parses them) · chapters · numbering · slug · publish timing · cover art ·
    explicit · tags. Apply the operator's locked values (re-tag the MP3 if ID3 fields
    changed — `-c copy` remux, no re-mix), then stage the Substack packet.
+   Metadata review is usually MULTI-ROUND. Round N+1 screen rules (operator, 2026-12-08):
+   items already locked collapse into an "already locked" section at the bottom
+   (carrot-collapsed); open items stay on top; always include a freehand reply box.
+   **Standing metadata values (locked 2026-12-08, round 1 of 5A):**
+   - **Title = gauntlet, every episode.** Never ship the internal E-code as the public
+     title. Run the title gauntlet: independent sub-agents generate candidate titles
+     from the full episode content (angles: value/how-to, curiosity/bold-claim, playful),
+     then cheap persona'd calls role-playing the target audience (devs running agents,
+     eng managers, indie hackers, AI-curious PMs, researchers) rank the pool for
+     compulsive listening ("I need to know that" / "that will be fun"); Borda-count the
+     ballots and put the TOP 3 in front of the operator to choose. Seasoning: strong
+     value, how-to energy, no "we", not story-specific — reach across the topic
+     (example: "How to Manage an Army of PhD Interns").
+   - **Description opener, canonical for ALL episodes, verbatim:** "Jeremy and Turner
+     run large teams of AI agents, and every couple weeks, they sit down to trade
+     notes. Starting in 2026, they decided to build a machine to convey the highlights
+     of those conversations to a weekly podcast. *This is that podcast!*" (italics on
+     the last sentence). Then "On this episode:" + the dot-separated highlights, then
+     chapters, then links, and **recorded + shipped dates at the very bottom**.
+   - **Numbering:** E-codes (E05A…) stay internal. Public episodes are numbered
+     sequentially in publish order (first published = #1). No season field on Substack.
+   - **Authors:** "Jeremy Hodge & Turner Tomlinson". **Explicit:** clean. **Tags:**
+     podcast, AI agents, In Practice.
+   - **Cover art lives at** `machinery/podcast_assets/in-practice-cover-3000.png`
+     (3000×3000 podcast standard; 1400 jpg beside it; ep04 title/outro cards too).
+   - **Slug:** derived from the chosen public title, shown to the operator again after
+     the title is picked.
 8. **Publish = operator's click.** Always. Then verify feed + Spotify and record in
    `publication_calendar.md`.
 
