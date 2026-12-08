@@ -35,3 +35,20 @@
   receipt — tokens (measured, not estimated), sub-agent count, which models ran which
   motions, external-action counts. Template: v2's `reports/07_s6_session_receipt.md`.
   Opened on day one, kept current, finalized at close-out.
+
+## 2026-12-07 — delivery + capture patterns (music-pick session)
+
+- **Focus-shift delivery (standing, Turner):** after the machine finishes a processing
+  pass, the hand-back is not a chat message alone — the machine *shifts focus on the
+  operator's machine to the screen where the next human action happens* (AppleScript /
+  browser focus). Chat text carries the status; the screen carries the action.
+- **Local drop-box capture screen:** when the machine needs a file from the operator
+  (a VO take), serve a localhost page with the script + two-take recorder + one submit
+  button that POSTs to a local server; a background watcher wakes the agent the moment
+  the file lands. No cloud roundtrip, no lost browser-tab blobs.
+- **Audition with the real thing:** music candidates are only judgeable inside a mockup
+  of actual use — theme opens full, ducks under the operator's own recorded VO. Raw
+  track + in-context mockup, side by side, per candidate.
+- **De-voice before re-generate:** when the complaint is a vocal, stem-separate the
+  existing track first (demucs; vocal-stem mean volume identifies which track carried
+  the voice) — cheaper than regenerating, and it answers "which one did you mean."

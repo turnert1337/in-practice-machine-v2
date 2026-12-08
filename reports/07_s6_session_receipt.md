@@ -43,6 +43,16 @@
 | Google Calendar | 1 event created (5EB publish check, Mon Dec 7 9:15 ET) |
 | Searches for Turner's VO files | 6 locations swept (recordings/, Downloads, Desktop, Documents, Voice Memos, Riverside library) — none found |
 
+## 2026-12-07 additions (running)
+
+| System | Actions |
+|---|---|
+| GitHub | issue #3 created+merged+closed (no-trims flag) · commits/pushes continue (see git log Dec 7) |
+| ElevenLabs | 1 Music API call (402 — paywalled) · 6 sound-generation calls (1 test + 5 kept, free tier) |
+| Local audio | demucs stem-separation × 3 originals (py3.11 venv; first attempt failed on py3.14/torch) · 8 ffmpeg intro mockups (duck curve + loudnorm −16 LUFS) |
+| VO capture | local drop-box page on :8765 (RØDE auto-pick, two-take, submit→watcher) — intro POC takes t1+t2 captured |
+| Motions | solo orchestrator build throughout; no sub-agents spawned Dec 7 (so far) |
+
 ## Token accounting
 
 **Not instrumented this run** — the harness's token totals weren't captured per step, so

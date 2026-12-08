@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pick the music — 8 candidates</title>
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#ffffff; --fg:#23211c; --muted:#6f6a5e; --line:#e3dfd4;
+  --accent:#2d6b8a; --accent-soft:#dcebf2; --green:#3d7a4e; --amber:#b58020; --idle:#9a958a;
+  --mono:"SF Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141619; --panel:#1d2126; --fg:#e8eaed; --muted:#949ba3; --line:#30363c;
+  --accent:#5aa3c7; --accent-soft:#1f3340; --green:#6fb983; --amber:#d9a84e; --idle:#6b7178;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#141619; --panel:#1d2126; --fg:#e8eaed; --muted:#949ba3; --line:#30363c;
+  --accent:#5aa3c7; --accent-soft:#1f3340; --green:#6fb983; --amber:#d9a84e; --idle:#6b7178;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Charter,Georgia,serif;padding:0 16px 120px}
+.wrap{max-width:720px;margin:0 auto}
+header{padding:26px 0 8px}
+h1{font-size:1.45rem;margin:0}
+h2{font-size:1.05rem;margin:26px 0 2px}
+.sub{color:var(--muted);margin:4px 0 0;font-size:.92rem}
+a{color:var(--accent)}
+.mono{font-family:var(--mono);font-size:.82rem}
+.muted{color:var(--muted)}
+.btn{display:inline-block;font-family:var(--mono);font-size:.78rem;border:1px solid var(--accent);color:var(--accent);background:none;border-radius:6px;padding:6px 12px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--accent-soft)}
+.btn.primary{background:var(--accent);color:#fff}
+.pill{font-family:var(--mono);font-size:.7rem;border-radius:99px;padding:2px 9px;white-space:nowrap;color:#fff}
+.pill.amber{background:var(--amber)} .pill.green{background:var(--green)} .pill.blue{background:var(--accent)}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.step .head{display:flex;gap:10px;align-items:flex-start}
+.step .head input[type=checkbox]{margin-top:5px;width:17px;height:17px;accent-color:var(--accent);flex:none}
+.step .head b{font-size:1rem}
+.step .num{font-family:var(--mono);font-size:.7rem;color:var(--muted);flex:none;margin-top:6px}
+.step .body{margin:8px 0 0 27px;font-size:.93rem}
+.step.done-step{border-color:var(--green);box-shadow:0 0 0 1px var(--green) inset}
+.lab{font-family:var(--mono);font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:10px}
+audio{width:100%;margin-top:4px}
+.strip{display:flex;gap:5px;margin:10px 0 2px}
+.seg{flex:1;text-align:center;padding:7px 4px;border-radius:6px;background:var(--accent-soft);color:var(--muted);font-family:var(--mono);font-size:.64rem;border:1px solid var(--line)}
+.seg.vo{background:var(--accent);color:#fff;font-weight:700}
+textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font:inherit;font-size:.9rem;padding:8px 10px}
+#tray{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--panel);border-top:2px solid var(--accent);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:none}
+#tray.on{display:block}
+#tray .in{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#tray .cnt{font-family:var(--mono);font-size:.78rem}
+.note{border-left:3px solid var(--accent);padding:3px 10px;margin:8px 0;font-size:.88rem;background:var(--panel);border-radius:0 6px 6px 0}
+.note .m{font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:8px}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+th{font-family:var(--mono);font-size:.68rem;color:var(--muted);text-transform:uppercase}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Pick the music <span class="pill amber" id="progress-pill">0 picked</span></h1>
+  <p class="sub">The show theme — one track used three ways: <b>open</b> (fades under your intro VO), <b>bridge</b> (a 2–3s sting marks each chapter end), <b>close</b> (fades out under the outro).
+  Every candidate below has two players: the raw track, and a real mockup of it opening the show under <b>the intro VO you just recorded</b>.
+  Tick the one you want (tick two if it's a shortlist), annotate anything, hit <b>Save</b>.
+  <a href="../index.html">← back to the round 2 report</a></p>
+  <div class="strip">
+    <div class="seg">♪ theme opens full (~5s)</div>
+    <div class="seg vo">ducks under YOUR VO</div>
+    <div class="seg">first section starts</div>
+    <div class="seg">…♪ 3s sting at each chapter end</div>
+    <div class="seg">♪ fade-out close</div>
+  </div>
+</header>
+
+<h2>The originals, voice stripped</h2>
+<p class="sub">Jeremy's Suno batch, vocals removed by stem separation today. The separation also settled which track carried the voice: <b>Fieldnotes had by far the most</b> (−47 dB vocal stem), Relay some (−52 dB), Workbench none at all (−64 dB — it was always instrumental).</p>
+
+<div class="step" data-item="t8m1">
+  <div class="head"><input type="checkbox" data-item="t8m1"><span class="num">1</span><b>Original 2 · Fieldnotes — voice stripped</b> <span class="pill blue">likely “the one with the voice”</span></div>
+  <div class="body">
+    <p class="muted">The track that carried the female vocal — this is its instrumental, nothing else changed. If "the original tune without the voice" meant this one, this is it.</p>
+    <div class="lab">the track</div>
+    <audio controls preload="none" src="../music/candidates/option_2_fieldnotes_devoiced.mp3"></audio>
+    <div class="lab">as your intro — your VO over it</div>
+    <audio controls preload="none" src="../music/mockups/mock_orig2_fieldnotes_devoiced.mp3"></audio>
+    <p><a class="btn" target="_blank" rel="noopener" data-note data-title="[note] Turner · music — Fieldnotes devoiced (m1)" data-body="**Who:** Turner\n**Where:** music pick (tasks/t8, candidate m1 Fieldnotes devoiced)\n**Note:**\n">annotate</a></p>
+  </div>
+</div>
+
+<div class="step" data-item="t8m2">
+  <div class="head"><input type="checkbox" data-item="t8m2"><span class="num">2</span><b>Original 3 · Relay — voice stripped</b></div>
+  <div class="body">
+    <p class="muted">Had some vocal; this is its instrumental. You hated it on tape — included anyway so the de-voiced comparison is complete.</p>
+    <div class="lab">the track</div>
+    <audio controls preload="none" src="../music/candidates/option_3_relay_devoiced.mp3"></audio>
+    <div class="lab">as your intro — your VO over it</div>
+    <audio controls preload="none" src="../music/mockups/mock_orig3_relay_devoiced.mp3"></audio>
+    <p><a class="btn" target="_blank" rel="noopener" data-note data-title="[note] Turner · music — Relay devoiced (m2)" data-body="**Who:** Turner\n**Where:** music pick (tasks/t8, candidate m2 Relay devoiced)\n**Note:**\n">annotate</a></p>
+  </div>
+</div>
+
+<div class="step" data-item="t8m3">
+  <div class="head"><input type="checkbox" data-item="t8m3"><span class="num">3</span><b>Original 1 · Workbench — untouched</b></div>
+  <div class="body">
+    <p class="muted">Your “aight” from the tape. Never had vocals, so it's here exactly as it was — now with a real intro mockup to judge it by.</p>
+    <div class="lab">the track</div>
+    <audio controls preload="none" src="../music/option_1_workbench.mp3"></audio>
+    <div class="lab">as your intro — your VO over it</div>
+    <audio controls preload="none" src="../music/mockups/mock_orig1_workbench.mp3"></audio>
+    <p><a class="btn" target="_blank" rel="noopener" data-note data-title="[note] Turner · music — Workbench original (m3)" data-body="**Who:** Turner\n**Where:** music pick (tasks/t8, candidate m3 Workbench original)\n**Note:**\n">annotate</a></p>
+  </div>
+</div>
+
+<h2>Five new originals — synthesized today</h2>
+<p class="sub">Jeremy's new Suno batch never landed, so the machine generated these: original compositions via ElevenLabs sound-generation (the full Music API needs a paid plan; this is the free tier — 20s pieces, which covers the open-fade, the sting, and the close). Not stock, not another podcast's theme. If one of these wins, the machine regenerates a longer master of it (or Jeremy re-cuts the idea in Suno) before it ships on an episode.</p>
+
+<div class="step" data-item="t8m4">
+  <div class="head"><input type="checkbox" data-item="t8m4"><span class="num">4</span><b>Workbench v2</b></div>
+  <div class="body">
+    <p class="muted">The evolution of the one you half-liked: soft Rhodes, woodblock percussion ticking like tools on a bench, relaxed and curious.</p>
+    <div class="lab">the track</div>
+    <audio controls preload="none" src="../music/candidates/opt1_workbench_v2.mp3"></audio>
+    <div class="lab">as your intro — your VO over it</div>
+    <audio controls preload="none" src="../music/mockups/mock_new1_workbench_v2.mp3"></audio>
+    <p><a class="btn" target="_blank" rel="noopener" data-note data-title="[note] Turner · music — Workbench v2 (m4)" data-body="**Who:** Turner\n**Where:** music pick (tasks/t8, candidate m4 Workbench v2)\n**Note:**\n">annotate</a></p>
+  </div>
+</div>
+
+<div class="step" data-item="t8m5">
+  <div class="head"><input type="checkbox" data-item="t8m5"><span class="num">5</span><b>Circuit Garden</b></div>
+  <div class="body">
+    <p class="muted">Bright marimba + plucked synth arpeggios over a soft heartbeat — tech-lab but organic, optimistic.</p>
+    <div class="lab">the track</div>
+    <audio controls preload="none" src="../music/candidates/opt2_circuit_garden.mp3"></audio>
+    <div class="lab">as your intro — your VO over it</div>
+    <audio controls preload="none" src="../music/mockups/mock_new2_circuit_garden.mp3"></audio>
+    <p><a class="btn" target="_blank" rel="noopener" data-note data-title="[note] Turner · music — Circuit Garden (m5)" data-body="**Who:** Turner\n**Where:** music pick (tasks/t8, candidate m5 Circuit Garden)\n**Note:**\n">annotate</a></p>
+  </div>
+</div>
+
+<div class="step" data-item="t8m6">
+  <div class="head"><input type="checkbox" data-item="t8m6"><span class="num">6</span><b>Night Shift</b></div>
+  <div class="body">
+    <p class="muted">Mellow jazz upright bass, brushed drums, vinyl warmth, a touch of muted trumpet — late-night workshop, unhurried.</p>
+    <div class="lab">the track</div>
+    <audio controls preload="none" src="../music/candidates/opt3_night_shift.mp3"></audio>
+    <div class="lab">as your intro — your VO over it</div>
+    <audio controls preload="none" src="../music/mockups/mock_new3_night_shift.mp3"></audio>
+    <p><a class="btn" target="_blank" rel="noopener" data-note data-title="[note] Turner · music — Night Shift (m6)" data-body="**Who:** Turner\n**Where:** music pick (tasks/t8, candidate m6 Night Shift)\n**Note:**\n">annotate</a></p>
+  </div>
+</div>
+
+<div class="step" data-item="t8m7">
+  <div class="head"><input type="checkbox" data-item="t8m7"><span class="num">7</span><b>Signal Path</b></div>
+  <div class="body">
+    <p class="muted">Clean guitar plucks with subtle glitch textures and soft claps — indie-documentary forward motion, handmade not corporate.</p>
+    <div class="lab">the track</div>
+    <audio controls preload="none" src="../music/candidates/opt4_signal_path.mp3"></audio>
+    <div class="lab">as your intro — your VO over it</div>
+    <audio controls preload="none" src="../music/mockups/mock_new4_signal_path.mp3"></audio>
+    <p><a class="btn" target="_blank" rel="noopener" data-note data-title="[note] Turner · music — Signal Path (m7)" data-body="**Who:** Turner\n**Where:** music pick (tasks/t8, candidate m7 Signal Path)\n**Note:**\n">annotate</a></p>
+  </div>
+</div>
+
+<div class="step" data-item="t8m8">
+  <div class="head"><input type="checkbox" data-item="t8m8"><span class="num">8</span><b>Slow Build</b></div>
+  <div class="body">
+    <p class="muted">Warm analog pads with a slowly rising motif and soft piano — thoughtful, lightly cinematic, settles into a pulse built to sit under narration.</p>
+    <div class="lab">the track</div>
+    <audio controls preload="none" src="../music/candidates/opt5_slow_build.mp3"></audio>
+    <div class="lab">as your intro — your VO over it</div>
+    <audio controls preload="none" src="../music/mockups/mock_new5_slow_build.mp3"></audio>
+    <p><a class="btn" target="_blank" rel="noopener" data-note data-title="[note] Turner · music — Slow Build (m8)" data-body="**Who:** Turner\n**Where:** music pick (tasks/t8, candidate m8 Slow Build)\n**Note:**\n">annotate</a></p>
+  </div>
+</div>
+
+<h2>Things to validate</h2>
+<table>
+  <tr><th>id</th><th>check</th><th>who</th></tr>
+  <tr><td class="mono">t8v1</td><td>A pick (or 2-track shortlist) is ticked + saved above</td><td>Turner</td></tr>
+  <tr><td class="mono">t8v2</td><td>Ducking level in the mockups — if your voice is buried or the music vanishes too hard, say so in a note; the mix curve is adjustable</td><td>Turner</td></tr>
+  <tr><td class="mono">t8v3</td><td>Winner re-cut as a full-length master (regenerate longer / Jeremy re-cuts idea in Suno) + 3s bridge sting extracted</td><td>machine</td></tr>
+  <tr><td class="mono">t8v4</td><td>Winner spliced into 5EA assembly; seam + level check</td><td>machine</td></tr>
+  <tr><td class="mono">t8v5</td><td>Jeremy's blessing on the final theme (he owns the music lane)</td><td>Jeremy</td></tr>
+</table>
+
+<p style="margin-top:18px"><b>Note to the machine</b> (goes with your next Save):</p>
+<textarea id="page-note" placeholder="which one, what to tweak, or 'none — regenerate around X vibe'…"></textarea>
+
+<div id="merged-notes"></div>
+
+<footer>Part of <a href="../index.html">In Practice Machine v2 · round 2</a> · progress syncs via the <a href="https://github.com/turnert1337/in-practice-machine-v2/blob/main/machinery/report_interaction_protocol.md" target="_blank" rel="noopener">report interaction protocol</a> · the theme ships only after Jeremy's blessing</footer>
+</div>
+
+<div id="tray"><div class="in">
+  <span class="cnt" id="tray-cnt"></span>
+  <a class="btn primary" id="tray-save" target="_blank" rel="noopener">save → opens GitHub, hit “Submit”</a>
+  <button class="btn" id="tray-discard">discard</button>
+  <span class="muted" style="font-size:.78rem">the machine merges it to main — then it shows ✓ for both of you</span>
+</div></div>
+
+<script>
+(function(){
+  const REPO="turnert1337/in-practice-machine-v2", TASK="t8";
+  let baseline={done:{},notes:{}};
+  const $=s=>document.querySelector(s);
+
+  (function(){
+    let who="Turner";
+    try{ who=localStorage.getItem("ipm_who")||"Turner"; }catch(e){}
+    document.querySelectorAll("a[data-note]").forEach(a=>{
+      a.href="https://github.com/"+REPO+"/issues/new?title="+
+        encodeURIComponent(a.dataset.title.replace("Turner",who))+
+        "&body="+encodeURIComponent(a.dataset.body.replace("**Who:** Turner","**Who:** "+who).replace(/\\n/g,"\n"));
+    });
+  })();
+
+  function styleStep(cb){ cb.closest(".step").classList.toggle("done-step",cb.checked); }
+  function progress(){
+    const cbs=[...document.querySelectorAll("input[data-item]")];
+    const d=cbs.filter(c=>c.checked).length;
+    const pill=$("#progress-pill"); pill.textContent=d+" picked";
+    pill.className="pill "+(d>0?"green":"amber");
+  }
+  function pending(){
+    const toggles=[];
+    document.querySelectorAll("input[data-item]").forEach(cb=>{
+      if(cb.checked!==!!baseline.done[cb.dataset.item])
+        toggles.push({id:cb.dataset.item,checked:cb.checked,label:cb.closest(".step").querySelector("b").textContent});
+    });
+    const note=$("#page-note").value.trim();
+    return {toggles,note,n:toggles.length+(note?1:0)};
+  }
+  function refreshTray(){
+    const p=pending(), tray=$("#tray");
+    tray.classList.toggle("on",p.n>0);
+    if(!p.n) return;
+    $("#tray-cnt").textContent=p.n+" staged change"+(p.n>1?"s":"");
+    let who="Turner";
+    try{ who=localStorage.getItem("ipm_who")||"Turner"; }catch(e){}
+    let body="<!-- ipm:v1 kind=sync round=2 -->\n**Who:** "+who+"\n\n";
+    if(p.toggles.length) body+="**Checklist:**\n"+p.toggles.map(t=>"- ["+(t.checked?"x":" ")+"] `"+t.id+"` "+t.label).join("\n")+"\n\n";
+    if(p.note) body+="**Item notes:**\n- `"+TASK+"`: "+p.note+"\n";
+    $("#tray-save").href="https://github.com/"+REPO+"/issues/new?title="+
+      encodeURIComponent("[sync] round 2 checklist — "+who+" ("+p.n+") · "+TASK+" music pick")+
+      "&body="+encodeURIComponent(body);
+  }
+  document.querySelectorAll("input[data-item]").forEach(cb=>cb.addEventListener("change",()=>{styleStep(cb);progress();refreshTray();}));
+  $("#page-note").addEventListener("input",refreshTray);
+  $("#tray-discard").addEventListener("click",()=>{
+    document.querySelectorAll("input[data-item]").forEach(cb=>{cb.checked=!!baseline.done[cb.dataset.item];styleStep(cb);});
+    $("#page-note").value=""; progress(); refreshTray();
+  });
+
+  (async function(){
+    try{
+      const r=await fetch("../state/round2_state.json?v="+Date.now());
+      if(r.ok){ const st=await r.json(); baseline={done:st.done||{},notes:st.notes||{}}; }
+    }catch(e){}
+    document.querySelectorAll("input[data-item]").forEach(cb=>{cb.checked=!!baseline.done[cb.dataset.item];styleStep(cb);});
+    const box=$("#merged-notes");
+    (baseline.notes[TASK]||[]).forEach(n=>{
+      const d=document.createElement("div"); d.className="note";
+      const m=document.createElement("div"); m.className="m"; m.textContent=(n.who||"?")+" · "+(n.when||"");
+      const b=document.createElement("div"); b.textContent=n.text||"";
+      d.appendChild(m); d.appendChild(b); box.appendChild(d);
+    });
+    progress(); refreshTray();
+  })();
+})();
+</script>
+</body>
+</html>

@@ -53,6 +53,7 @@ A transformer blew ~50 min into the front half; Turner's mic fell to AirPods, he
 | 24 | Task sub-reports: t1 ship-5EA + t2 stage-5EB step-throughs; t2 two-phase w/ ⏳→🔔 waiting tag + calendar reminder Mon Dec 7 9:15 ET | ✅ 2026-12-05 | `docs/tasks/t1_ship_5ea.html` · `t2_stage_5eb.html` |
 | 25 | VO moved off round 2 into dedicated report: flow strips, take-1/take-2 buttons, bridges v2 (formal sting+transition style), formal platform chapters, validation gate | ✅ 2026-12-05 | `docs/tasks/t4_vo_takes.html` + `scripts/s6_vo_scripts.md` v2 section; Turner's recorded takes not yet located — see page callout |
 | 26 | Agent interop installed for Jeremy's machine: operating manual, worktree/push rules, proof-of-life smoke test, task write-up convention; v3 UX notes file | ✅ 2026-12-05 | Protocol §"How to operate" + `machinery/v3_screen_notes.md` + README "agents start here" |
+| 28 | Music engine: originals de-voiced (demucs stem-sep; Fieldnotes carried the vocal) + 5 new originals (ElevenLabs sound-gen; Music API paywalled on free key) + intro mockups under Turner's new VO take + pick-screen | ✅ 2026-12-07 | `docs/tasks/t8_pick_music.html` · intro VO POC captured via local drop-box page, takes in `scripts/recordings/` (local) |
 | 27 | Session receipt opened (tokens/sub-agents/models/motions); receipt protocol installed for every version close-out | ◐ running | `reports/07_s6_session_receipt.md` — finalized at v2 close-out w/ real token totals |
 
 ## How to clone this for v3
