@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Publication receipt — Episode 4</title>
+<style>
+:root{--bg:#f6f4ef;--panel:#fff;--fg:#23211c;--muted:#6f6a5e;--line:#e3dfd4;--accent:#2d6b8a;--accent-soft:#dcebf2;--green:#3d7a4e;--amber:#b58020;--mono:"SF Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Charter,Georgia,serif;padding:0 16px 60px}
+.wrap{max-width:780px;margin:0 auto}
+header{padding:28px 0 6px}
+h1{font-size:1.5rem;margin:0}
+h2{font-size:1.05rem;margin:0 0 10px}
+.sub{color:var(--muted);margin:4px 0 0;font-size:.92rem}
+.mono{font-family:var(--mono);font-size:.78rem}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.hero{border-left:4px solid var(--green)}
+.hero .ep{font-family:var(--mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.hero .title{font-size:1.3rem;font-weight:700;margin:2px 0 6px}
+.links a{display:inline-block;font-family:var(--mono);font-size:.82rem;color:#fff;background:var(--accent);border-radius:99px;padding:6px 16px;margin:4px 6px 2px 0;text-decoration:none}
+.links .pending{background:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td{padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-family:var(--mono);font-size:.72rem;color:var(--muted);white-space:nowrap;width:110px}
+ol{margin:6px 0 0;padding-left:22px}
+ol li{margin:7px 0}
+ol li b{font-size:.95rem}
+.rec li{margin:9px 0}
+.small{font-size:.84rem;color:var(--muted)}
+footer{font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Publication receipt</h1>
+  <p class="sub">In Practice with Jeremy &amp; Turner · machine-generated record of what shipped and how · 2026-12-08</p>
+</header>
+
+<div class="card hero">
+  <div class="ep">Public Episode 4 · Season 1 · internal E05B · S05 recorded Sat Nov 21, 2026</div>
+  <div class="title">How to Trust AI Agents Enough To Give Them Free Time</div>
+  <div class="mono muted">26:52 · −16 LUFS · ID3 chapters embedded · 5 chapters · all seams transcript-verified · chapters re-verified on the published enclosure</div>
+  <div class="links" id="links" style="margin-top:10px">
+    <a id="lnk-substack" href="https://readlossy.substack.com/p/how-to-trust-ai-agents-enough-to">Listen on Substack</a>
+    <a id="lnk-spotify" class="pending" href="https://open.spotify.com/show/2P77kAG0gPvfKSfc9JG331">Spotify — propagating (~20–40 min)</a>
+    <a href="https://api.substack.com/feed/podcast/10875891.rss">RSS feed</a>
+  </div>
+  <table style="margin-top:10px">
+    <tr><td>published</td><td id="pubtime">Mon Dec 8, 2026 · 6:01 PM CT (00:01:40 UTC Dec 9) — fired on schedule · RSS confirmed itunes:episode 4 · all 5 chapters verified intact on the published enclosure (0:00 / 0:55 / 13:23 / 18:48 / 26:09)</td></tr>
+    <tr><td>clicked by</td><td><b>Nobody.</b> The machine attached the 38.8 MB MP3 itself (native file-dialog drive) and set the 6:00 PM schedule itself. Turner's hands-on role this episode: recording VOs in his car and one review round. Zero manual touches on the publish.</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>What it took — the processing receipt</h2>
+  <ol>
+    <li><b>Cut to staged master in one afternoon.</b> The 5EB edit (24:27 cut) was exported, chapter boundaries transcript-verified at the predicted seams, and sliced to −16 LUFS chapter stems.</li>
+    <li><b>Car-recorded voice-overs.</b> Turner recorded intro, two bridges, and outro from his car on an offline-capable one-button screen; the local drop-box held the takes until he was back on wifi. Every take passed the whisper gate against the actual cut — which also caught that the outro ad-libs a promise of Jeremy's links (still soft-landing on the Substack link until Jeremy confirms his).</li>
+    <li><b>Deterministic assembly.</b> One run of <span class="mono">machinery/assembly/assemble_episode.py</span> from the locked 5EA settings: centered ramps, bed duck, bridges, drum-tag ending, final loudnorm. 26:52 master, all 5 seams whisper-verified.</li>
+    <li><b>Title gauntlet.</b> 3 generator agents → 16-title pool → 5 persona'd audience testers → Borda. "Measure, Don't Coach" variant won the ballots; Turner picked the "free time" variant from the top 3.</li>
+    <li><b>One combined review round</b> (down from two): assembled-master listen with flag-at-playhead, title top-3, full description with injected chapter times, and the 6:00 PM schedule intent — one screen, one submit.</li>
+    <li><b>Machine-performed publish.</b> The capability experiment from earlier in the day paid off the same afternoon: the machine drove macOS's native file dialog to attach the MP3 (dialog driven by accessibility positions, upload verified complete) and committed the 6:00 PM schedule on the Substack publish screen. The proven protocol is recorded in <span class="mono">machinery/capability_tests.md</span>.</li>
+    <li><b>Scheduled publish verified.</b> The RSS watcher caught the 6 PM fire within its 2-minute poll; post public, episode/season/type correct, chapters intact after Substack's re-encode.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>What changed since Episode 3 (this morning)</h2>
+  <ol class="rec">
+    <li><b>Manual touches: 3 → 0.</b> Ep 3 needed Turner's sign-in code, MP3 drag, and publish click. Ep 4 needed none — the machine attached and scheduled itself.</li>
+    <li><b>Schedule-don't-live-click is now the standing publish mode.</b> Removes publish-day time pressure; the verification chain runs on the scheduled fire.</li>
+    <li><b>Assembly is now a script, not a session.</b> <span class="mono">assemble_episode.py</span> + the locked settings turn "mix the episode" into one command.</li>
+    <li><b>Metadata review: 2 rounds → 1.</b> The canon (opener, show name, numbering ledger, cover, tags) is locked; only episode-specific items go to Turner.</li>
+    <li><b>Still queued:</b> the one-time <span class="mono">substack.sid</span> keychain export (kills the sign-in and makes drafting headless), Jeremy's links confirmation for the description template, and a scrubbable chapter-marked pre-listen player for review rounds (Turner's ask).</li>
+  </ol>
+</div>
+
+<footer>in-practice-machine-v2 · docs/tasks/t11_publication_receipt_5eb.html · generated by the machine at the 6 PM verification pass, Dec 8 2026 · Spotify link lands here when propagation completes</footer>
+</div>
+</body>
+</html>
