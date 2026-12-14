@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Publication receipt — Episode 5</title>
+<style>
+:root{--bg:#f6f4ef;--panel:#fff;--fg:#23211c;--muted:#6f6a5e;--line:#e3dfd4;--accent:#2d6b8a;--accent-soft:#dcebf2;--green:#3d7a4e;--amber:#b58020;--mono:"SF Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Charter,Georgia,serif;padding:0 16px 60px}
+.wrap{max-width:780px;margin:0 auto}
+header{padding:28px 0 6px}
+h1{font-size:1.5rem;margin:0}
+h2{font-size:1.05rem;margin:0 0 10px}
+.sub{color:var(--muted);margin:4px 0 0;font-size:.92rem}
+.mono{font-family:var(--mono);font-size:.78rem}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.hero{border-left:4px solid var(--green)}
+.hero .ep{font-family:var(--mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.hero .title{font-size:1.3rem;font-weight:700;margin:2px 0 6px}
+.links a{display:inline-block;font-family:var(--mono);font-size:.82rem;color:#fff;background:var(--accent);border-radius:99px;padding:6px 16px;margin:4px 6px 2px 0;text-decoration:none}
+.links .pending{background:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td{padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-family:var(--mono);font-size:.72rem;color:var(--muted);white-space:nowrap;width:110px}
+ol{margin:6px 0 0;padding-left:22px}
+ol li{margin:7px 0}
+ol li b{font-size:.95rem}
+.rec li{margin:9px 0}
+.small{font-size:.84rem;color:var(--muted)}
+footer{font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Publication receipt</h1>
+  <p class="sub">In Practice with Jeremy &amp; Turner · machine-generated record of what shipped and how · 2026-12-14</p>
+</header>
+
+<div class="card hero">
+  <div class="ep">Public Episode 5 · Season 1 · internal E06A · S06 recorded Sat Dec 5, 2026</div>
+  <div class="title">My Boss Is An AI Intern</div>
+  <div class="mono muted">20:11 · −16.2 LUFS · ID3 chapters embedded · 5 chapters · chapters re-verified on the published enclosure</div>
+  <div class="links" style="margin-top:10px">
+    <a href="https://readlossy.substack.com/p/my-boss-is-an-ai-intern">Listen on Substack</a>
+    <a href="https://open.spotify.com/episode/2aHXQZeb811NgrgK5uQOsq">Listen on Spotify</a>
+    <a href="https://api.substack.com/feed/podcast/10875891.rss">RSS feed</a>
+  </div>
+  <table style="margin-top:10px">
+    <tr><td>published</td><td>Mon Dec 14, 2026 · 2:01 PM CT (20:01 UTC) — fired on schedule · RSS confirmed itunes:episode 5, season 1, full, duration 1211 s · Spotify live at 2:41 PM CT (about 40 min)</td></tr>
+    <tr><td>chapters</td><td>0:00 Intro / 0:47 The very smart intern / 6:40 The confession booth / 11:03 Jeremy's advisory board / 16:52 The resolution dial — all 5 survived Substack's re-encode within 25 ms</td></tr>
+    <tr><td>staged by</td><td>The machine attached the MP3 (native file-dialog drive) and scheduled the post at 1:40 PM CT. Turner's hands-on role: re-recording the voice-overs, two review rounds, the write-in title, and entering the sign-in email code.</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>What it took — the processing receipt</h2>
+  <ol>
+    <li><b>Voice-overs recorded twice.</b> A reboot wiped the temporary working folder, so the VOs were re-recorded once. That produced a durable capture folder and dual-write saves, so a reboot can no longer take a take with it.</li>
+    <li><b>Two review rounds.</b> In round 1 the scrubber in the review player broke; round 2 fixed it with server range support so seeking works.</li>
+    <li><b>Turner's title and the "why" loops.</b> He wrote in the title himself and looped back through the reasons behind each choice before locking.</li>
+    <li><b>Two audio fixes from his notes.</b> The chapter 1 tail was extended from the raw recording, and the dangling-sentence seam between chapters 3 and 4 was fixed.</li>
+    <li><b>Metadata page.</b> A new review page with a click-anywhere scrubber for checking chapters and description before scheduling.</li>
+    <li><b>Publish and verify.</b> Staged, scheduled, and checked end to end: RSS entry, chapters on the live enclosure, Spotify.</li>
+    <li><b>Social post.</b> The X post was scheduled by Turner for 2:30 PM CT, after a 2:25 PM pre-check of the link (200).</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>What went wrong / what we changed</h2>
+  <p>The episode was targeted for Monday 5:00 AM CT and missed that slot by about nine hours. Three causes stacked up:</p>
+  <ol class="rec">
+    <li><b>The Chrome extension was disconnected,</b> so the machine could not drive the Substack page.</li>
+    <li><b>Substack was signed out.</b> Turner entered the email code himself.</li>
+    <li><b>The laptop slept from Sun 12:51 PM to Mon 1:30 PM,</b> so nothing could run overnight.</li>
+  </ol>
+  <p>Turner chose to publish the same day rather than wait for Tuesday. Changes:</p>
+  <ol class="rec">
+    <li><b>Schedule on approval day.</b> Once an episode is approved, it is staged and scheduled that day, not the night before the drop. The new 5 AM CT Monday rule makes this necessary.</li>
+    <li><b>Durable capture.</b> VO takes now land in a persistent folder and are saved twice, so a reboot cannot lose them.</li>
+    <li><b>Scheduled-post receipt rule.</b> Every scheduled post now produces a receipt check after its fire time.</li>
+    <li><b>Still queued:</b> the one-time <span class="mono">substack.sid</span> keychain export, which removes the sign-in step and lets drafting run headless.</li>
+  </ol>
+</div>
+
+<footer>in-practice-machine-v2 · docs/tasks/t12_publication_receipt_6ea.html · generated by the machine after the Dec 14 publish · all links live</footer>
+</div>
+</body>
+</html>
