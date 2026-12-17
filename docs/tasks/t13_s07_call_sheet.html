@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S07 Call Sheet</title>
+<style>
+:root{--bg:#f6f4ef;--panel:#fff;--fg:#23211c;--muted:#6f6a5e;--line:#e3dfd4;--accent:#2d6b8a;--accent-soft:#dcebf2;--green:#3d7a4e;--amber:#b58020;--red:#a8432f;--snow:#eef3f6;--mono:"SF Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1a17;--panel:#24231f;--fg:#ece8df;--muted:#a39d8f;--line:#3a3830;--accent:#6fb0d0;--accent-soft:#1f3440;--green:#7cbf8c;--amber:#e0b050;--red:#e08a74;--snow:#222a2f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1a17;--panel:#24231f;--fg:#ece8df;--muted:#a39d8f;--line:#3a3830;--accent:#6fb0d0;--accent-soft:#1f3440;--green:#7cbf8c;--amber:#e0b050;--red:#e08a74;--snow:#222a2f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Charter,Georgia,serif;padding:0 16px 60px}
+.wrap{max-width:780px;margin:0 auto}
+header{padding:28px 0 6px}
+h1{font-size:1.5rem;margin:0;text-wrap:balance}
+h2{font-size:1.05rem;margin:0 0 10px}
+.sub{color:var(--muted);margin:4px 0 0;font-size:.92rem}
+.mono{font-family:var(--mono);font-size:.78rem}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.top{border-left:4px solid var(--accent)}
+.season{border-left:4px solid var(--red);background:var(--snow)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+th{text-align:left;font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:6px 8px}
+td{padding:8px;border-top:1px solid var(--line);vertical-align:top}
+td.code{font-family:var(--mono);font-size:.78rem;white-space:nowrap}
+tr.hl td{background:var(--accent-soft)}
+.tag{display:inline-block;font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;border-radius:99px;padding:1px 8px;border:1px solid currentColor}
+.tag.sched{color:var(--green)}.tag.tape{color:var(--accent)}
+ol,ul{margin:6px 0 0;padding-left:22px}
+li{margin:7px 0}
+.small{font-size:.84rem;color:var(--muted)}
+a{color:var(--accent)}
+.btn{display:inline-block;font-family:var(--mono);font-size:.8rem;color:#fff;background:var(--accent);border-radius:99px;padding:6px 16px;text-decoration:none;margin-top:6px}
+footer{font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Call sheet · Session 7 · Sat Dec 19, 2026</h1>
+  <p class="sub">In Practice with Jeremy &amp; Turner · pre-show artifact for Turner and Jeremy · same repo, same S-numbers as Session 6</p>
+</header>
+
+<div class="card top">
+  <h2>Which cut comes out when</h2>
+  <p class="small" style="margin-top:0">From the <a href="https://github.com/turnert1337/in-practice-machine-v2/blob/main/publication_calendar.md">publication calendar</a>. Drops are Mondays at 5:00 AM CT.</p>
+  <div class="scroll"><table>
+    <tr><th>Code</th><th>What</th><th>Drops</th><th>The season it lands in</th></tr>
+    <tr><td class="code">6EB</td><td>Public Ep 6, "Stop Checking On Your AI Agent. It Should Call You." Session 6, already cut. <span class="tag sched">scheduled</span></td><td class="code">Mon Dec 21</td><td><b>The Christmas episode.</b> Christmas week. It's finished; nothing changes.</td></tr>
+    <tr class="hl"><td class="code">7EA</td><td>Saturday's Episode A <span class="tag tape">this tape</span></td><td class="code">Mon Dec 28</td><td><b>The between-the-holidays episode.</b> It lands after Christmas, in the quiet week before New Year's.</td></tr>
+    <tr class="hl"><td class="code">7EB</td><td>Saturday's Episode B <span class="tag tape">this tape</span></td><td class="code">Mon Jan 4</td><td><b>The New Year episode.</b> The first Monday back.</td></tr>
+  </table></div>
+  <p class="small">So nothing recorded Saturday airs before Christmas. A "Merry Christmas" on tape would land three days late.</p>
+</div>
+
+<div class="card season">
+  <h2>Seasonal advisement</h2>
+  <ul>
+    <li><b>The calendar:</b> Christmas is Fri Dec 25, Kwanzaa runs Dec 26 to Jan 1, and New Year's Day is Fri Jan 1. Hanukkah ended Dec 12, and the winter solstice is Mon Dec 21.</li>
+    <li><b>A hook for 7EA (Dec 28):</b> the year looking back. Listeners are off work and catching up. Something like "what actually worked with agents in 2026" fits the week.</li>
+    <li><b>A hook for 7EB (Jan 4):</b> the year looking forward. People are setting things up for the new year, so "what we're setting up for 2027" fits.</li>
+    <li><b>How to tape it:</b> keep the main conversation free of holiday references, and put the seasonal line in the intro and outro VOs, which Turner records after the cut anyway. That way a cut can move dates without sounding wrong. If a seasonal moment happens naturally on tape, flag it with the trigger word.</li>
+    <li><b>Optional, on tape:</b> one minute each on your best agent move of 2026. That gives 7EA a year-end hook it actually has on tape.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Holiday-week logistics</h2>
+  <ol>
+    <li><b>The 7EA review window is Christmas week.</b> The VOs for both episodes come in one session, then one listen per episode. To make Mon Dec 28 at 5 AM, Turner's final approval needs to land by <b>Thu Dec 24</b>. 7EA is scheduled on the same day he approves, so a sleeping laptop can't cost us the slot (the lesson from Ep 5).</li>
+    <li><b>Ep 6's outro already promises</b> a new episode "the following Monday", Dec 28. That holds only if Saturday's session happens.</li>
+    <li><b>Session 8 is planned for Sat Jan 2,</b> the day after New Year's. Please confirm on tape that it stands, or name a new date.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>Before the tape (Turner, about 10 minutes before)</h2>
+  <ol>
+    <li>Use the Riverside <b>Mac app</b>, not the browser, with Logi Tune running.</li>
+    <li>Hardware pass: check the Brio picture and the RØDE levels. Run the hardware check if anything looks off.</li>
+    <li>The session time is Jeremy's recurring invite (every other Saturday).</li>
+  </ol>
+  <h2 style="margin-top:16px">Top of the tape (both of you, recorded)</h2>
+  <ol>
+    <li><b>Declare the trigger word out loud.</b> Session 6 used "tic-tac". Keep it unless you say otherwise.</li>
+    <li>Say one sound-check sentence each.</li>
+  </ol>
+  <h2 style="margin-top:16px">During</h2>
+  <ol>
+    <li>Trigger word plus a directive means the machine does it. Trigger word plus "clip that" marks a snippet.</li>
+    <li>The chat panel is invisible to the machine, so say it out loud instead of typing it.</li>
+    <li>One session makes two episodes of about 20 minutes each: two weeks of the feed.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>What's new since Session 6 (so neither of you is surprised)</h2>
+  <ul>
+    <li>Turner records the VOs (intros, bridges, outros) <b>before</b> he reviews a cut, in one session for both episodes. The episode metadata is collected in that same round.</li>
+    <li>Episode descriptions open with a question. The show notes carry both hosts' links.</li>
+    <li>Swear words get a short "sh-" bleep. Family members' names are trimmed out of the cut entirely.</li>
+    <li>Each outro's "next Monday" line follows the real calendar.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Weigh-in list</h2>
+  <p class="small" style="margin-top:0">Say it on tape with the trigger word, or leave a note on the thread.</p>
+  <ol>
+    <li>Seasonal: do you want the year-end and new-year hooks above? Do you want the optional one-minute "best move of 2026" segment?</li>
+    <li>Do you confirm Session 8 on Sat Jan 2?</li>
+    <li>Pre-seeds: any themes you already want kept in Saturday's cut plan?</li>
+  </ol>
+  <a class="btn" href="https://github.com/turnert1337/in-practice-machine-v2/issues/1" target="_blank" rel="noopener">Leave a note on the thread</a>
+</div>
+
+<footer>machine-generated pre-show artifact · in-practice-machine-v2 · docs/tasks/t13_s07_call_sheet.html · 2026-12-16</footer>
+</div>
+</body>
+</html>
